@@ -23,6 +23,22 @@ import { useModelStore } from '../stores/modelStore'
 import { useTimerStore } from '../stores/timerStore'
 
 let localBrainAttemptCounter = 0
+let chatMessageCounter = 0
+
+const nextChatMessageId = () => `chat-${++chatMessageCounter}`
+const normaliseQueueItem = (item) => typeof item === 'string' ? { text: item } : item
+const STAGED_MESSAGE_INTERVAL_MS = 100
+const API_TIMEOUT_MS = 30000
+
+const fetchWithTimeout = async (url, options = {}, timeoutMs = API_TIMEOUT_MS) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
 
 export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode }) {
     const { showLocalChat, setShowLocalChat, showMobileSyllabus, setShowMobileSyllabus, showKeystrokePanel, setShowKeystrokePanel, showOverlay, setShowOverlay, showAutoSavePrompt, setShowAutoSavePrompt, showQueueConfirm, setShowQueueConfirm, autoSaveEnabled, setAutoSaveEnabled, isIdle, setIsIdle } = useUIStore();
@@ -236,9 +252,7 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
                 method: 'POST',
                 headers: { 'X-Student-Id': studentId }
             });
-            setMessages([
-                { role: 'bot', text: "G'day, Mate! I'm ready to crunch some Mathematics Advanced. What's on your mind?", isGreeting: true }
-            ]);
+            clearHistory();
             fetchContext();
         } catch (e) {
             console.warn("Failed to clear history:", e);
@@ -409,32 +423,55 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
         return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
     };
 
-    useEffect(() => {
-        if (loading) return;
+    const handleProcessError = (err) => {
+        console.warn("Chat error", err);
+        setMessages(prev => prev.filter(m => m.source !== 'typing' && m.source !== 'loading'));
+        setMessages(prev => [...prev, { role: 'bot', text: "Something went wrong. Try again?", source: 'error' }]);
+        if (isDemoMode) {
+            currentTimeoutDelay.current = 5000;
+            resetIdleTimer();
+        }
+        setLoading(false);
+    };
 
-        if (isModelReady && messageQueue.length > 0) {
-            const nextMsg = messageQueue[0];
+    const unmarkQueuedMessage = ({ id, text }) => {
+        setMessages(prev => {
+            if (id) {
+                return prev.map(m => m.id === id ? { ...m, source: undefined } : m);
+            }
+            let unmarked = false;
+            return prev.map(m => {
+                if (!unmarked && m.source === 'queued' && m.text === text) {
+                    unmarked = true;
+                    return { ...m, source: undefined };
+                }
+                return m;
+            });
+        });
+    };
+
+    useEffect(() => {
+        const chatState = useChatStore.getState();
+        if (chatState.loading) return;
+
+        const cloudRouteAvailable = localBrainChoice === 'cloud' && !isDemoMode;
+        const localRouteAvailable = isModelReady || downloadProgress !== null;
+
+        if ((isModelReady || cloudRouteAvailable) && chatState.messageQueue.length > 0) {
+            const nextItem = normaliseQueueItem(chatState.messageQueue[0]);
             setMessageQueue(prev => prev.slice(1));
-            setMessages(prev => prev.map(m =>
-                m.source === 'queued' && m.text === nextMsg
-                    ? { ...m, source: undefined }
-                    : m
-            ));
-            processUserMessage(nextMsg);
+            unmarkQueuedMessage(nextItem);
+            processUserMessage(nextItem.text, nextItem.id).catch(handleProcessError);
             return;
         }
 
-        if (pendingQueue.length > 0) {
-            const nextMsg = pendingQueue[0];
+        if ((cloudRouteAvailable || localRouteAvailable) && chatState.pendingQueue.length > 0) {
+            const nextItem = normaliseQueueItem(chatState.pendingQueue[0]);
             setPendingQueue(prev => prev.slice(1));
-            setMessages(prev => prev.map(m =>
-                m.source === 'queued' && m.text === nextMsg
-                    ? { ...m, source: undefined }
-                    : m
-            ));
-            processUserMessage(nextMsg);
+            unmarkQueuedMessage(nextItem);
+            processUserMessage(nextItem.text, nextItem.id).catch(handleProcessError);
         }
-    }, [isModelReady, messageQueue, pendingQueue, loading]);
+    }, [isModelReady, messageQueue, pendingQueue, loading, localBrainChoice, isDemoMode, downloadProgress]);
 
     useEffect(() => {
         syncModelServiceReady();
@@ -469,19 +506,27 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
         }
     }, [isDemoMode]);
 
-    const processUserMessage = async (userText) => {
+    const finishLoadingAfterStagedMessages = (stagedCount = 0) => {
+        const delay = stagedCount > 0 ? stagedCount * STAGED_MESSAGE_INTERVAL_MS : 0;
+        setTimeout(() => setLoading(false), delay);
+    };
+
+    const processUserMessage = async (userText, userMessageId = null) => {
         if (localBrainChoice !== 'cloud' && !isModelReady && downloadProgress) {
             setMessages(prev => {
                 const next = [...prev];
                 for (let i = next.length - 1; i >= 0; i -= 1) {
-                    if (next[i].role === 'user' && next[i].text === userText) {
+                    const matchesMessage = userMessageId
+                        ? next[i].id === userMessageId
+                        : next[i].role === 'user' && next[i].text === userText;
+                    if (matchesMessage) {
                         next[i] = { ...next[i], source: 'queued' };
                         return next;
                     }
                 }
-                return [...next, { role: 'user', text: userText, source: 'queued' }];
+                return [...next, { id: userMessageId || nextChatMessageId(), role: 'user', text: userText, source: 'queued' }];
             });
-            setMessageQueue(prev => [...prev, userText]);
+            setMessageQueue(prev => [...prev, { id: userMessageId, text: userText }]);
             return;
         }
 
@@ -522,10 +567,11 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
         const needsAPI = !isDemoMode && (localBrainChoice === 'cloud' || shouldQueryAPI(userText));
 
         if (localBrainChoice === 'cloud' && !isDemoMode) {
+            let stagedSectionCount = 0;
             try {
                 setMessages(prev => [...prev, { role: 'bot', text: 'typing', source: 'typing' }]);
 
-                const apiResponse = await fetch(`${API_URL}/query`, {
+                const apiResponse = await fetchWithTimeout(`${API_URL}/query`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'X-Student-Id': studentId },
                     body: JSON.stringify({ student_id: studentId, query: userText, complexity: 5 })
@@ -536,10 +582,11 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
                 if (apiResponse.ok) {
                     const data = await apiResponse.json();
                     if (data.sections && data.sections.length > 0) {
+                        stagedSectionCount = data.sections.length;
                         data.sections.forEach((section, i) => {
                             setTimeout(() => {
                                 setMessages(prev => [...prev, { role: 'bot', text: section, source: 'api', sectionIndex: i }]);
-                            }, i * 100);
+                            }, i * STAGED_MESSAGE_INTERVAL_MS);
                         });
                     } else if (data.response) {
                         setMessages(prev => [...prev, { role: 'bot', text: data.response, source: 'api' }]);
@@ -555,7 +602,7 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
                 setMessages(prev => prev.filter(m => m.source !== 'typing'));
                 setMessages(prev => [...prev, { role: 'bot', text: "Cloud connection failed. Try again?", source: 'error' }]);
             }
-            setLoading(false);
+            finishLoadingAfterStagedMessages(stagedSectionCount);
             return;
         }
 
@@ -649,14 +696,9 @@ CONVERSATION RULES:
 
 Use LaTeX: $$block formulas$$ and $inline math$`;
 
-            let skippedQueuedUserMessage = false;
-            const conversationHistory = messages.filter(m => {
-                if (!skippedQueuedUserMessage && m.source === 'queued' && m.text === userText) {
-                    skippedQueuedUserMessage = true;
-                    return false;
-                }
-                return true;
-            });
+            const conversationHistory = messages.filter(m =>
+                !['queued', 'typing', 'loading'].includes(m.source) && m.id !== userMessageId
+            );
 
             await modelService.streamChat(
                 conversationHistory.concat({ role: 'user', text: streamingUserText }).map(m => ({
@@ -684,12 +726,14 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                 resetIdleTimer();
             }
 
+            let stagedChunkCount = 0;
             if (fullResponse) {
                 const chunks = splitIntoChunks(fullResponse);
+                stagedChunkCount = chunks.length;
                 chunks.forEach((chunk, i) => {
                     setTimeout(() => {
                         setMessages(prev => [...prev, { role: 'bot', text: chunk, source: 'local' }]);
-                    }, i * 100);
+                    }, i * STAGED_MESSAGE_INTERVAL_MS);
                 });
             }
 
@@ -697,7 +741,7 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                 try {
                     setMessages(prev => [...prev, { role: 'bot', text: "Fetching detailed info from the cloud...", source: 'loading' }]);
 
-                    const apiResponse = await fetch(`${API_URL}/query`, {
+                    const apiResponse = await fetchWithTimeout(`${API_URL}/query`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -724,11 +768,9 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                 }
             }
 
-            setLoading(false);
+            finishLoadingAfterStagedMessages(stagedChunkCount);
         } catch (err) {
-            console.warn("Chat error", err);
-            setMessages(prev => [...prev, { role: 'bot', text: "Something went wrong. Try again?", source: 'error' }]);
-            setLoading(false);
+            handleProcessError(err);
         }
     };
 
@@ -741,18 +783,20 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
             return;
         }
         setInput('');
-        setMessages(prev => [...prev, { role: 'user', text: userText }]);
+        const userMessageId = nextChatMessageId();
+        setMessages(prev => [...prev, { id: userMessageId, role: 'user', text: userText }]);
         keystrokeRecordMessage();
-        processUserMessage(userText);
+        processUserMessage(userText, userMessageId).catch(handleProcessError);
     };
 
     const confirmQueueMessage = () => {
         if (!showQueueConfirm) return;
         const text = showQueueConfirm;
+        const userMessageId = nextChatMessageId();
         setInput('');
         setShowQueueConfirm(null);
-        setPendingQueue(prev => [...prev, text]);
-        setMessages(prev => [...prev, { role: 'user', text, source: 'queued' }]);
+        setPendingQueue(prev => [...prev, { id: userMessageId, text }]);
+        setMessages(prev => [...prev, { id: userMessageId, role: 'user', text, source: 'queued' }]);
     };
 
     const cancelQueueMessage = () => {
