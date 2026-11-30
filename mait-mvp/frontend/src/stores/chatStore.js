@@ -29,9 +29,11 @@ export const useChatStore = create((set, get) => ({
   setPendingQueue: (update) => set((state) => ({ 
     pendingQueue: typeof update === 'function' ? update(state.pendingQueue) : update 
   })),
-  clearHistory: () => set({ 
+  clearHistory: () => set({
     messages: [
       { role: 'bot', text: "G'day, Mate! I'm ready to crunch some Mathematics Advanced. What's on your mind?", isGreeting: true }
-    ] 
+    ],
+    messageQueue: [],
+    pendingQueue: [],
   }),
 }));
