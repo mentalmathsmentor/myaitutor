@@ -30,11 +30,17 @@ const normaliseQueueItem = (item) => typeof item === 'string' ? { text: item } :
 const STAGED_MESSAGE_INTERVAL_MS = 100
 const API_TIMEOUT_MS = 30000
 
-const fetchWithTimeout = async (url, options = {}, timeoutMs = API_TIMEOUT_MS) => {
+const fetchJsonWithTimeout = async (url, options = {}, timeoutMs = API_TIMEOUT_MS) => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
     try {
-        return await fetch(url, { ...options, signal: controller.signal });
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        if (!response.ok) {
+            controller.abort();
+            return { response, data: null };
+        }
+        const data = await response.json();
+        return { response, data };
     } finally {
         clearTimeout(timeoutId);
     }
@@ -571,7 +577,7 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
             try {
                 setMessages(prev => [...prev, { role: 'bot', text: 'typing', source: 'typing' }]);
 
-                const apiResponse = await fetchWithTimeout(`${API_URL}/query`, {
+                const { response: apiResponse, data } = await fetchJsonWithTimeout(`${API_URL}/query`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'X-Student-Id': studentId },
                     body: JSON.stringify({ student_id: studentId, query: userText, complexity: 5 })
@@ -580,7 +586,6 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
                 setMessages(prev => prev.filter(m => m.source !== 'typing'));
 
                 if (apiResponse.ok) {
-                    const data = await apiResponse.json();
                     if (data.sections && data.sections.length > 0) {
                         stagedSectionCount = data.sections.length;
                         data.sections.forEach((section, i) => {
@@ -741,7 +746,7 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                 try {
                     setMessages(prev => [...prev, { role: 'bot', text: "Fetching detailed info from the cloud...", source: 'loading' }]);
 
-                    const apiResponse = await fetchWithTimeout(`${API_URL}/query`, {
+                    const { response: apiResponse, data } = await fetchJsonWithTimeout(`${API_URL}/query`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -751,7 +756,6 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                     });
 
                     if (apiResponse.ok) {
-                        const data = await apiResponse.json();
                         setMessages(prev => prev.filter(m => m.source !== 'loading'));
                         if (data.sections && data.sections.length > 0) {
                             data.sections.forEach((section, i) => {
