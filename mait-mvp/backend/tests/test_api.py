@@ -9,8 +9,8 @@ from datetime import datetime
 
 from fastapi.testclient import TestClient
 
-from app.main import app, classify_typing_speed
-from app.models import FatigueStatus, StudentContext, KeystrokeMetrics
+from app.main import app
+from app.models import FatigueStatus, StudentContext
 
 
 # ---------------------------------------------------------------------------
@@ -142,7 +142,7 @@ def client():
                 return body["student_id"]
 
             parts = str(url).split("?", 1)[0].strip("/").split("/")
-            if len(parts) >= 2 and parts[0] in {"context", "history", "keystroke-profile", "reset"}:
+            if len(parts) >= 2 and parts[0] in {"context", "history", "reset"}:
                 return parts[1]
 
             return "default_user"
@@ -365,179 +365,6 @@ class TestResetEndpoint:
         data = response.json()
         assert data["context"]["student_id"] == "ghost"
         assert data["context"]["fatigue_metric"]["current_score"] == 0
-
-
-# ===========================================================================
-# POST /keystroke-metrics
-# ===========================================================================
-
-class TestKeystrokeMetricsEndpoint:
-    """Tests for the keystroke metrics submission endpoint."""
-
-    def test_submit_keystroke_metrics(self, client):
-        """POST /keystroke-metrics should store metrics and return profile."""
-        response = client.post("/keystroke-metrics", json={
-            "student_id": "alice",
-            "metrics": {
-                "wpm": 55.0,
-                "avg_dwell_time_ms": 110.0,
-                "avg_flight_time_ms": 70.0,
-                "avg_thinking_time_ms": 3500.0,
-                "total_thinking_time_ms": 15000.0,
-                "error_corrections": 3,
-                "error_rate": 1.5,
-                "characters_typed": 200,
-                "session_duration_ms": 60000,
-                "rhythm_variance": 8000.0,
-                "keystroke_count": 220,
-            }
-        })
-        assert response.status_code == 200
-        data = response.json()
-        assert data["status"] == "success"
-        assert data["profile"]["total_sessions"] == 1
-        assert data["profile"]["average_wpm"] == 55.0
-
-    def test_submit_multiple_sessions_averages(self, client):
-        """Submitting multiple sessions should produce weighted averages."""
-        metrics_1 = {
-            "student_id": "alice",
-            "metrics": {
-                "wpm": 50.0,
-                "avg_dwell_time_ms": 100.0,
-                "avg_flight_time_ms": 80.0,
-                "avg_thinking_time_ms": 3000.0,
-                "characters_typed": 100,
-                "error_corrections": 2,
-                "rhythm_variance": 5000.0,
-            }
-        }
-        metrics_2 = {
-            "student_id": "alice",
-            "metrics": {
-                "wpm": 70.0,
-                "avg_dwell_time_ms": 90.0,
-                "avg_flight_time_ms": 60.0,
-                "avg_thinking_time_ms": 2000.0,
-                "characters_typed": 150,
-                "error_corrections": 1,
-                "rhythm_variance": 10000.0,
-            }
-        }
-
-        client.post("/keystroke-metrics", json=metrics_1)
-        response = client.post("/keystroke-metrics", json=metrics_2)
-        data = response.json()
-
-        assert data["profile"]["total_sessions"] == 2
-        # Weighted average: (50 * 0.5) + (70 * 0.5) = 60
-        assert data["profile"]["average_wpm"] == 60.0
-        assert data["profile"]["total_characters_typed"] == 250
-        assert data["profile"]["total_error_corrections"] == 3
-
-    def test_submit_metrics_classifies_behavior(self, client):
-        """Submitting metrics should populate behavioral classification fields."""
-        response = client.post("/keystroke-metrics", json={
-            "student_id": "alice",
-            "metrics": {
-                "wpm": 65.0,
-                "avg_dwell_time_ms": 100.0,
-                "avg_flight_time_ms": 70.0,
-                "avg_thinking_time_ms": 6000.0,
-                "characters_typed": 200,
-                "error_corrections": 3,
-                "rhythm_variance": 4000.0,
-            }
-        })
-        data = response.json()
-        profile = data["profile"]
-        assert profile["typing_speed_category"] == "fast"  # wpm > 60
-        assert profile["consistency_category"] == "very_consistent"  # variance < 5000
-        assert profile["thinking_pattern"] == "thoughtful"  # 5000 < 6000 < 10000
-
-    def test_session_history_capped_at_50(self, client):
-        """Session history should keep only the last 50 sessions."""
-        for i in range(55):
-            client.post("/keystroke-metrics", json={
-                "student_id": "alice",
-                "metrics": {
-                    "wpm": 50.0 + i,
-                    "characters_typed": 100,
-                }
-            })
-        # Get the profile
-        response = client.get("/keystroke-profile/alice")
-        data = response.json()
-        assert len(data["profile"]["session_history"]) <= 50
-
-
-# ===========================================================================
-# GET /keystroke-profile/{student_id}
-# ===========================================================================
-
-class TestKeystrokeProfileEndpoint:
-    """Tests for the keystroke profile retrieval endpoint."""
-
-    def test_get_profile_new_student(self, client):
-        """Getting profile for a new student should return defaults."""
-        response = client.get("/keystroke-profile/new_student")
-        assert response.status_code == 200
-        data = response.json()
-        assert data["student_id"] == "new_student"
-        assert data["profile"]["total_sessions"] == 0
-        assert data["profile"]["average_wpm"] == 0
-
-    def test_get_profile_after_submission(self, client):
-        """Profile should reflect submitted metrics."""
-        client.post("/keystroke-metrics", json={
-            "student_id": "alice",
-            "metrics": {
-                "wpm": 45.0,
-                "characters_typed": 100,
-            }
-        })
-        response = client.get("/keystroke-profile/alice")
-        assert response.status_code == 200
-        data = response.json()
-        assert data["profile"]["total_sessions"] == 1
-        assert data["profile"]["average_wpm"] == 45.0
-
-
-# ===========================================================================
-# DELETE /keystroke-profile/{student_id}
-# ===========================================================================
-
-class TestKeystrokeProfileDeleteEndpoint:
-    """Tests for the keystroke profile reset endpoint."""
-
-    def test_reset_profile(self, client):
-        """DELETE /keystroke-profile should reset the profile to defaults."""
-        # First, submit some metrics
-        client.post("/keystroke-metrics", json={
-            "student_id": "alice",
-            "metrics": {
-                "wpm": 60.0,
-                "characters_typed": 200,
-            }
-        })
-
-        # Then reset
-        response = client.delete("/keystroke-profile/alice")
-        assert response.status_code == 200
-        data = response.json()
-        assert data["status"] == "success"
-
-        # Verify reset
-        profile_response = client.get("/keystroke-profile/alice")
-        profile = profile_response.json()["profile"]
-        assert profile["total_sessions"] == 0
-        assert profile["average_wpm"] == 0
-
-    def test_reset_profile_nonexistent_student(self, client):
-        """Resetting profile for non-existent student should succeed."""
-        response = client.delete("/keystroke-profile/ghost")
-        assert response.status_code == 200
-        assert response.json()["status"] == "success"
 
 
 # ===========================================================================

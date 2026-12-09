@@ -77,8 +77,6 @@ export default defineConfig({
             '/context': 'http://localhost:8000',
             '/history': 'http://localhost:8000',
             '/reset': 'http://localhost:8000',
-            '/keystroke-metrics': 'http://localhost:8000',
-            '/keystroke-profile': 'http://localhost:8000',
             '/auth': 'http://localhost:8000',
             '/canvas': 'http://localhost:8000',
             '/api': 'http://localhost:8000',

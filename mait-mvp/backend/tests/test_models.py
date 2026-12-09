@@ -15,7 +15,6 @@ from app.models import (
     SessionStats,
     KeystrokeMetrics,
     KeystrokeProfile,
-    KeystrokeSubmission,
 )
 
 
@@ -49,12 +48,6 @@ class TestStudentContext:
         ctx = StudentContext(student_id="alice")
         assert ctx.session_stats.topics_covered == []
         assert ctx.session_stats.interactions_count == 0
-
-    def test_default_keystroke_profile(self):
-        """Default keystroke profile should have 0 sessions and empty history."""
-        ctx = StudentContext(student_id="alice")
-        assert ctx.keystroke_profile.total_sessions == 0
-        assert ctx.keystroke_profile.session_history == []
 
     def test_default_message_timestamps(self):
         """Default message_timestamps should be an empty list."""
@@ -274,33 +267,6 @@ class TestKeystrokeProfile:
         now = datetime.now()
         kp = KeystrokeProfile(last_updated=now)
         assert kp.last_updated == now
-
-
-# ===========================================================================
-# Tests for KeystrokeSubmission
-# ===========================================================================
-
-class TestKeystrokeSubmission:
-    """Tests for KeystrokeSubmission request model."""
-
-    def test_creation(self):
-        """KeystrokeSubmission should require student_id and metrics."""
-        sub = KeystrokeSubmission(
-            student_id="alice",
-            metrics=KeystrokeMetrics(wpm=45.0, characters_typed=100)
-        )
-        assert sub.student_id == "alice"
-        assert sub.metrics.wpm == 45.0
-
-    def test_missing_student_id_raises(self):
-        """Missing student_id should raise ValidationError."""
-        with pytest.raises(ValidationError):
-            KeystrokeSubmission(metrics=KeystrokeMetrics())
-
-    def test_missing_metrics_raises(self):
-        """Missing metrics should raise ValidationError."""
-        with pytest.raises(ValidationError):
-            KeystrokeSubmission(student_id="alice")
 
 
 # ===========================================================================

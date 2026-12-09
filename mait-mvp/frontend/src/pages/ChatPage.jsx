@@ -3,13 +3,11 @@ import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 import 'katex/dist/katex.min.css'
-import { Send, Battery, BatteryWarning, BrainCircuit, Download, Cpu, XCircle, Activity, ArrowLeft, Play, RefreshCw, AlertTriangle, Zap, FlaskConical, Timer, TimerOff, Trash2, LogOut, Save, X, ListPlus, Clock, BookOpen } from 'lucide-react'
+import { Send, Battery, BatteryWarning, BrainCircuit, Download, Cpu, XCircle, ArrowLeft, Play, RefreshCw, AlertTriangle, Zap, FlaskConical, Timer, TimerOff, Trash2, LogOut, Save, X, ListPlus, Clock, BookOpen } from 'lucide-react'
 import { modelService } from '../features/slm/services/ModelService'
 import ChatInterface from '../features/slm/components/ChatInterface'
 import ModelConsentGate from '../features/slm/components/ModelConsentGate'
-import KeystrokeAnalytics from '../components/KeystrokeAnalytics'
 import TopicSidebar from '../components/TopicSidebar'
-import { useKeystrokeTracker } from '../hooks/useKeystrokeTracker'
 import AvatarDisplay from '../components/AvatarDisplay'
 import { MathEngineService } from '../features/math/MathEngineService'
 import { MathRouter } from '../features/math/MathRouter'
@@ -23,7 +21,7 @@ import { useModelStore } from '../stores/modelStore'
 import { useTimerStore } from '../stores/timerStore'
 
 export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode }) {
-    const { showLocalChat, setShowLocalChat, showMobileSyllabus, setShowMobileSyllabus, showKeystrokePanel, setShowKeystrokePanel, showOverlay, setShowOverlay, showAutoSavePrompt, setShowAutoSavePrompt, showQueueConfirm, setShowQueueConfirm, autoSaveEnabled, setAutoSaveEnabled, isIdle, setIsIdle } = useUIStore();
+    const { showLocalChat, setShowLocalChat, showMobileSyllabus, setShowMobileSyllabus, showOverlay, setShowOverlay, showAutoSavePrompt, setShowAutoSavePrompt, showQueueConfirm, setShowQueueConfirm, autoSaveEnabled, setAutoSaveEnabled, isIdle, setIsIdle } = useUIStore();
     const { messages, setMessages, input, setInput, loading, setLoading, context, setContext, messageQueue, setMessageQueue, enqueue, dequeue, pendingQueue, setPendingQueue, clearHistory } = useChatStore();
     const { isModelReady, setModelReady, modelLoading, setModelLoading, downloadProgress, setDownloadProgress, demoModelSize, setDemoModelSize, localBrainChoice, setLocalBrainChoice, loadedModelName, setLoadedModelName, downloadError, setDownloadError, webGPUError, setWebGPUError, showModelSwitchConfirm, setShowModelSwitchConfirm, cachedModels, setCachedModels } = useModelStore();
     const { currentTime, tick, studyTimerRunning, setStudyTimerRunning, studyTimerSeconds, setStudyTimerSeconds, startTimer, stopTimer, resetTimer, incrementTimer } = useTimerStore();
@@ -41,17 +39,10 @@ export default function ChatPage({ studentId, authUser, handleLogout, isDemoMode
     const lastActivityRef = useRef(0)
     const currentTimeoutDelay = useRef(5000)
 
-    // Keystroke psychometric tracking
-    const {
-        metrics: keystrokeMetrics,
-        historicalMetrics,
-        behaviorAnalysis,
-        attachToInput: keystrokeAttachToInput,
-        recordMessage: keystrokeRecordMessage,
-    } = useKeystrokeTracker({
-        studentId,
-        isDemoMode,
-    });
+    // Keystroke tracking was removed (Dec 2026). Clear any profile left in this browser by older versions.
+    useEffect(() => {
+        try { localStorage.removeItem('mait_keystroke_metrics') } catch { /* storage unavailable */ }
+    }, [])
 
     const fetchContext = async () => {
         if (isDemoMode) {
@@ -691,7 +682,6 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
         }
         setInput('');
         setMessages(prev => [...prev, { role: 'user', text: userText }]);
-        keystrokeRecordMessage();
         processUserMessage(userText);
     };
 
@@ -841,18 +831,6 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                                 </button>
                             </div>
                         )}
-
-                        {/* Keystroke Analytics Toggle */}
-                        <button
-                            onClick={() => setShowKeystrokePanel(!showKeystrokePanel)}
-                            className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg transition-all text-xs font-display tracking-wide border ${showKeystrokePanel
-                                ? 'bg-secondary/20 border-secondary/50 text-secondary'
-                                : 'bg-surface-1 border-surface-3 hover:border-secondary/30 text-muted-foreground hover:text-secondary'
-                                }`}
-                        >
-                            <Activity size={13} />
-                            <span className="hidden sm:inline">METRICS</span>
-                        </button>
 
                         {/* Download Chat Button */}
                         <button
@@ -1158,7 +1136,6 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                                                     : "Ask about calculus, trigonometry, statistics..."
                                     }
                                     className="input-base flex-1 disabled:opacity-40 disabled:cursor-not-allowed"
-                                    {...keystrokeAttachToInput()}
                                 />
                                 <button
                                     type="submit"
@@ -1239,16 +1216,6 @@ Use LaTeX: $$block formulas$$ and $inline math$`;
                         </div>
                     </div>
                 </div>
-            )}
-
-            {/* Keystroke Analytics Panel */}
-            {showKeystrokePanel && (
-                <KeystrokeAnalytics
-                    metrics={keystrokeMetrics}
-                    historicalMetrics={historicalMetrics}
-                    behaviorAnalysis={behaviorAnalysis}
-                    onClose={() => setShowKeystrokePanel(false)}
-                />
             )}
 
             {/* Queue Confirmation Dialog */}

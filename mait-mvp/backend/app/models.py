@@ -57,6 +57,8 @@ class SessionStats(BaseModel):
     topics_covered: List[str] = Field(default_factory=list)
     interactions_count: int = Field(default=0)
 
+# DEPRECATED (Dec 2026): keystroke tracking removed. KeystrokeMetrics/KeystrokeProfile are kept only
+# because conftest.py still imports them; delete both once that fixture is removed. Nothing stores them.
 class KeystrokeMetrics(BaseModel):
     """Keystroke psychometric data for a single typing session"""
     wpm: float = Field(default=0, description="Words per minute")
@@ -92,17 +94,11 @@ class KeystrokeProfile(BaseModel):
     thinking_pattern: str = Field(default="unknown", description="deliberate/thoughtful/moderate/quick")
     error_tendency: str = Field(default="unknown", description="accurate/normal/error_prone/high_error")
 
-class KeystrokeSubmission(BaseModel):
-    """Request model for submitting keystroke metrics"""
-    student_id: str
-    metrics: KeystrokeMetrics
-
 class StudentContext(BaseModel):
     student_id: str
     fatigue_metric: FatigueMetric = Field(default_factory=FatigueMetric)
     pedagogical_state: PedagogicalState = Field(default_factory=PedagogicalState)
     session_stats: SessionStats = Field(default_factory=SessionStats)
-    keystroke_profile: KeystrokeProfile = Field(default_factory=KeystrokeProfile)
 
     # Track message history for intensity calculation
     message_timestamps: List[datetime] = Field(default_factory=list)

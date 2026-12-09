@@ -7,7 +7,6 @@ const readAutoSave = () => {
 export const useUIStore = create((set) => ({
   showLocalChat: false,
   showMobileSyllabus: false,
-  showKeystrokePanel: false,
   showOverlay: false,
   showAutoSavePrompt: false,
   showQueueConfirm: null,
@@ -16,7 +15,6 @@ export const useUIStore = create((set) => ({
 
   setShowLocalChat: (show) => set({ showLocalChat: show }),
   setShowMobileSyllabus: (show) => set({ showMobileSyllabus: show }),
-  setShowKeystrokePanel: (show) => set({ showKeystrokePanel: show }),
   setShowOverlay: (show) => set({ showOverlay: show }),
   setShowAutoSavePrompt: (show) => set({ showAutoSavePrompt: show }),
   setShowQueueConfirm: (val) => set({ showQueueConfirm: val }),

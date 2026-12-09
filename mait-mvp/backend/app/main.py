@@ -17,12 +17,6 @@ from .deps import limiter
 from .db.session import engine
 from .services import storage
 from .routers import auth, chat, canvas, worksheet, analytics, misc, questions
-from .routers.analytics import (
-    classify_consistency,
-    classify_error_tendency,
-    classify_thinking_pattern,
-    classify_typing_speed,
-)
 
 syllabus_service = chat.syllabus_service
 wellness_engine = chat.wellness_engine

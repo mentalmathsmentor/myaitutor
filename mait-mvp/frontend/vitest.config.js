@@ -10,8 +10,5 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.js'],
     css: false,
     include: ['src/**/*.{test,spec}.{js,jsx}', 'audit/**/*.test.{js,jsx}'],
-    exclude: [
-      'src/__tests__/keystrokeMetrics.test.js', // Legacy standalone runner, not Vitest
-    ],
   },
 });
