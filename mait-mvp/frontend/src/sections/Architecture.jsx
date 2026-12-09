@@ -50,20 +50,20 @@ export default function Architecture() {
 
   const privacyFeatures = [
     {
-      title: 'Local PII Scrubbing',
-      description: 'Names, school logos, and faces are redacted on-device before cloud transmission.',
+      title: 'On-Device Free Demo',
+      description: 'The Free Demo runs entirely in your browser. Demo chats are never sent to the cloud.',
       icon: Shield,
       color: 'text-green-400',
     },
     {
-      title: 'Zero Data Retention',
-      description: 'All cloud interactions are ephemeral—no data is stored for model training.',
+      title: 'No Ads, No Data Sales',
+      description: 'We never sell student data, use it for advertising, or use it to train AI models.',
       icon: Database,
       color: 'text-mait-cyan',
     },
     {
-      title: 'Consent-Based Fallback',
-      description: 'If WebGPU is unavailable, users must explicitly consent to cloud processing.',
+      title: 'You Stay in Control',
+      description: 'Clear your chat history at any time, and read exactly what is shared in our privacy policy.',
       icon: CheckCircle2,
       color: 'text-blue-400',
     },
@@ -210,9 +210,9 @@ export default function Architecture() {
                   </div>
                   <div className="hidden md:block flex-1 h-px bg-gradient-to-r from-blue-400 via-mait-cosmic to-green-400" />
                   <div className="flex items-center gap-2 text-sm">
-                    <span className="text-blue-400">OCR</span>
+                    <span className="text-blue-400">Read</span>
                     <span className="text-white/30">→</span>
-                    <span className="text-mait-cyan">Scrub</span>
+                    <span className="text-mait-cyan">Retrieve</span>
                     <span className="text-white/30">→</span>
                     <span className="text-mait-cosmic">Process</span>
                     <span className="text-white/30">→</span>
@@ -231,8 +231,8 @@ export default function Architecture() {
           {activeTab === 'privacy' && (
             <div className="space-y-8">
               <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-white mb-2">The Privacy Airlock</h3>
-                <p className="text-white/60">Zero PII leaves the browser. Ever.</p>
+                <h3 className="text-2xl font-bold text-white mb-2">Privacy, Plainly</h3>
+                <p className="text-white/60">Clear about what stays on your device and what goes to the cloud.</p>
               </div>
               
               <div className="grid md:grid-cols-3 gap-6">
@@ -256,18 +256,12 @@ export default function Architecture() {
                 <div className="flex items-start gap-4">
                   <AlertTriangle className="w-6 h-6 text-red-400 flex-shrink-0 mt-1" />
                   <div>
-                    <h4 className="text-white font-medium mb-2">PII Detection Example</h4>
-                    <p className="text-white/60 text-sm mb-4">
-                      If a student accidentally uploads an image containing a credit card number, 
-                      the local SLM immediately blocks the transmission.
+                    <h4 className="text-white font-medium mb-2">Please don't share personal details</h4>
+                    <p className="text-white/60 text-sm">
+                      MAIT does not yet strip personal details automatically. Questions sent to the cloud
+                      tutor go to Google Gemini as written, so students should leave out names, phone
+                      numbers, addresses and photos of people. On-device detection is on our roadmap.
                     </p>
-                    <div className="glass-card p-4 rounded-lg font-mono text-sm">
-                      <p className="text-red-400">System_Alert: PII_DETECTED_CREDIT_CARD</p>
-                      <p className="text-white/70 mt-2">
-                        "Whoa! I see a credit card number in that pic. I can't send that to the 
-                        cloud—privacy first! Crop that out and try again?"
-                      </p>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -337,8 +331,8 @@ export default function Architecture() {
           {[
             { value: '<1s', label: 'Local Response' },
             { value: '2-4s', label: 'Cloud Response' },
-            { value: '100%', label: 'Privacy Compliant' },
-            { value: '0', label: 'Data Retention' },
+            { value: '0', label: 'Ads or Data Sales' },
+            { value: 'On-device', label: 'Free Demo' },
           ].map((stat, index) => (
             <motion.div
               key={stat.label}

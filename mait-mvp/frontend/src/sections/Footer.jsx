@@ -32,7 +32,7 @@ export default function Footer({ navigate }) {
       { label: 'About', href: '#' },
       { label: 'Pilot Program', href: '#' },
       { label: 'Contact', href: 'mailto:mentor@mentalmaths.au' },
-      { label: 'Privacy', href: '#' },
+      { label: 'Privacy', href: '/privacy' },
     ],
   };
 

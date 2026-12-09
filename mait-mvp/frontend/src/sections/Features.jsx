@@ -56,10 +56,10 @@ export default function Features() {
       icon: Heart,
       title: 'The Wellness Engine',
       subtitle: 'The "Conscience"',
-      description: 'Proactive wellness monitoring with fatigue detection, break reminders, and eye strain reduction.',
+      description: 'Proactive wellness monitoring with fatigue detection and automatic study breaks.',
       features: [
-        { icon: Eye, text: '20-20-20 rule enforcement' },
-        { icon: Clock, text: 'Keystroke psychometrics' },
+        { icon: Eye, text: 'Shorter answers when tired' },
+        { icon: Clock, text: 'Message-pacing fatigue checks' },
         { icon: Coffee, text: 'Mandatory break lockouts' },
       ],
       color: 'from-green-500 to-emerald-500',
@@ -256,7 +256,7 @@ export default function Features() {
                     <div className="grid grid-cols-2 gap-3">
                       <div className="glass-card p-3 rounded-lg text-center">
                         <Eye className="w-5 h-5 text-mait-cyan mx-auto mb-1" />
-                        <p className="text-xs text-white/60">20-20-20</p>
+                        <p className="text-xs text-white/60">Short Answers</p>
                       </div>
                       <div className="glass-card p-3 rounded-lg text-center">
                         <Coffee className="w-5 h-5 text-mait-cyan mx-auto mb-1" />

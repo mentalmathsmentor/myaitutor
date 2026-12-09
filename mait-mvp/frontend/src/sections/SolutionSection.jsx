@@ -20,14 +20,14 @@ export default function SolutionSection() {
   const solutions = [
     {
       icon: Shield,
-      title: 'The Privacy Airlock',
+      title: 'Privacy, Plainly',
       subtitle: 'Tri-Brain Architecture',
-      description: 'A Small Language Model runs locally on the student\'s device, acting as a firewall. PII is scrubbed via local regex and OCR before any cloud interaction.',
+      description: 'The Free Demo runs a small language model entirely on the student\'s device, so demo chats never leave the browser. Signed-in tutoring uses Google Gemini, and our privacy policy says exactly what is shared.',
       features: [
-        'Local SLM processes sensitive data',
-        'Regex-based PII detection',
-        'Zero data retention policy',
-        'No student data retained',
+        'Free Demo runs fully on-device',
+        'No ads, no data sales',
+        'Students can clear their chat history',
+        'Plain-English privacy policy',
       ],
       color: 'from-green-500/20 to-emerald-500/20',
       iconColor: 'text-green-400',
@@ -35,14 +35,14 @@ export default function SolutionSection() {
     },
     {
       icon: Zap,
-      title: 'Keystroke Psychometrics',
+      title: 'The Wellness Engine',
       subtitle: 'Cognitive Wellness',
-      description: 'MAIT monitors typing cadence, delete-retype cycles, and interaction latency to detect cognitive fatigue and trigger structured breaks.',
+      description: 'The wellness engine looks only at message pacing (not what you write or how you type) to spot when a study session is running hot, then shortens answers and pauses for a break.',
       features: [
-        'Real-time fatigue detection',
-        'Dynamic break scheduling',
-        '20-20-20 eye strain reminders',
-        'Active engagement tracking',
+        'Pacing-based fatigue detection',
+        'Automatic break pauses',
+        'Shorter answers when tired',
+        'No keystroke tracking',
       ],
       color: 'from-mait-cosmic/20 to-mait-cyan/20',
       iconColor: 'text-mait-cyan',
@@ -69,15 +69,15 @@ export default function SolutionSection() {
     {
       name: 'The Eye',
       icon: Eye,
-      description: 'Local OCR & Image Processing',
-      tech: 'Tesseract.js / Moondream',
+      description: 'Planned: Local OCR & Image Processing',
+      tech: 'In development',
       color: 'text-blue-400',
     },
     {
       name: 'The Shield',
       icon: Lock,
-      description: 'PII Detection & Sanitization',
-      tech: 'Custom Regex Filter',
+      description: 'Planned: On-device PII Detection',
+      tech: 'In development',
       color: 'text-green-400',
     },
     {
@@ -271,7 +271,7 @@ export default function SolutionSection() {
               </div>
               <div className="hidden lg:block flex-1 h-px bg-gradient-to-r from-green-500/50 via-mait-cyan/50 to-mait-cosmic/50" />
               <div className="flex items-center gap-2">
-                <span className="text-green-400">Privacy Scrubbed</span>
+                <span className="text-green-400">Syllabus Matched</span>
                 <span className="text-white/30">→</span>
                 <span className="text-mait-cyan">Persona Applied</span>
                 <span className="text-white/30">→</span>

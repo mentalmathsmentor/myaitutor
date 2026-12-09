@@ -47,6 +47,7 @@ export function FeedbackBox() {
             Send Feedback
           </h3>
           <p className="mt-1 text-sm text-white/50">Notice a bug or have a feature request? Let us know directly below!</p>
+          <p className="mt-1 text-xs text-white/40">Your message and your MAIT ID are emailed to us. We can't reply unless you include a way to contact you, and please don't include other personal details.</p>
         </div>
         <Textarea 
           placeholder="What's on your mind?" 
