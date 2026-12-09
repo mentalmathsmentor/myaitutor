@@ -445,7 +445,9 @@ async def get_context(
     db: AsyncSession = Depends(get_db),
 ):
     await verify_student_auth(request, student_id)
-    return await get_or_create_context(student_id, db)
+    context = await get_or_create_context(student_id, db)
+    # Apply time-based fatigue decay so a lockout lifts after a break (read-only; not persisted).
+    return wellness_engine.check_wellness(context)
 
 
 @router.post("/interact")
