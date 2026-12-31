@@ -1,0 +1,1976 @@
+{
+  "$schema": "./curriculum-framework.schema.json",
+  "schema_version": "0.1.0",
+  "framework": {
+    "id": "ib",
+    "name": "International Baccalaureate (DP + MYP)",
+    "authority": "International Baccalaureate Organization",
+    "jurisdiction": "Global",
+    "licence": {
+      "reproduction": "paraphrase-only",
+      "summary": "All rights reserved. Commercial use and reproduction need a written IB licence. IB's rules also ban using IB copyrighted material to train AI or as a query to a generative AI tool without written permission. MAIT must not ingest IB guides or past papers into the corpus without a licence.",
+      "source_url": "https://ibo.org/terms-and-conditions/intellectual-property/",
+      "read_on": "31/12/2026"
+    },
+    "grading_schemes": [
+      {
+        "id": "ib-dp-1-7",
+        "label": "DP subject grades 1–7",
+        "kind": "grades",
+        "scale": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "note": "Six subjects × 7 + up to 3 core points = 45."
+      },
+      {
+        "id": "ib-myp-criteria",
+        "label": "MYP criteria A–D (0–8 each) → 1–7",
+        "kind": "criterion-levels",
+        "scale": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "note": "Criterion levels summed /32, converted with IB's grade boundaries (exact boundaries not verified from an IB page in this research)."
+      }
+    ],
+    "source_editions": [
+      {
+        "id": "ib-dp-maths-2021",
+        "title": "DP Mathematics guides (AA and AI), first assessment 2021",
+        "publisher": "International Baccalaureate Organization",
+        "first_teaching": "August 2019",
+        "first_assessment": "May 2021",
+        "status": "current",
+        "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf",
+        "read_on": "31/12/2026",
+        "note": "Last first-assessment year before the update is not stated on the pages read; current cohorts run on this guide until the 2029 guide takes over."
+      },
+      {
+        "id": "ib-dp-maths-2029",
+        "title": "DP Mathematics AA and AI subject briefs, first assessment 2029",
+        "publisher": "International Baccalaureate Organization",
+        "first_teaching": "August 2027",
+        "first_assessment": "May 2029",
+        "status": "upcoming",
+        "url": "https://ibo.org/university-admission/latest-curriculum-updates/dp-mathematics-analysis-and-approaches-updates/",
+        "read_on": "31/12/2026",
+        "note": "Guide launch February 2027. Topic/subtopic structure in this file comes from the 2029 subject briefs."
+      },
+      {
+        "id": "ib-myp-maths-2020",
+        "title": "MYP Mathematics subject brief (2020), first assessment 2022",
+        "publisher": "International Baccalaureate Organization",
+        "first_teaching": "2020",
+        "first_assessment": "2022",
+        "status": "current",
+        "url": "https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief-mathematics-en.pdf",
+        "read_on": "31/12/2026"
+      }
+    ]
+  },
+  "courses": [
+    {
+      "id": "aa",
+      "name": "Mathematics: analysis and approaches",
+      "corpus_subject": null,
+      "in_corpus": false,
+      "ui_visible": false,
+      "program": "DP",
+      "year_levels": [
+        11,
+        12
+      ],
+      "levels_offered": [
+        "SL",
+        "HL"
+      ],
+      "grading_scheme": "ib-dp-1-7",
+      "source_edition": "ib-dp-maths-2029",
+      "assessment_components": [
+        {
+          "id": "aa-p1",
+          "name": "Paper 1",
+          "kind": "exam",
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "technology": "none",
+          "duration_min": {
+            "SL": 90,
+            "HL": 120
+          },
+          "weight_pct": {
+            "SL": 40,
+            "HL": 30
+          },
+          "marks": {
+            "SL": 75,
+            "HL": 100
+          },
+          "note": "Marks per IB's AA updates page (reads as per paper); verify against the 2029 guide."
+        },
+        {
+          "id": "aa-p2",
+          "name": "Paper 2",
+          "kind": "exam",
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "technology": "required",
+          "duration_min": {
+            "SL": 90,
+            "HL": 120
+          },
+          "weight_pct": {
+            "SL": 40,
+            "HL": 30
+          },
+          "marks": {
+            "SL": 75,
+            "HL": 100
+          }
+        },
+        {
+          "id": "aa-p3",
+          "name": "Paper 3",
+          "kind": "exam",
+          "levels": [
+            "HL"
+          ],
+          "technology": "required",
+          "duration_min": {
+            "HL": 60
+          },
+          "weight_pct": {
+            "HL": 20
+          },
+          "marks": {
+            "HL": 50
+          }
+        },
+        {
+          "id": "aa-ia",
+          "name": "Mathematical exploration (internal assessment)",
+          "kind": "internal",
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "technology": "allowed",
+          "duration_min": null,
+          "weight_pct": {
+            "SL": 20,
+            "HL": 20
+          },
+          "marks": {
+            "SL": 20,
+            "HL": 20
+          },
+          "criteria": [
+            {
+              "code": "A",
+              "name": "Problem specification",
+              "max": 4
+            },
+            {
+              "code": "B",
+              "name": "Abstraction",
+              "max": 6
+            },
+            {
+              "code": "C",
+              "name": "Computation",
+              "max": 4
+            },
+            {
+              "code": "D",
+              "name": "Interpretation",
+              "max": 6
+            }
+          ],
+          "note": "2029 criteria (shared by SL and HL). The 2021 guide used five criteria A–E (presentation, communication, personal engagement, reflection, use of maths)."
+        }
+      ],
+      "topics": [
+        {
+          "id": "aa.a",
+          "kind": "topic",
+          "title": "Number and algebra",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "A",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 19,
+            "HL": 42
+          },
+          "children": [
+            {
+              "id": "aa.a1",
+              "kind": "subtopic",
+              "title": "Arithmetic and geometric sequences and series",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.a2",
+              "kind": "subtopic",
+              "title": "Exponent and logarithm laws",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.a3",
+              "kind": "subtopic",
+              "title": "Counting methods and the binomial expansion",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.a4",
+              "kind": "subtopic",
+              "title": "Complex numbers",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.a5",
+              "kind": "subtopic",
+              "title": "Proof and algebraic manipulation",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ],
+              "notes": "HL depth includes induction and contradiction (2021 guide); 2029 detail TBC."
+            }
+          ]
+        },
+        {
+          "id": "aa.b",
+          "kind": "topic",
+          "title": "Functions",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "B",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 33,
+            "HL": 46
+          },
+          "children": [
+            {
+              "id": "aa.b1",
+              "kind": "subtopic",
+              "title": "How functions are represented: notation, domain, inverses, composites",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.b2",
+              "kind": "subtopic",
+              "title": "Polynomial functions (quadratics at SL; deeper at HL)",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.b3",
+              "kind": "subtopic",
+              "title": "Graphs with asymptotes: rational, exponential, log",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.b4",
+              "kind": "subtopic",
+              "title": "Trig functions and their graphs",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.b5",
+              "kind": "subtopic",
+              "title": "Transforming graphs and functions",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aa.c",
+          "kind": "topic",
+          "title": "Geometry",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "C",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 16,
+            "HL": 35
+          },
+          "children": [
+            {
+              "id": "aa.c1",
+              "kind": "subtopic",
+              "title": "Surface area, volume, arcs and sectors",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.c2",
+              "kind": "subtopic",
+              "title": "Trigonometry and its applications",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.c3",
+              "kind": "subtopic",
+              "title": "Vectors, lines and planes",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aa.d",
+          "kind": "topic",
+          "title": "Probability and statistics",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "D",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 22,
+            "HL": 28
+          },
+          "children": [
+            {
+              "id": "aa.d1",
+              "kind": "subtopic",
+              "title": "Single-variable data and summary statistics",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.d2",
+              "kind": "subtopic",
+              "title": "Probability rules, Venn and tree diagrams",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.d3",
+              "kind": "subtopic",
+              "title": "Probability distributions (binomial, normal)",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aa.e",
+          "kind": "topic",
+          "title": "Calculus",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "E",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 30,
+            "HL": 59
+          },
+          "children": [
+            {
+              "id": "aa.e1",
+              "kind": "subtopic",
+              "title": "What a derivative is: limits and gradients",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.e2",
+              "kind": "subtopic",
+              "title": "Differentiation techniques",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.e3",
+              "kind": "subtopic",
+              "title": "Integration techniques",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.e4",
+              "kind": "subtopic",
+              "title": "Problem solving with calculus: optimisation, kinematics, area",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.e5",
+              "kind": "subtopic",
+              "title": "Differential equations",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            },
+            {
+              "id": "aa.e6",
+              "kind": "subtopic",
+              "title": "Maclaurin series",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E6",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": "Canon §3: IB Diploma is Phase 2+, so ui_visible stays false until licensed, MAIT-authored content exists.",
+      "hours": {
+        "SL": 150,
+        "HL": 240
+      }
+    },
+    {
+      "id": "ai",
+      "name": "Mathematics: applications and interpretation",
+      "corpus_subject": null,
+      "in_corpus": false,
+      "ui_visible": false,
+      "program": "DP",
+      "year_levels": [
+        11,
+        12
+      ],
+      "levels_offered": [
+        "SL",
+        "HL"
+      ],
+      "grading_scheme": "ib-dp-1-7",
+      "source_edition": "ib-dp-maths-2029",
+      "assessment_components": [
+        {
+          "id": "ai-p1",
+          "name": "Paper 1 (short response)",
+          "kind": "exam",
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "technology": "required",
+          "duration_min": {
+            "SL": 90,
+            "HL": 120
+          },
+          "weight_pct": {
+            "SL": 40,
+            "HL": 30
+          },
+          "marks": null
+        },
+        {
+          "id": "ai-p2",
+          "name": "Paper 2 (extended response)",
+          "kind": "exam",
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "technology": "required",
+          "duration_min": {
+            "SL": 90,
+            "HL": 120
+          },
+          "weight_pct": {
+            "SL": 40,
+            "HL": 30
+          },
+          "marks": null
+        },
+        {
+          "id": "ai-p3",
+          "name": "Paper 3",
+          "kind": "exam",
+          "levels": [
+            "HL"
+          ],
+          "technology": "required",
+          "duration_min": {
+            "HL": 60
+          },
+          "weight_pct": {
+            "HL": 20
+          },
+          "marks": null
+        },
+        {
+          "id": "ai-ia",
+          "name": "Mathematical exploration (internal assessment)",
+          "kind": "internal",
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "technology": "allowed",
+          "duration_min": null,
+          "weight_pct": {
+            "SL": 20,
+            "HL": 20
+          },
+          "marks": {
+            "SL": 20,
+            "HL": 20
+          },
+          "criteria": [
+            {
+              "code": "A",
+              "name": "Problem specification",
+              "max": 4
+            },
+            {
+              "code": "B",
+              "name": "Abstraction",
+              "max": 6
+            },
+            {
+              "code": "C",
+              "name": "Computation",
+              "max": 4
+            },
+            {
+              "code": "D",
+              "name": "Interpretation",
+              "max": 6
+            }
+          ],
+          "note": "2029 criteria (shared by SL and HL). The 2021 guide used five criteria A–E (presentation, communication, personal engagement, reflection, use of maths)."
+        }
+      ],
+      "topics": [
+        {
+          "id": "ai.a",
+          "kind": "topic",
+          "title": "Functions",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "A",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 31,
+            "HL": 45
+          },
+          "children": [
+            {
+              "id": "ai.a1",
+              "kind": "subtopic",
+              "title": "Representing functions and modelling with them",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.a2",
+              "kind": "subtopic",
+              "title": "Polynomial models",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.a3",
+              "kind": "subtopic",
+              "title": "Models with asymptotes (exponential, reciprocal)",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.a4",
+              "kind": "subtopic",
+              "title": "Trig (periodic) models",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.a5",
+              "kind": "subtopic",
+              "title": "Piecewise models",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.a6",
+              "kind": "subtopic",
+              "title": "Transforming graphs and functions",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "A6",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai.b",
+          "kind": "topic",
+          "title": "Number and algebra",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "B",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 16,
+            "HL": 27
+          },
+          "children": [
+            {
+              "id": "ai.b1",
+              "kind": "subtopic",
+              "title": "Approximation, bounds and error",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.b2",
+              "kind": "subtopic",
+              "title": "Sequences (incl. growth and interest contexts)",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ],
+              "notes": "Whether financial contexts sit here in 2029 is TBC until the guide is published (Feb 2027)."
+            },
+            {
+              "id": "ai.b3",
+              "kind": "subtopic",
+              "title": "Using technology applications",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ],
+              "notes": "Brief gives the title only; content detail TBC."
+            },
+            {
+              "id": "ai.b4",
+              "kind": "subtopic",
+              "title": "Exponentials",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.b5",
+              "kind": "subtopic",
+              "title": "Matrices",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "B5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai.c",
+          "kind": "topic",
+          "title": "Geometry",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "C",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 18,
+            "HL": 45
+          },
+          "children": [
+            {
+              "id": "ai.c1",
+              "kind": "subtopic",
+              "title": "Straight-line (coordinate) geometry",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.c2",
+              "kind": "subtopic",
+              "title": "Surface area, volume, arcs and sectors",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.c3",
+              "kind": "subtopic",
+              "title": "Trigonometry and its applications",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.c4",
+              "kind": "subtopic",
+              "title": "Vectors",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.c5",
+              "kind": "subtopic",
+              "title": "Graph theory",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "C5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai.d",
+          "kind": "topic",
+          "title": "Probability and statistics",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "D",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 36,
+            "HL": 52
+          },
+          "children": [
+            {
+              "id": "ai.d1",
+              "kind": "subtopic",
+              "title": "Single-variable data",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.d2",
+              "kind": "subtopic",
+              "title": "Two-variable data, correlation and regression",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.d3",
+              "kind": "subtopic",
+              "title": "Probability",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.d4",
+              "kind": "subtopic",
+              "title": "Probability distributions",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.d5",
+              "kind": "subtopic",
+              "title": "Inferential statistics (hypothesis tests)",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "D5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ],
+              "notes": "Exact tests at SL vs HL TBC for 2029."
+            }
+          ]
+        },
+        {
+          "id": "ai.e",
+          "kind": "topic",
+          "title": "Calculus",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-dp-2029-topic",
+              "code": "E",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "SL",
+            "HL"
+          ],
+          "hours": {
+            "SL": 19,
+            "HL": 41
+          },
+          "children": [
+            {
+              "id": "ai.e1",
+              "kind": "subtopic",
+              "title": "What a derivative is",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E1",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.e2",
+              "kind": "subtopic",
+              "title": "Differentiation techniques",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E2",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.e3",
+              "kind": "subtopic",
+              "title": "Integration techniques",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E3",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.e4",
+              "kind": "subtopic",
+              "title": "Problem solving with calculus",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E4",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "SL",
+                "HL"
+              ]
+            },
+            {
+              "id": "ai.e5",
+              "kind": "subtopic",
+              "title": "Differential equations",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-dp-2029-subtopic",
+                  "code": "E5",
+                  "verified": true
+                }
+              ],
+              "levels": [
+                "HL"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": "All papers technology-required in the 2029 brief.",
+      "hours": {
+        "SL": 150,
+        "HL": 240
+      }
+    },
+    {
+      "id": "myp",
+      "name": "MYP Mathematics",
+      "corpus_subject": null,
+      "in_corpus": false,
+      "ui_visible": false,
+      "program": "MYP",
+      "year_levels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "levels_offered": [
+        "Standard",
+        "Extended"
+      ],
+      "grading_scheme": "ib-myp-criteria",
+      "source_edition": "ib-myp-maths-2020",
+      "assessment_components": [
+        {
+          "id": "myp-crit",
+          "name": "Classroom assessment against criteria A–D",
+          "kind": "internal",
+          "levels": [
+            "Standard",
+            "Extended"
+          ],
+          "technology": "school-set",
+          "duration_min": null,
+          "weight_pct": null,
+          "marks": null,
+          "criteria": [
+            {
+              "code": "A",
+              "name": "Knowing and understanding",
+              "max": 8
+            },
+            {
+              "code": "B",
+              "name": "Investigating patterns",
+              "max": 8
+            },
+            {
+              "code": "C",
+              "name": "Communicating",
+              "max": 8
+            },
+            {
+              "code": "D",
+              "name": "Applying mathematics in real-life contexts",
+              "max": 8
+            }
+          ],
+          "note": "Four equally weighted criteria, eight achievement levels each (MYP brief). Summed /32 then converted to 1–7."
+        },
+        {
+          "id": "myp-eassess",
+          "name": "MYP 5 on-screen examination (optional, for MYP results/certificate)",
+          "kind": "eassessment",
+          "levels": [
+            "Standard",
+            "Extended"
+          ],
+          "technology": "on-screen",
+          "duration_min": null,
+          "weight_pct": null,
+          "marks": null,
+          "note": "Three tasks: A+C, B+C, C+D."
+        }
+      ],
+      "topics": [
+        {
+          "id": "myp.num",
+          "kind": "topic",
+          "title": "Number",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-myp-branch",
+              "code": "TBC",
+              "verified": false
+            }
+          ],
+          "levels": [
+            "Standard",
+            "Extended"
+          ],
+          "illustrative": true,
+          "children": [
+            {
+              "id": "myp.num.int",
+              "kind": "subtopic",
+              "title": "Integers, primes and number sets",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.num.fdp",
+              "kind": "subtopic",
+              "title": "Fractions, decimals and percentages",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.num.rat",
+              "kind": "subtopic",
+              "title": "Ratio, rate and proportion",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.num.ind",
+              "kind": "subtopic",
+              "title": "Powers, roots and scientific notation",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "notes": "Surds and fractional indices sit in Extended in many schools' plans — verify.",
+              "illustrative": true
+            },
+            {
+              "id": "myp.num.fin",
+              "kind": "subtopic",
+              "title": "Money maths in real contexts",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "notes": "Context, not a named MYP branch — schools choose.",
+              "illustrative": true
+            }
+          ]
+        },
+        {
+          "id": "myp.alg",
+          "kind": "topic",
+          "title": "Algebra",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-myp-branch",
+              "code": "TBC",
+              "verified": false
+            }
+          ],
+          "levels": [
+            "Standard",
+            "Extended"
+          ],
+          "illustrative": true,
+          "children": [
+            {
+              "id": "myp.alg.expr",
+              "kind": "subtopic",
+              "title": "Expressions, expanding and factorising",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.alg.lin",
+              "kind": "subtopic",
+              "title": "Linear equations and inequalities",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.alg.graph",
+              "kind": "subtopic",
+              "title": "Straight-line graphs and coordinate geometry",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.alg.quad",
+              "kind": "subtopic",
+              "title": "Quadratics and simultaneous equations",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.alg.func",
+              "kind": "subtopic",
+              "title": "Functions, logarithms and non-linear graphs",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Extended"
+              ],
+              "illustrative": true
+            }
+          ]
+        },
+        {
+          "id": "myp.geo",
+          "kind": "topic",
+          "title": "Geometry and trigonometry",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-myp-branch",
+              "code": "TBC",
+              "verified": false
+            }
+          ],
+          "levels": [
+            "Standard",
+            "Extended"
+          ],
+          "illustrative": true,
+          "children": [
+            {
+              "id": "myp.geo.ang",
+              "kind": "subtopic",
+              "title": "Angles, polygons and geometric reasoning",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.geo.mens",
+              "kind": "subtopic",
+              "title": "Perimeter, area, surface area and volume",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.geo.pyt",
+              "kind": "subtopic",
+              "title": "Pythagoras and right-triangle trig",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.geo.trans",
+              "kind": "subtopic",
+              "title": "Transformations, similarity and congruence",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.geo.adv",
+              "kind": "subtopic",
+              "title": "Sine and cosine rules, circle geometry, proof",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Extended"
+              ],
+              "illustrative": true
+            }
+          ]
+        },
+        {
+          "id": "myp.sta",
+          "kind": "topic",
+          "title": "Statistics and probability",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "ib-myp-branch",
+              "code": "TBC",
+              "verified": false
+            }
+          ],
+          "levels": [
+            "Standard",
+            "Extended"
+          ],
+          "illustrative": true,
+          "children": [
+            {
+              "id": "myp.sta.data",
+              "kind": "subtopic",
+              "title": "Collecting and displaying data",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.sta.cen",
+              "kind": "subtopic",
+              "title": "Centre and spread, box plots",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.sta.biv",
+              "kind": "subtopic",
+              "title": "Scatter plots and correlation",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.sta.prob",
+              "kind": "subtopic",
+              "title": "Probability, tree and Venn diagrams",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Standard",
+                "Extended"
+              ],
+              "illustrative": true
+            },
+            {
+              "id": "myp.sta.cond",
+              "kind": "subtopic",
+              "title": "Conditional probability",
+              "title_source": "paraphrased",
+              "corpus_topic": null,
+              "codes": [
+                {
+                  "scheme": "ib-myp-framework",
+                  "code": "TBC",
+                  "verified": false
+                }
+              ],
+              "levels": [
+                "Extended"
+              ],
+              "illustrative": true
+            }
+          ]
+        }
+      ],
+      "notes": "Year mapping is illustrative: MYP years 1–5 map to different Australian year levels by school. MYP content is a framework, not a numbered syllabus, so subtopics here are illustrative."
+    }
+  ]
+}

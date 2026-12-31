@@ -1,0 +1,126 @@
+{
+  "_note": "Resource SLOTS, not resources. No specific video URLs are invented: each slot is a YouTube search link or 'needs-link — teacher to pick'. Every slot ships verified=false until a teacher (or a reviewed library) confirms a specific item.",
+  "slots": [
+    {
+      "id": "pyth-345-tradies",
+      "topic_key": "pythagoras",
+      "kind": "video",
+      "title": "How builders square a corner with the 3-4-5 rule",
+      "hook": "Tradies check right angles with a tape measure",
+      "pitch": "Kids who swear they'll never use maths get to see a chippie prove a corner is square with nothing but a tape — Pythagoras, out in the wild.",
+      "suggested_use": "Play 2–3 minutes straight after the stretch question, then ask: why 3, 4 and 5?",
+      "search_query": "3 4 5 rule square corner builder tape measure",
+      "year_levels": [8, 9]
+    },
+    {
+      "id": "pyth-tv-diagonal",
+      "topic_key": "pythagoras",
+      "kind": "activity",
+      "title": "Is a '65-inch' TV really 65 inches?",
+      "hook": "Screen sizes are diagonals",
+      "pitch": "Students measure a screen's width and height, predict the diagonal, then check the box. Quick, physical and a little bit cheeky.",
+      "suggested_use": "Bring a tape measure; one pair measures the classroom screen while the rest predict.",
+      "search_query": null,
+      "year_levels": [8, 9]
+    },
+    {
+      "id": "lin-ramp-gradient",
+      "topic_key": "linear_equations",
+      "kind": "video",
+      "title": "Ramp gradients and why 1-in-14 matters",
+      "hook": "Accessible ramps are a gradient problem",
+      "pitch": "Rise over run stops being abstract when it decides whether someone in a wheelchair can get into the canteen.",
+      "suggested_use": "Pair with a walk to the nearest school ramp to estimate its rise and run.",
+      "search_query": "wheelchair ramp gradient 1 in 14 explained",
+      "year_levels": [7, 8, 9]
+    },
+    {
+      "id": "lin-tradie-quote",
+      "topic_key": "linear_equations",
+      "kind": "activity",
+      "title": "Decode a real tradie quote",
+      "hook": "Call-out fee + hourly rate = a linear model",
+      "pitch": "Every household gets these bills. Students find the 'intercept' and 'gradient' hiding in a plumber's invoice.",
+      "suggested_use": "Teacher to grab a de-identified quote or invoice template; students write the equation.",
+      "search_query": null,
+      "year_levels": [7, 8, 9]
+    },
+    {
+      "id": "trig-roof-pitch",
+      "topic_key": "trig_ratios",
+      "kind": "video",
+      "title": "How roofers work out roof pitch",
+      "hook": "Roof pitch is an inverse tan problem",
+      "pitch": "Every house on the walk home is a right-angled triangle. Shows tan⁻¹ doing an actual job, not just living in the textbook.",
+      "suggested_use": "Show after the stretch question; ask students to estimate the pitch of the school hall roof.",
+      "search_query": "how to calculate roof pitch angle rise and run",
+      "year_levels": [9, 10]
+    },
+    {
+      "id": "trig-clinometer",
+      "topic_key": "trig_ratios",
+      "kind": "activity",
+      "title": "Make a straw-and-protractor clinometer",
+      "hook": "Measure a tree's height without climbing it",
+      "pitch": "Five minutes of craft, then they're outside measuring the flagpole with tan. Big payoff for low prep.",
+      "suggested_use": "Needs protractors, straws, string and Blu Tack; best on a sunny Friday.",
+      "search_query": "make a clinometer protractor straw measure height trigonometry",
+      "year_levels": [9, 10]
+    },
+    {
+      "id": "fdp-discount-traps",
+      "topic_key": "fractions_percentages",
+      "kind": "video",
+      "title": "Sale maths: why 25% + 10% isn't 35% off",
+      "hook": "Stacked discounts at the shops",
+      "pitch": "Hits the most common percentage misconception with something they actually care about: buying stuff.",
+      "suggested_use": "Use after the stretch; get students to find a real 'extra 10% off' ad.",
+      "search_query": "stacked discounts percentage explained 25 off then 10 off",
+      "year_levels": [7, 8]
+    },
+    {
+      "id": "fn-rideshare-surge",
+      "topic_key": "y11_adv_functions",
+      "kind": "video",
+      "title": "How surge pricing works",
+      "hook": "Composite functions inside a rideshare app",
+      "pitch": "Gives g(f(x)) a story Year 11s already live: the Friday-night fare that somehow doubled.",
+      "suggested_use": "Watch, then have students write the fare as a composite and argue about f(g(x)).",
+      "search_query": "how surge pricing works rideshare explained",
+      "year_levels": [11]
+    },
+    {
+      "id": "fn-desmos-transformations",
+      "topic_key": "y11_adv_functions",
+      "kind": "activity",
+      "title": "Desmos slider play: domain and range",
+      "hook": "See the domain move as you drag",
+      "pitch": "Two minutes with sliders makes 'natural domain' click faster than any definition.",
+      "suggested_use": "Teacher to build or pick a Desmos graph with a slider on k in √(k − x).",
+      "search_query": null,
+      "year_levels": [11]
+    },
+    {
+      "id": "fin-phone-plans",
+      "topic_key": "y12_std2_financial",
+      "kind": "video",
+      "title": "Comparing phone plans without getting stung",
+      "hook": "Phone plan comparisons",
+      "pitch": "Standard 2 maths at its most real: every student in the room has a plan, and most are probably overpaying.",
+      "suggested_use": "Students pull up their own plan's inclusions (no account details) and re-run the stretch question.",
+      "search_query": "how to compare mobile phone plans australia data cost per gb",
+      "year_levels": [11, 12]
+    },
+    {
+      "id": "fin-car-depreciation",
+      "topic_key": "y12_std2_financial",
+      "kind": "activity",
+      "title": "What's a first car really worth in 5 years?",
+      "hook": "Depreciation on a car they'd actually buy",
+      "pitch": "Students pick a used car listing and project its value — declining balance suddenly matters.",
+      "suggested_use": "Teacher to pick 3 sample listings to project from; no live browsing needed.",
+      "search_query": null,
+      "year_levels": [11, 12]
+    }
+  ]
+}

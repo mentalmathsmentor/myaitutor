@@ -1,0 +1,130 @@
+MAIT / MORNING WARM-UP — Wednesday 17/02/2027
+
+Morning, Tomás!
+
+You've got 3 classes today. Each one's got a throwback, a today's-topic question and a real-world stretch. Have a squiz, swap anything that doesn't fit, and you're set.
+
+TODAY'S RUN SHEET
+  08:45  7M3     Fractions, decimals and percentages
+  10:55  8M5     Linear equations
+  13:25  11MAV   Functions — notation, domain and range
+
+================================================================
+7M3 · P1 08:45–09:40
+Year 7 Mathematics · Fractions, decimals and percentages
+================================================================
+
+1. [Throwback · ~2 min]
+   Quick one: 1/5 as a percentage?
+
+2. [Today's topic · ~3 min]
+   Write 1/8 as a decimal and as a percentage.
+
+3. [Real-world stretch · ~4 min]
+   A hoodie costs $80. It's marked 25% off, and the register takes a further 10% off the sale price. A mate says that's the same as 35% off. Are they right?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   1 ÷ 5 = 0.2, and 0.2 × 100 = 20%
+   Answer: 20%
+
+2. Today's topic
+   1/8 = 1 ÷ 8 = 0.125
+   Multiply by 100 for the percentage: 0.125 × 100 = 12.5%
+   Answer: 0.125 and 12.5%
+
+3. Real-world stretch
+   After 25% off: 80 × 0.75 = $60
+   Then 10% off that: 60 × 0.9 = $54.00
+   Straight 35% off: 80 × 0.65 = $52.00
+   Answer: Not quite — the second discount comes off a smaller number, so it's 32.5% off overall ($54.00), not 35% ($52.00).
+
+I found this for 7M3: Sale maths: why 25% + 10% isn't 35% off
+   Hits the most common percentage misconception with something they actually care about: buying stuff.
+   Try: Use after the stretch; get students to find a real 'extra 10% off' ad.
+   Search: https://www.youtube.com/results?search_query=stacked+discounts+percentage+explained+25+off+then+10+off  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+================================================================
+8M5 · P3 10:55–11:50
+Year 8 Mathematics · Linear equations
+================================================================
+
+1. [Throwback · Fractions, Decimals and Percentages · ~2 min]
+   Quick one: 1/5 as a percentage?
+
+2. [Today's topic · ~3 min]
+   Solve 4(x − 3) = 12
+
+3. [Real-world stretch · ~4 min]
+   A wheelchair ramp rises 0.5 m over a horizontal run of 7 m. Find its gradient as a fraction. The builder's rule of thumb is no steeper than 1 in 14. Does it pass?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   1 ÷ 5 = 0.2, and 0.2 × 100 = 20%
+   Answer: 20%
+
+2. Today's topic
+   Divide both sides by 4: x − 3 = 3
+   Add 3: x = 6
+   Check: 4(6 − 3) = 4 × 3 = 12 ✓
+   Answer: x = 6
+
+3. Real-world stretch
+   gradient = rise/run = 0.5/7 = 1/14
+   That's exactly 1 in 14, right on the limit.
+   Answer: 1 in 14 — passes.
+   Teacher note: the 1-in-14 figure is framed as a rule of thumb here; check the current Australian access standard before quoting it as law.
+
+I found this for 8M5: Ramp gradients and why 1-in-14 matters
+   Rise over run stops being abstract when it decides whether someone in a wheelchair can get into the canteen.
+   Try: Pair with a walk to the nearest school ramp to estimate its rise and run.
+   Search: https://www.youtube.com/results?search_query=wheelchair+ramp+gradient+1+in+14+explained  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+================================================================
+11MAV · P5 13:25–14:20
+Year 11 Mathematics Advanced · Functions — notation, domain and range
+================================================================
+
+1. [Throwback · Trigonometry and Pythagoras — right-angled trigonometry · ~2 min]
+   Which trig ratio links the opposite and the adjacent sides to an angle θ?
+
+2. [Today's topic · ~3 min]
+   State the natural domain and range of f(x) = √(5 − x).
+
+3. [Real-world stretch · ~4 min]
+   A rideshare app prices a trip of d km at f(d) = 3.5 + 1.8d (in AUD). In peak hour a surge multiplier applies: g(x) = 1.2x. Find g(f(d)), then the peak-hour fare for a trip of 8 km. Does f(g(d)) mean the same thing?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   tan θ = O/A (SOH CAH TOA)
+   Answer: tan
+
+2. Today's topic
+   The expression under the root can't be negative: 5 − x ≥ 0 ⇒ x ≤ 5
+   A square root is never negative, and it hits 0 at x = 5.
+   Answer: Domain x ≤ 5 (i.e. (−∞, 5]); range y ≥ 0 (i.e. [0, ∞))
+
+3. Real-world stretch
+   g(f(d)) = 1.2(3.5 + 1.8d) = 4.2 + 2.16d
+   g(f(8)) = 1.2(3.5 + 14.4) = 1.2 × 17.9 = 21.48
+   Answer: $21.48. And no: f(g(d)) would surge the distance, not the fare — order of composition matters.
+
+I found this for 11MAV: How surge pricing works
+   Gives g(f(x)) a story Year 11s already live: the Friday-night fare that somehow doubled.
+   Try: Watch, then have students write the fare as a composite and argue about f(g(x)).
+   Search: https://www.youtube.com/results?search_query=how+surge+pricing+works+rideshare+explained  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+----------------------------------------------------------------
+AI draft — teacher to review. Nothing goes to students until you say so.
+
+Why now? You usually open your email around 08:44 on Wednesdays, but your first class starts at 08:45, so this came at 08:30 to give you a proper look before the bell.
+
+Change my time: #  ·  Pause for a week: #  ·  Turn off morning warm-ups: #
+
+MAIT · MyAITutor.au · for Mr Reyes · prototype preview, not sent

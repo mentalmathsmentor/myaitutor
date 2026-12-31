@@ -1,0 +1,995 @@
+{
+  "schema_version": "0.1.0",
+  "frameworks": [
+    "nesa",
+    "ib"
+  ],
+  "generated_by": "AI draft — teacher to review",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "strength_legend": {
+    "strong": "Same core idea, similar depth. A MAIT item for one could be reused for the other with light edits.",
+    "partial": "Overlapping idea, different depth or framing. Needs adapting.",
+    "related": "Shares a context or skill only. Treat as a pointer, not a match."
+  },
+  "known_gaps": [
+    {
+      "node": "ib:aa.a4",
+      "note": "Complex numbers: NESA puts these in Extension 2 (not in corpus or this sample)."
+    },
+    {
+      "node": "ib:aa.e6",
+      "note": "Maclaurin series: no HSC equivalent."
+    },
+    {
+      "node": "ib:ai.b5",
+      "note": "Matrices: no current HSC maths equivalent."
+    },
+    {
+      "node": "nesa:ms2.em",
+      "note": "Australian wages and tax are NESA-specific."
+    },
+    {
+      "node": "nesa:me1.fwf",
+      "note": "Parametric equations have no IB DP maths home."
+    }
+  ],
+  "links": [
+    {
+      "from": "nesa:mav.wwf",
+      "to": "ib:aa.b1",
+      "strength": "strong",
+      "id": "cw-001"
+    },
+    {
+      "from": "nesa:mav.wwf",
+      "to": "ib:aa.a5",
+      "strength": "partial",
+      "note": "Algebraic manipulation (indices, surds, quadratics) sits under number & algebra in IB.",
+      "id": "cw-002"
+    },
+    {
+      "from": "nesa:mav.wwf",
+      "to": "ib:aa.b2",
+      "strength": "partial",
+      "note": "Quadratic and cubic graphs; IB SL treats quadratics, HL goes further with polynomials.",
+      "id": "cw-003"
+    },
+    {
+      "from": "nesa:mav.gt",
+      "to": "ib:aa.b5",
+      "strength": "strong",
+      "id": "cw-004"
+    },
+    {
+      "from": "nesa:mav.fgt",
+      "to": "ib:aa.b4",
+      "strength": "strong",
+      "note": "Transformations of trig graphs.",
+      "id": "cw-005"
+    },
+    {
+      "from": "nesa:mav.fgt",
+      "to": "ib:aa.b5",
+      "strength": "partial",
+      "id": "cw-006"
+    },
+    {
+      "from": "nesa:mav.tam",
+      "to": "ib:aa.c2",
+      "strength": "strong",
+      "id": "cw-007"
+    },
+    {
+      "from": "nesa:mav.tam",
+      "to": "ib:aa.c1",
+      "strength": "partial",
+      "note": "Radians, arc length and sector area live in IB measurement.",
+      "id": "cw-008"
+    },
+    {
+      "from": "nesa:mav.tia",
+      "to": "ib:aa.b4",
+      "strength": "partial",
+      "note": "Where identities and equations land in the 2029 structure is TBC; in the 2021 guide they're under geometry & trig.",
+      "id": "cw-009"
+    },
+    {
+      "from": "nesa:mav.itd",
+      "to": "ib:aa.e1",
+      "strength": "strong",
+      "id": "cw-010"
+    },
+    {
+      "from": "nesa:mav.eal",
+      "to": "ib:aa.a2",
+      "strength": "strong",
+      "id": "cw-011"
+    },
+    {
+      "from": "nesa:mav.eal",
+      "to": "ib:aa.b3",
+      "strength": "partial",
+      "note": "Graphs of exponentials and logs.",
+      "id": "cw-012"
+    },
+    {
+      "from": "nesa:mav.pad",
+      "to": "ib:aa.d2",
+      "strength": "strong",
+      "id": "cw-013"
+    },
+    {
+      "from": "nesa:mav.pad",
+      "to": "ib:aa.d1",
+      "strength": "strong",
+      "id": "cw-014"
+    },
+    {
+      "from": "nesa:mav.sas",
+      "to": "ib:aa.a1",
+      "strength": "strong",
+      "id": "cw-015"
+    },
+    {
+      "from": "nesa:mav.dc",
+      "to": "ib:aa.e2",
+      "strength": "strong",
+      "id": "cw-016"
+    },
+    {
+      "from": "nesa:mav.ic",
+      "to": "ib:aa.e3",
+      "strength": "strong",
+      "id": "cw-017"
+    },
+    {
+      "from": "nesa:mav.aoc",
+      "to": "ib:aa.e4",
+      "strength": "strong",
+      "id": "cw-018"
+    },
+    {
+      "from": "nesa:mav.rv",
+      "to": "ib:aa.d3",
+      "strength": "strong",
+      "note": "Both cover discrete RVs and the normal distribution; continuous RVs are deeper at HL.",
+      "id": "cw-019"
+    },
+    {
+      "from": "nesa:mav.fm",
+      "to": "ib:ai.b2",
+      "strength": "related",
+      "note": "AA drops financial applications in 2029. Closest home is AI (TBC).",
+      "id": "cw-020"
+    },
+    {
+      "from": "nesa:mav.wwf",
+      "to": "ib:ai.a5",
+      "strength": "partial",
+      "note": "Piecewise functions.",
+      "id": "cw-021"
+    },
+    {
+      "from": "nesa:mav.wwf",
+      "to": "ib:ai.a1",
+      "strength": "partial",
+      "id": "cw-022"
+    },
+    {
+      "from": "nesa:mav.fgt",
+      "to": "ib:ai.a4",
+      "strength": "partial",
+      "note": "Modelling with trig functions.",
+      "id": "cw-023"
+    },
+    {
+      "from": "nesa:mav.itd",
+      "to": "ib:ai.e1",
+      "strength": "strong",
+      "id": "cw-024"
+    },
+    {
+      "from": "nesa:mav.dc",
+      "to": "ib:ai.e2",
+      "strength": "partial",
+      "note": "AI's differentiation is lighter on exp/log/trig rules.",
+      "id": "cw-025"
+    },
+    {
+      "from": "nesa:mav.ic",
+      "to": "ib:ai.e3",
+      "strength": "partial",
+      "id": "cw-026"
+    },
+    {
+      "from": "nesa:mav.aoc",
+      "to": "ib:ai.e4",
+      "strength": "strong",
+      "id": "cw-027"
+    },
+    {
+      "from": "nesa:mav.rv",
+      "to": "ib:ai.d4",
+      "strength": "strong",
+      "id": "cw-028"
+    },
+    {
+      "from": "nesa:mav.pad",
+      "to": "ib:ai.d3",
+      "strength": "strong",
+      "id": "cw-029"
+    },
+    {
+      "from": "nesa:mav.sas",
+      "to": "ib:ai.b2",
+      "strength": "strong",
+      "id": "cw-030"
+    },
+    {
+      "from": "nesa:mav.eal",
+      "to": "ib:ai.b4",
+      "strength": "partial",
+      "id": "cw-031"
+    },
+    {
+      "from": "nesa:mav.tam",
+      "to": "ib:ai.c3",
+      "strength": "strong",
+      "id": "cw-032"
+    },
+    {
+      "from": "nesa:mav.gt",
+      "to": "ib:ai.a6",
+      "strength": "strong",
+      "note": "Graph transformations are AI HL only.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-033"
+    },
+    {
+      "from": "nesa:mav.fgt",
+      "to": "ib:ai.a6",
+      "strength": "partial",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-034"
+    },
+    {
+      "from": "nesa:me1.fwf",
+      "to": "ib:aa.b1",
+      "strength": "partial",
+      "note": "Inverse functions match; parametric equations have no AA home.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-035"
+    },
+    {
+      "from": "nesa:me1.fwf",
+      "to": "ib:aa.b3",
+      "strength": "related",
+      "note": "Rational-function inequalities overlap with HL work on asymptotes.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-036"
+    },
+    {
+      "from": "nesa:me1.pol",
+      "to": "ib:aa.b2",
+      "strength": "strong",
+      "note": "Factor/remainder theorems and sums/products of roots are AA HL.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-037"
+    },
+    {
+      "from": "nesa:me1.ft",
+      "to": "ib:aa.c2",
+      "strength": "partial",
+      "note": "3D trig problems.",
+      "id": "cw-038"
+    },
+    {
+      "from": "nesa:me1.ft",
+      "to": "ib:aa.b4",
+      "strength": "partial",
+      "note": "Compound and double-angle work is HL in the 2021 guide.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-039"
+    },
+    {
+      "from": "nesa:me1.pnc",
+      "to": "ib:aa.a3",
+      "strength": "strong",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-040"
+    },
+    {
+      "from": "nesa:me1.bt",
+      "to": "ib:aa.a3",
+      "strength": "strong",
+      "note": "Binomial expansion is in SL; general proofs/identities go further at HL.",
+      "id": "cw-041"
+    },
+    {
+      "from": "nesa:me1.pmi",
+      "to": "ib:aa.a5",
+      "strength": "strong",
+      "note": "Induction is AA HL.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-042"
+    },
+    {
+      "from": "nesa:me1.vec",
+      "to": "ib:aa.c3",
+      "strength": "partial",
+      "note": "IB HL vectors focus on lines and planes in 3D; Ext 1 leans into 2D motion and projectiles.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-043"
+    },
+    {
+      "from": "nesa:me1.itf",
+      "to": "ib:aa.b4",
+      "strength": "partial",
+      "note": "Inverse trig functions are AA HL.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-044"
+    },
+    {
+      "from": "nesa:me1.fcs",
+      "to": "ib:aa.e3",
+      "strength": "strong",
+      "note": "Integration by substitution (HL depth).",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-045"
+    },
+    {
+      "from": "nesa:me1.fcs",
+      "to": "ib:aa.e2",
+      "strength": "partial",
+      "id": "cw-046"
+    },
+    {
+      "from": "nesa:me1.fac",
+      "to": "ib:aa.e5",
+      "strength": "partial",
+      "note": "Separable differential equations; AA HL also does more DE methods.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-047"
+    },
+    {
+      "from": "nesa:me1.fac",
+      "to": "ib:aa.e4",
+      "strength": "strong",
+      "note": "Related rates and volumes of revolution are HL.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-048"
+    },
+    {
+      "from": "nesa:me1.bin",
+      "to": "ib:aa.d3",
+      "strength": "strong",
+      "note": "Binomial distribution. Sampling distribution / CLT has no AA home.",
+      "id": "cw-049"
+    },
+    {
+      "from": "nesa:me1.bin",
+      "to": "ib:ai.d5",
+      "strength": "related",
+      "note": "Sampling and inference are closer to AI's inferential statistics.",
+      "id": "cw-050"
+    },
+    {
+      "from": "nesa:me1.vec",
+      "to": "ib:ai.c4",
+      "strength": "partial",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-051"
+    },
+    {
+      "from": "nesa:me1.fac",
+      "to": "ib:ai.e5",
+      "strength": "partial",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-052"
+    },
+    {
+      "from": "nesa:ms2.fae",
+      "to": "ib:ai.a1",
+      "strength": "partial",
+      "note": "Substituting into and rearranging formulas.",
+      "id": "cw-053"
+    },
+    {
+      "from": "nesa:ms2.lr",
+      "to": "ib:ai.c1",
+      "strength": "strong",
+      "id": "cw-054"
+    },
+    {
+      "from": "nesa:ms2.lr",
+      "to": "ib:ai.a1",
+      "strength": "partial",
+      "note": "Linear models.",
+      "id": "cw-055"
+    },
+    {
+      "from": "nesa:ms2.aom",
+      "to": "ib:ai.b1",
+      "strength": "strong",
+      "note": "Measurement error and rounding.",
+      "id": "cw-056"
+    },
+    {
+      "from": "nesa:ms2.aom",
+      "to": "ib:ai.c2",
+      "strength": "strong",
+      "id": "cw-057"
+    },
+    {
+      "from": "nesa:ms2.tal",
+      "to": "ib:ai.c2",
+      "strength": "related",
+      "note": "Arc length on Earth's surface; time zones have no IB home.",
+      "id": "cw-058"
+    },
+    {
+      "from": "nesa:ms2.npt",
+      "to": "ib:ai.c5",
+      "strength": "strong",
+      "note": "Graph theory is AI HL only.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-059"
+    },
+    {
+      "from": "nesa:ms2.da",
+      "to": "ib:ai.d1",
+      "strength": "strong",
+      "id": "cw-060"
+    },
+    {
+      "from": "nesa:ms2.ar",
+      "to": "ib:ai.a2",
+      "strength": "strong",
+      "note": "Quadratic models.",
+      "id": "cw-061"
+    },
+    {
+      "from": "nesa:ms2.ar",
+      "to": "ib:ai.a3",
+      "strength": "strong",
+      "note": "Exponential and reciprocal models.",
+      "id": "cw-062"
+    },
+    {
+      "from": "nesa:ms2.ar",
+      "to": "ib:ai.b4",
+      "strength": "partial",
+      "id": "cw-063"
+    },
+    {
+      "from": "nesa:ms2.ial",
+      "to": "ib:ai.b2",
+      "strength": "partial",
+      "note": "Compound interest via sequences in the 2021 guide; 2029 placement TBC.",
+      "id": "cw-064"
+    },
+    {
+      "from": "nesa:ms2.ann",
+      "to": "ib:ai.b3",
+      "strength": "partial",
+      "note": "Financial solver work — 2029 placement TBC.",
+      "id": "cw-065"
+    },
+    {
+      "from": "nesa:ms2.trg",
+      "to": "ib:ai.c3",
+      "strength": "strong",
+      "id": "cw-066"
+    },
+    {
+      "from": "nesa:ms2.rar",
+      "to": "ib:ai.a1",
+      "strength": "related",
+      "id": "cw-067"
+    },
+    {
+      "from": "nesa:ms2.nf",
+      "to": "ib:ai.c5",
+      "strength": "partial",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-068"
+    },
+    {
+      "from": "nesa:ms2.cpa",
+      "to": "ib:ai.c5",
+      "strength": "related",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-069"
+    },
+    {
+      "from": "nesa:ms2.bda",
+      "to": "ib:ai.d2",
+      "strength": "strong",
+      "id": "cw-070"
+    },
+    {
+      "from": "nesa:ms2.rfp",
+      "to": "ib:ai.d3",
+      "strength": "strong",
+      "id": "cw-071"
+    },
+    {
+      "from": "nesa:ms2.nd",
+      "to": "ib:ai.d4",
+      "strength": "strong",
+      "id": "cw-072"
+    },
+    {
+      "from": "nesa:ms1.ar",
+      "to": "ib:ai.a1",
+      "strength": "partial",
+      "id": "cw-073"
+    },
+    {
+      "from": "nesa:ms1.inv",
+      "to": "ib:ai.b2",
+      "strength": "partial",
+      "id": "cw-074"
+    },
+    {
+      "from": "nesa:ms1.dal",
+      "to": "ib:ai.b3",
+      "strength": "related",
+      "id": "cw-075"
+    },
+    {
+      "from": "nesa:ms1.rt",
+      "to": "ib:ai.c3",
+      "strength": "partial",
+      "note": "Right-angled only.",
+      "id": "cw-076"
+    },
+    {
+      "from": "nesa:ms1.bda",
+      "to": "ib:ai.d2",
+      "strength": "strong",
+      "id": "cw-077"
+    },
+    {
+      "from": "nesa:ms1.rar",
+      "to": "ib:ai.a1",
+      "strength": "related",
+      "id": "cw-078"
+    },
+    {
+      "from": "nesa:ms1.rfp",
+      "to": "ib:ai.d3",
+      "strength": "strong",
+      "id": "cw-079"
+    },
+    {
+      "from": "nesa:s4.int",
+      "to": "ib:myp.num.int",
+      "strength": "strong",
+      "id": "cw-080"
+    },
+    {
+      "from": "nesa:s4.fdp",
+      "to": "ib:myp.num.fdp",
+      "strength": "strong",
+      "id": "cw-081"
+    },
+    {
+      "from": "nesa:s4.rat",
+      "to": "ib:myp.num.rat",
+      "strength": "strong",
+      "id": "cw-082"
+    },
+    {
+      "from": "nesa:s4.alg",
+      "to": "ib:myp.alg.expr",
+      "strength": "strong",
+      "id": "cw-083"
+    },
+    {
+      "from": "nesa:s4.ind",
+      "to": "ib:myp.num.ind",
+      "strength": "partial",
+      "id": "cw-084"
+    },
+    {
+      "from": "nesa:s4.equ",
+      "to": "ib:myp.alg.lin",
+      "strength": "strong",
+      "id": "cw-085"
+    },
+    {
+      "from": "nesa:s4.lin",
+      "to": "ib:myp.alg.graph",
+      "strength": "strong",
+      "id": "cw-086"
+    },
+    {
+      "from": "nesa:s4.len",
+      "to": "ib:myp.geo.mens",
+      "strength": "strong",
+      "id": "cw-087"
+    },
+    {
+      "from": "nesa:s4.pyt",
+      "to": "ib:myp.geo.pyt",
+      "strength": "strong",
+      "note": "Pythagoras: $a^2+b^2=c^2$. The tradie check — measure 3 m and 4 m along two walls; if the diagonal is 5 m the corner is square, because $3^2+4^2=5^2$.",
+      "id": "cw-088"
+    },
+    {
+      "from": "nesa:s4.are",
+      "to": "ib:myp.geo.mens",
+      "strength": "strong",
+      "id": "cw-089"
+    },
+    {
+      "from": "nesa:s4.vol",
+      "to": "ib:myp.geo.mens",
+      "strength": "strong",
+      "id": "cw-090"
+    },
+    {
+      "from": "nesa:s4.ang",
+      "to": "ib:myp.geo.ang",
+      "strength": "strong",
+      "id": "cw-091"
+    },
+    {
+      "from": "nesa:s4.geo",
+      "to": "ib:myp.geo.ang",
+      "strength": "strong",
+      "id": "cw-092"
+    },
+    {
+      "from": "nesa:s4.datc",
+      "to": "ib:myp.sta.data",
+      "strength": "strong",
+      "id": "cw-093"
+    },
+    {
+      "from": "nesa:s4.data",
+      "to": "ib:myp.sta.cen",
+      "strength": "strong",
+      "id": "cw-094"
+    },
+    {
+      "from": "nesa:s4.pro",
+      "to": "ib:myp.sta.prob",
+      "strength": "strong",
+      "id": "cw-095"
+    },
+    {
+      "from": "nesa:s5.fina",
+      "to": "ib:myp.num.fin",
+      "strength": "partial",
+      "note": "MYP uses money as a context; NESA names it as content.",
+      "id": "cw-096"
+    },
+    {
+      "from": "nesa:s5.finb",
+      "to": "ib:myp.num.fin",
+      "strength": "partial",
+      "id": "cw-097"
+    },
+    {
+      "from": "nesa:s5.alga",
+      "to": "ib:myp.alg.expr",
+      "strength": "strong",
+      "id": "cw-098"
+    },
+    {
+      "from": "nesa:s5.algb",
+      "to": "ib:myp.alg.expr",
+      "strength": "strong",
+      "id": "cw-099"
+    },
+    {
+      "from": "nesa:s5.algc",
+      "to": "ib:myp.alg.quad",
+      "strength": "partial",
+      "id": "cw-100"
+    },
+    {
+      "from": "nesa:s5.inda",
+      "to": "ib:myp.num.ind",
+      "strength": "strong",
+      "id": "cw-101"
+    },
+    {
+      "from": "nesa:s5.indb",
+      "to": "ib:myp.num.ind",
+      "strength": "strong",
+      "id": "cw-102"
+    },
+    {
+      "from": "nesa:s5.indc",
+      "to": "ib:myp.num.ind",
+      "strength": "partial",
+      "note": "Surds and fractional indices.",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-103"
+    },
+    {
+      "from": "nesa:s5.equa",
+      "to": "ib:myp.alg.lin",
+      "strength": "strong",
+      "id": "cw-104"
+    },
+    {
+      "from": "nesa:s5.equb",
+      "to": "ib:myp.alg.quad",
+      "strength": "strong",
+      "id": "cw-105"
+    },
+    {
+      "from": "nesa:s5.equc",
+      "to": "ib:myp.alg.quad",
+      "strength": "strong",
+      "id": "cw-106"
+    },
+    {
+      "from": "nesa:s5.lina",
+      "to": "ib:myp.alg.graph",
+      "strength": "strong",
+      "id": "cw-107"
+    },
+    {
+      "from": "nesa:s5.linb",
+      "to": "ib:myp.alg.graph",
+      "strength": "strong",
+      "id": "cw-108"
+    },
+    {
+      "from": "nesa:s5.linc",
+      "to": "ib:myp.alg.graph",
+      "strength": "partial",
+      "id": "cw-109"
+    },
+    {
+      "from": "nesa:s5.linc",
+      "to": "ib:myp.geo.trans",
+      "strength": "partial",
+      "note": "Transformations on the plane.",
+      "id": "cw-110"
+    },
+    {
+      "from": "nesa:s5.nlia",
+      "to": "ib:myp.alg.quad",
+      "strength": "partial",
+      "id": "cw-111"
+    },
+    {
+      "from": "nesa:s5.nlib",
+      "to": "ib:myp.alg.quad",
+      "strength": "partial",
+      "id": "cw-112"
+    },
+    {
+      "from": "nesa:s5.nlic",
+      "to": "ib:myp.alg.func",
+      "strength": "strong",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-113"
+    },
+    {
+      "from": "nesa:s5.mag",
+      "to": "ib:myp.num.ind",
+      "strength": "partial",
+      "note": "Scientific notation and significant figures.",
+      "id": "cw-114"
+    },
+    {
+      "from": "nesa:s5.trga",
+      "to": "ib:myp.geo.pyt",
+      "strength": "strong",
+      "id": "cw-115"
+    },
+    {
+      "from": "nesa:s5.trgb",
+      "to": "ib:myp.geo.pyt",
+      "strength": "strong",
+      "id": "cw-116"
+    },
+    {
+      "from": "nesa:s5.trgc",
+      "to": "ib:myp.geo.adv",
+      "strength": "strong",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-117"
+    },
+    {
+      "from": "nesa:s5.trgd",
+      "to": "ib:myp.geo.adv",
+      "strength": "partial",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-118"
+    },
+    {
+      "from": "nesa:s5.area",
+      "to": "ib:myp.geo.mens",
+      "strength": "strong",
+      "id": "cw-119"
+    },
+    {
+      "from": "nesa:s5.areb",
+      "to": "ib:myp.geo.mens",
+      "strength": "strong",
+      "id": "cw-120"
+    },
+    {
+      "from": "nesa:s5.vola",
+      "to": "ib:myp.geo.mens",
+      "strength": "strong",
+      "id": "cw-121"
+    },
+    {
+      "from": "nesa:s5.volb",
+      "to": "ib:myp.geo.mens",
+      "strength": "strong",
+      "id": "cw-122"
+    },
+    {
+      "from": "nesa:s5.geoa",
+      "to": "ib:myp.geo.trans",
+      "strength": "strong",
+      "id": "cw-123"
+    },
+    {
+      "from": "nesa:s5.geob",
+      "to": "ib:myp.geo.trans",
+      "strength": "strong",
+      "id": "cw-124"
+    },
+    {
+      "from": "nesa:s5.geoc",
+      "to": "ib:myp.geo.adv",
+      "strength": "partial",
+      "note": "Formal proof.",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-125"
+    },
+    {
+      "from": "nesa:s5.data",
+      "to": "ib:myp.sta.cen",
+      "strength": "strong",
+      "id": "cw-126"
+    },
+    {
+      "from": "nesa:s5.datb",
+      "to": "ib:myp.sta.biv",
+      "strength": "strong",
+      "id": "cw-127"
+    },
+    {
+      "from": "nesa:s5.datc",
+      "to": "ib:myp.sta.data",
+      "strength": "partial",
+      "note": "A full inquiry cycle — also good IA groundwork.",
+      "id": "cw-128"
+    },
+    {
+      "from": "nesa:s5.proa",
+      "to": "ib:myp.sta.prob",
+      "strength": "strong",
+      "id": "cw-129"
+    },
+    {
+      "from": "nesa:s5.prob",
+      "to": "ib:myp.sta.cond",
+      "strength": "strong",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-130"
+    },
+    {
+      "from": "nesa:s5.vara",
+      "to": "ib:myp.num.rat",
+      "strength": "partial",
+      "id": "cw-131"
+    },
+    {
+      "from": "nesa:s5.varb",
+      "to": "ib:myp.alg.func",
+      "strength": "related",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-132"
+    },
+    {
+      "from": "nesa:s5.pol",
+      "to": "ib:myp.alg.func",
+      "strength": "partial",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-133"
+    },
+    {
+      "from": "nesa:s5.log",
+      "to": "ib:myp.alg.func",
+      "strength": "strong",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-134"
+    },
+    {
+      "from": "nesa:s5.fnc",
+      "to": "ib:myp.alg.func",
+      "strength": "strong",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-135"
+    },
+    {
+      "from": "nesa:s5.cir",
+      "to": "ib:myp.geo.adv",
+      "strength": "strong",
+      "to_levels": [
+        "Extended"
+      ],
+      "id": "cw-136"
+    },
+    {
+      "from": "nesa:s5.net",
+      "to": "ib:ai.c5",
+      "strength": "related",
+      "note": "No MYP home; networks next appear in DP AI HL graph theory.",
+      "to_levels": [
+        "HL"
+      ],
+      "id": "cw-137"
+    }
+  ]
+}
