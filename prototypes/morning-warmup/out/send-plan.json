@@ -1,0 +1,591 @@
+{
+  "_note": "Prototype output. Nothing is sent or scheduled. Times are Australia/Sydney.",
+  "date": "2027-02-17",
+  "date_display": "17/02/2027",
+  "timezone": "Australia/Sydney",
+  "school": "Sample High School",
+  "config": {
+    "lead_minutes": 10,
+    "default_first_check": "07:15",
+    "min_gap_before_first_class": 15,
+    "morning_window": [
+      "04:00",
+      "11:00"
+    ],
+    "min_samples": 3,
+    "earliest_send": "05:30"
+  },
+  "decisions": [
+    {
+      "teacher_id": "t-bennett",
+      "day": "2027-02-17",
+      "status": "send",
+      "reason": "lands just before usual first check",
+      "send_at": "2027-02-17T05:50:00+11:00",
+      "usual_first_check": "06:03",
+      "basis": "weekday-history",
+      "samples": 6,
+      "dropped_outliers": 0,
+      "confidence": "high",
+      "capped_by_first_class": false,
+      "first_class_start": "08:45",
+      "day_display": "17/02/2027",
+      "send_at_local": "05:50",
+      "teacher": "Ms Bennett",
+      "email": "a.bennett@example.com",
+      "subject": "Your warm-ups for Wednesday — 3 classes, ready to go",
+      "classes": [
+        "8M2",
+        "9M1",
+        "12MS2"
+      ]
+    },
+    {
+      "teacher_id": "t-reyes",
+      "day": "2027-02-17",
+      "status": "send",
+      "reason": "capped: lands 15+ min before first class",
+      "send_at": "2027-02-17T08:30:00+11:00",
+      "usual_first_check": "08:44",
+      "basis": "weekday-history",
+      "samples": 6,
+      "dropped_outliers": 0,
+      "confidence": "high",
+      "capped_by_first_class": true,
+      "first_class_start": "08:45",
+      "day_display": "17/02/2027",
+      "send_at_local": "08:30",
+      "teacher": "Mr Reyes",
+      "email": "t.reyes@example.com",
+      "subject": "Your warm-ups for Wednesday — 3 classes, ready to go",
+      "classes": [
+        "7M3",
+        "8M5",
+        "11MAV"
+      ]
+    },
+    {
+      "teacher_id": "t-okafor",
+      "day": "2027-02-17",
+      "status": "send",
+      "reason": "lands just before usual first check",
+      "send_at": "2027-02-17T07:10:00+11:00",
+      "usual_first_check": "07:21",
+      "basis": "all-weekdays",
+      "samples": 14,
+      "dropped_outliers": 2,
+      "confidence": "medium",
+      "capped_by_first_class": false,
+      "first_class_start": "09:40",
+      "day_display": "17/02/2027",
+      "send_at_local": "07:10",
+      "teacher": "Ms Okafor",
+      "email": "h.okafor@example.com",
+      "subject": "Your warm-ups for Wednesday — 3 classes, ready to go",
+      "classes": [
+        "10M1",
+        "9M3",
+        "12MS2B"
+      ]
+    }
+  ],
+  "lookahead": {
+    "days": [
+      {
+        "iso": "2027-02-01",
+        "label": "Mon 01/02"
+      },
+      {
+        "iso": "2027-02-02",
+        "label": "Tue 02/02"
+      },
+      {
+        "iso": "2027-02-03",
+        "label": "Wed 03/02"
+      },
+      {
+        "iso": "2027-02-04",
+        "label": "Thu 04/02"
+      },
+      {
+        "iso": "2027-02-05",
+        "label": "Fri 05/02"
+      },
+      {
+        "iso": "2027-02-06",
+        "label": "Sat 06/02"
+      },
+      {
+        "iso": "2027-02-07",
+        "label": "Sun 07/02"
+      },
+      {
+        "iso": "2027-02-08",
+        "label": "Mon 08/02"
+      },
+      {
+        "iso": "2027-02-09",
+        "label": "Tue 09/02"
+      },
+      {
+        "iso": "2027-02-10",
+        "label": "Wed 10/02"
+      },
+      {
+        "iso": "2027-02-11",
+        "label": "Thu 11/02"
+      },
+      {
+        "iso": "2027-02-12",
+        "label": "Fri 12/02"
+      },
+      {
+        "iso": "2027-02-13",
+        "label": "Sat 13/02"
+      },
+      {
+        "iso": "2027-02-14",
+        "label": "Sun 14/02"
+      },
+      {
+        "iso": "2027-02-15",
+        "label": "Mon 15/02"
+      },
+      {
+        "iso": "2027-02-16",
+        "label": "Tue 16/02"
+      },
+      {
+        "iso": "2027-02-17",
+        "label": "Wed 17/02"
+      },
+      {
+        "iso": "2027-02-18",
+        "label": "Thu 18/02"
+      },
+      {
+        "iso": "2027-02-19",
+        "label": "Fri 19/02"
+      }
+    ],
+    "rows": [
+      {
+        "teacher": "Ms Bennett",
+        "id": "t-bennett",
+        "cells": [
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "school development day",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "school development day",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "05:50",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "05:50",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "06:20",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "05:55",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "06:00",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "05:50",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "05:50",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "06:20",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "05:55",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "06:00",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "05:50",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "05:50",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "06:20",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          }
+        ]
+      },
+      {
+        "teacher": "Mr Reyes",
+        "id": "t-reyes",
+        "cells": [
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "school development day",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "school development day",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "08:30",
+            "reason": "capped: lands 15+ min before first class",
+            "capped": true,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "no classes on the timetable today",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "08:15",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "08:15",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "08:15",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "08:30",
+            "reason": "capped: lands 15+ min before first class",
+            "capped": true,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "no classes on the timetable today",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "08:15",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "08:15",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "08:15",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "08:30",
+            "reason": "capped: lands 15+ min before first class",
+            "capped": true,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "no classes on the timetable today",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "08:15",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          }
+        ]
+      },
+      {
+        "teacher": "Ms Okafor",
+        "id": "t-okafor",
+        "cells": [
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "school development day",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "school development day",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "all-weekdays"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "07:05",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "07:00",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "all-weekdays"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "skip",
+            "send_at": null,
+            "reason": "weekend",
+            "capped": false,
+            "basis": ""
+          },
+          {
+            "status": "send",
+            "send_at": "07:05",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "07:00",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "all-weekdays"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          },
+          {
+            "status": "send",
+            "send_at": "07:10",
+            "reason": "lands just before usual first check",
+            "capped": false,
+            "basis": "weekday-history"
+          }
+        ]
+      }
+    ]
+  }
+}

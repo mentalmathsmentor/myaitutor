@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myaitutor.au/schemas/curriculum-framework/0.1.0",
+  "title": "MAIT curriculum framework (framework-agnostic)",
+  "description": "One file per framework (NESA, IB, ...). Hierarchy: framework -> course -> topic -> subtopic. Topic and subtopic share one node shape so either can be a crosswalk endpoint. Titles are MAIT paraphrases; official codes are identifiers only. corpus_subject / corpus_topic are the join keys onto vector_chunks.subject and vector_chunks.metadata_json->>'topic'.",
+  "type": "object",
+  "required": ["schema_version", "framework", "courses"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "framework": {"$ref": "#/$defs/framework"},
+    "courses": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/course"}}
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.\\-]*$",
+      "description": "Lower-case, dot-separated. Unique within a framework file. Cross-file references use '<framework_id>:<node id>'."
+    },
+    "date_au": {
+      "type": "string",
+      "pattern": "^\\d{2}/\\d{2}/\\d{4}$",
+      "description": "DD/MM/YYYY (Australian format)."
+    },
+    "levels": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "description": "Levels at which this node is taught, e.g. ['SL','HL'], ['HL'], ['Core'], ['Path'], ['Standard','Extended']. Must be a subset of the course's levels_offered."
+    },
+    "per_level_number": {
+      "type": ["object", "null"],
+      "additionalProperties": {"type": "number", "minimum": 0},
+      "description": "Map of level -> number, e.g. {'SL': 90, 'HL': 120}."
+    },
+    "framework": {
+      "type": "object",
+      "required": ["id", "name", "authority", "licence", "grading_schemes", "source_editions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9\\-]*$"},
+        "name": {"type": "string", "minLength": 1},
+        "authority": {"type": "string", "minLength": 1},
+        "jurisdiction": {"type": "string"},
+        "licence": {
+          "type": "object",
+          "required": ["reproduction", "summary", "source_url", "read_on"],
+          "additionalProperties": false,
+          "properties": {
+            "reproduction": {"enum": ["paraphrase-only", "licensed-excerpts", "open"]},
+            "summary": {"type": "string", "minLength": 1},
+            "source_url": {"type": "string", "pattern": "^https://"},
+            "read_on": {"$ref": "#/$defs/date_au"}
+          }
+        },
+        "grading_schemes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/grading_scheme"}},
+        "source_editions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source_edition"}}
+      }
+    },
+    "grading_scheme": {
+      "type": "object",
+      "required": ["id", "label", "kind", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"type": "string"},
+        "kind": {"enum": ["bands", "grades", "criterion-levels", "marks"]},
+        "scale": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "note": {"type": "string"}
+      }
+    },
+    "source_edition": {
+      "type": "object",
+      "required": ["id", "title", "publisher", "status", "url", "read_on"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string"},
+        "publisher": {"type": "string"},
+        "first_teaching": {"type": ["string", "null"]},
+        "first_assessment": {"type": ["string", "null"]},
+        "status": {"enum": ["current", "upcoming", "superseded"]},
+        "url": {"type": "string", "pattern": "^https://"},
+        "read_on": {"$ref": "#/$defs/date_au"},
+        "note": {"type": "string"}
+      }
+    },
+    "course": {
+      "type": "object",
+      "required": ["id", "name", "corpus_subject", "in_corpus", "ui_visible", "program", "year_levels", "levels_offered", "grading_scheme", "source_edition", "assessment_components", "topics"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "corpus_subject": {
+          "type": ["string", "null"],
+          "description": "Exact vector_chunks.subject string when in_corpus is true (canon §3 lists the five valid strings). Null otherwise."
+        },
+        "in_corpus": {"type": "boolean"},
+        "ui_visible": {"type": "boolean", "description": "Canon §8 guardrail: must be false when in_corpus is false."},
+        "program": {"type": "string", "description": "e.g. Stage 4, Stage 6, DP, MYP."},
+        "year_levels": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0, "maximum": 13}},
+        "levels_offered": {"$ref": "#/$defs/levels"},
+        "grading_scheme": {"$ref": "#/$defs/id"},
+        "source_edition": {"$ref": "#/$defs/id"},
+        "hours": {"$ref": "#/$defs/per_level_number"},
+        "notes": {"type": "string"},
+        "assessment_components": {"type": "array", "items": {"$ref": "#/$defs/assessment_component"}},
+        "topics": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}}
+      }
+    },
+    "assessment_component": {
+      "type": "object",
+      "required": ["id", "name", "kind", "levels", "technology"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "kind": {"enum": ["exam", "internal", "eassessment"]},
+        "levels": {"type": ["array", "null"], "items": {"type": "string"}},
+        "technology": {"enum": ["none", "required", "allowed", "calculator-allowed", "school-set", "on-screen"]},
+        "duration_min": {"$ref": "#/$defs/per_level_number"},
+        "weight_pct": {"$ref": "#/$defs/per_level_number"},
+        "marks": {"$ref": "#/$defs/per_level_number"},
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "name", "max"],
+            "additionalProperties": false,
+            "properties": {
+              "code": {"type": "string"},
+              "name": {"type": "string"},
+              "max": {"type": "integer", "minimum": 1}
+            }
+          }
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "code": {
+      "type": "object",
+      "required": ["scheme", "code", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {"type": "string", "description": "e.g. nesa-outcome, ib-dp-2029-topic, ib-dp-2029-subtopic, ib-myp-framework."},
+        "code": {"type": "string", "minLength": 1, "description": "Official identifier, or 'TBC' when not confirmed."},
+        "verified": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "kind", "title", "title_source", "corpus_topic", "codes", "levels"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["topic", "subtopic"]},
+        "title": {"type": "string", "minLength": 1, "maxLength": 90, "description": "MAIT's own words. Never syllabus prose."},
+        "title_source": {"enum": ["paraphrased", "official_name"]},
+        "corpus_topic": {
+          "type": ["string", "null"],
+          "description": "Exact metadata_json->>'topic' join key when the course is in the corpus; null otherwise."
+        },
+        "codes": {"type": "array", "items": {"$ref": "#/$defs/code"}},
+        "levels": {"$ref": "#/$defs/levels"},
+        "year_levels": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 13}},
+        "hours": {"$ref": "#/$defs/per_level_number"},
+        "illustrative": {"type": "boolean", "description": "True when the structure is MAIT's best guess, not an official breakdown."},
+        "notes": {"type": "string"},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/node"}}
+      }
+    },
+    "crosswalk": {
+      "description": "Shape of crosswalk.json (validated by validate.py, kept here as the single contract).",
+      "type": "object",
+      "required": ["schema_version", "frameworks", "generated_by", "strength_legend", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "frameworks": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "generated_by": {"type": "string"},
+        "reviewed_by": {"type": ["string", "null"]},
+        "reviewed_on": {"type": ["string", "null"]},
+        "strength_legend": {
+          "type": "object",
+          "required": ["strong", "partial", "related"],
+          "additionalProperties": false,
+          "properties": {"strong": {"type": "string"}, "partial": {"type": "string"}, "related": {"type": "string"}}
+        },
+        "known_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["node", "note"],
+            "additionalProperties": false,
+            "properties": {"node": {"type": "string", "pattern": "^[a-z][a-z0-9\\-]*:[a-z0-9][a-z0-9.\\-]*$"}, "note": {"type": "string"}}
+          }
+        },
+        "links": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "from", "to", "strength"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^cw-\\d{3,}$"},
+              "from": {"type": "string", "pattern": "^[a-z][a-z0-9\\-]*:[a-z0-9][a-z0-9.\\-]*$"},
+              "to": {"type": "string", "pattern": "^[a-z][a-z0-9\\-]*:[a-z0-9][a-z0-9.\\-]*$"},
+              "strength": {"enum": ["strong", "partial", "related"]},
+              "to_levels": {"type": "array", "items": {"type": "string"}, "description": "Restrict the link to these levels of the target course (e.g. HL only)."},
+              "note": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

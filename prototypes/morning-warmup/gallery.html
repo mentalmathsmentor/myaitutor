@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAIT · Morning Warm-up · preview gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="data.js"></script>
+<style>
+  :root{
+    --bg:#07080D; --s1:#0E1119; --s2:#151925; --s3:#1E2332; --line:#262C40;
+    --fg:#ECEAF6; --mu:#8D93AE; --violet:#994BF1; --violet2:#B98CFF; --cyan:#31DCF6;
+    --solar:#FFC61A; --aurora:#17CFB0; --mars:#EE5B2B;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Outfit,system-ui,sans-serif;letter-spacing:-.01em}
+  body{min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(153,75,241,.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(49,220,246,.12), transparent 60%),
+      radial-gradient(700px 400px at 50% 110%, rgba(255,198,26,.08), transparent 60%),
+      var(--bg);}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+    background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 80%,#fff6,transparent),
+      radial-gradient(1px 1px at 40% 60%,#fff5,transparent),radial-gradient(1px 1px at 90% 20%,#fff7,transparent),
+      radial-gradient(1px 1px at 10% 85%,#fff5,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff9,transparent);
+    background-size:600px 600px}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:1360px;margin:0 auto;padding:28px 28px 80px;position:relative}
+  header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:.22em;font-size:13px;color:var(--cyan)}
+  .brand span{color:var(--violet2)} .brand b{color:var(--fg);font-weight:500}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mu)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--solar);box-shadow:0 0 10px var(--solar)}
+  h1{font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.035em;margin:44px 0 14px;font-weight:700;max-width:980px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--solar),var(--violet2) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:#BFC3DA;font-size:18px;max-width:760px;line-height:1.55;margin:0 0 34px}
+  .teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+  .tcard{all:unset;cursor:pointer;display:block;padding:20px 22px;border-radius:var(--r);border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));transition:transform .25s,border-color .25s,box-shadow .25s;
+    position:relative;overflow:hidden;opacity:0;animation:rise .6s forwards}
+  .tcard:nth-child(2){animation-delay:.08s}.tcard:nth-child(3){animation-delay:.16s}
+  .tcard:hover{transform:translateY(-2px);border-color:#3A4166}
+  .tcard[aria-pressed="true"]{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),0 18px 60px -20px rgba(153,75,241,.6)}
+  .tcard .habit{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+  .tcard .nm{font-size:22px;font-weight:600;margin:6px 0 2px}
+  .tcard .cls{color:var(--mu);font-size:13.5px}
+  .tcard .when{position:absolute;right:20px;top:18px;text-align:right}
+  .tcard .when b{display:block;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--solar);letter-spacing:-.02em}
+  .tcard .when small{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+  .panel{border:1px solid var(--line);border-radius:var(--r);background:rgba(14,17,25,.78);backdrop-filter:blur(8px)}
+  .panel h2{margin:0;font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);font-weight:500}
+  .ph{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+  .pb{padding:18px 20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .stat{padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+  .stat small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+  .stat b{display:block;margin-top:4px;font-size:20px;font-weight:600}
+  .why{margin:14px 0 0;color:#C9CDE6;line-height:1.55;font-size:15px}
+  svg text{font-family:'JetBrains Mono',monospace}
+  .seg{display:inline-flex;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-size:12.5px;font-family:'JetBrains Mono',monospace;color:var(--mu)}
+  .seg button[aria-pressed="true"]{background:var(--s3);color:var(--fg);box-shadow:inset 0 0 0 1px #3A4166}
+  .frame-wrap{display:flex;justify-content:center;background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 10px,transparent 10px 20px),var(--s1);
+    border-radius:0 0 var(--r) var(--r);padding:18px;min-height:600px}
+  iframe{border:0;background:#fff;border-radius:14px;width:100%;height:1150px;transition:width .35s ease, box-shadow .35s;box-shadow:0 30px 80px -30px #000}
+  iframe.phone{width:390px;height:844px;border-radius:34px;box-shadow:0 0 0 10px #1a1d29,0 0 0 11px #2a2f44,0 30px 80px -30px #000}
+  .subj{font-size:15px;font-weight:600}
+  .subj small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu);font-weight:400;margin-top:3px}
+  a.open{color:var(--cyan);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12px}
+  .tabs{display:flex;gap:6px}
+  .wu{padding:4px 0 6px}
+  .wu h3{margin:16px 0 8px;font-size:18px;display:flex;gap:10px;align-items:baseline}
+  .wu h3 span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu);font-weight:400}
+  .q{padding:12px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line);margin-bottom:8px}
+  .q .lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+  .q .lab.retrieval{color:var(--cyan)} .q .lab.current{color:var(--violet2)} .q .lab.stretch{color:var(--solar)}
+  .q p{margin:6px 0 0;line-height:1.55}
+  .q details{margin-top:8px;color:#B7BCD6;font-size:14px}
+  .q summary{cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu)}
+  pre{white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.55;
+    background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px;color:#C9CDE6;max-height:520px;overflow:auto;margin:0}
+  .look{overflow-x:auto}
+  table.lk{border-collapse:separate;border-spacing:4px;width:100%;min-width:980px}
+  table.lk th{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--mu);font-weight:500;text-align:center;padding:4px 2px;white-space:nowrap}
+  table.lk th.rowh{text-align:left;font-family:Outfit;font-size:14px;color:var(--fg);font-weight:600;padding-right:10px}
+  table.lk td{height:46px;border-radius:10px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;position:relative}
+  td.send{background:linear-gradient(180deg,rgba(153,75,241,.22),rgba(153,75,241,.1));border:1px solid rgba(153,75,241,.45);color:var(--fg)}
+  td.send.capped{border-color:rgba(255,198,26,.7)}
+  td.send.capped::after{content:"⏱";position:absolute;top:2px;right:4px;font-size:9px}
+  td.skip{background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px);border:1px dashed var(--line);color:#5E647D;font-size:9.5px;line-height:1.15;padding:0 3px}
+  td.today{outline:2px solid var(--solar);outline-offset:1px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);margin-top:12px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .ai{margin-top:26px;padding:16px 20px;border-radius:var(--r);border:1px solid #3D2C70;background:linear-gradient(90deg,rgba(153,75,241,.16),rgba(49,220,246,.06));
+    display:flex;gap:14px;align-items:center;font-weight:600}
+  .ai small{display:block;font-weight:400;color:#B7BCD6;margin-top:2px}
+  footer{margin-top:28px;color:#5E647D;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em}
+  .sec{margin-top:20px}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr}.teachers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">MAIT<span> / </span><b>MORNING WARM-UP</b></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="pill"><span class="dot"></span><span id="datePill">—</span></span>
+      <span class="pill">prototype · fictional sample data · nothing is sent</span>
+    </div>
+  </header>
+
+  <h1>Warm-ups that land <em>right when they open their inbox.</em></h1>
+  <p class="lede">Each teacher gets one email a school morning: three openers per class (a throwback, today's topic, a real-world stretch), answers underneath, and one thing worth showing the room. Timed to their own habits, never inside the 15 minutes before the bell.</p>
+
+  <div class="teachers" id="teachers"></div>
+
+  <div class="grid">
+    <div>
+      <section class="panel">
+        <div class="ph"><h2>When it lands</h2><span class="pill mono" id="basisPill">—</span></div>
+        <div class="pb">
+          <svg id="plot" viewBox="0 0 640 230" width="100%" role="img" aria-label="Historical first email checks and planned send time"></svg>
+          <div class="stats" id="stats"></div>
+          <p class="why" id="why"></p>
+        </div>
+      </section>
+
+      <section class="panel sec">
+        <div class="ph"><h2>Under the hood</h2>
+          <div class="seg tabs" id="hoodTabs">
+            <button aria-pressed="true" data-k="wu">Warm-ups (KaTeX)</button>
+            <button aria-pressed="false" data-k="prompt">Gemini prompt</button>
+            <button aria-pressed="false" data-k="schema">JSON schema</button>
+          </div>
+        </div>
+        <div class="pb" id="hood"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="ph">
+        <div class="subj" id="subject">—<small>—</small></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="seg" id="modeSeg">
+            <button aria-pressed="true" data-k="html">Light</button>
+            <button aria-pressed="false" data-k="dark">Dark</button>
+            <button aria-pressed="false" data-k="txt">Plain text</button>
+          </div>
+          <div class="seg" id="deviceSeg">
+            <button aria-pressed="true" data-k="desk">Desktop</button>
+            <button aria-pressed="false" data-k="phone">Phone</button>
+          </div>
+          <a class="open" id="openLink" href="#" target="_blank" rel="noopener">open ↗</a>
+        </div>
+      </div>
+      <div class="frame-wrap"><iframe id="frame" title="Email preview"></iframe></div>
+    </section>
+  </div>
+
+  <section class="panel sec">
+    <div class="ph"><h2>Three-week lookahead · would-send times</h2><span class="pill mono">Term 1 2027 · NSW Eastern division sample calendar</span></div>
+    <div class="pb look">
+      <table class="lk" id="look"></table>
+      <div class="legend">
+        <span><i style="background:rgba(153,75,241,.45)"></i>would send (Australia/Sydney time)</span>
+        <span><i style="background:rgba(255,198,26,.7)"></i>⏱ pulled earlier so it lands 15+ min before first class</span>
+        <span><i style="border:1px dashed #5E647D"></i>no email: weekend, development day, holidays, or no classes</span>
+        <span><i style="outline:2px solid var(--solar)"></i>the preview date</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ai"><span style="font-size:22px">⚑</span><div>AI draft — teacher to review. Nothing goes to students until you say so.<small>Every question, answer and resource suggestion in these previews is a draft. Resource links are YouTube searches, not checked clips.</small></div></div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function(){
+  const D = window.MW_DATA;
+  if(!D){document.body.innerHTML='<p style="padding:40px;font-family:monospace">data.js missing. Run python3 preview.py first.</p>';return;}
+  const HABITS = {"t-bennett":"Early bird","t-reyes":"Just before the bell","t-okafor":"All over the shop"};
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  const fmt = m => { m=Math.round(m); return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+  const toM = hhmm => hhmm ? (+hhmm.slice(0,2))*60 + (+hhmm.slice(3,5)) : null;
+  let cur = 0, mode = "html", device = "desk", hood = "wu";
+
+  document.getElementById("datePill").textContent = D.weekday + " " + D.date_display + " · " + D.school;
+  document.getElementById("foot").textContent =
+    "Lead time " + D.config.lead_minutes + " min · default first check " + D.config.default_first_check +
+    " · morning window " + D.config.morning_window.join("–") + " · never before " + D.config.earliest_send +
+    " · min " + D.config.min_samples + " samples per weekday · regenerate with: python3 preview.py --date DD/MM/YYYY";
+
+  const tWrap = document.getElementById("teachers");
+  D.teachers.forEach((t,i) => {
+    const b = document.createElement("button");
+    b.className = "tcard"; b.setAttribute("aria-pressed", i===0);
+    const send = t.decision.send_at_local || "—";
+    b.innerHTML = `<div class="when"><b>${esc(send)}</b><small>${t.decision.status==="send"?"would send":"no email"}</small></div>
+      <div class="habit">${esc(HABITS[t.id]||"")}</div><div class="nm">${esc(t.name)}</div>
+      <div class="cls">${t.classes.map(c=>esc(c.name)).join(" · ")}</div>`;
+    b.onclick = () => { cur=i; [...tWrap.children].forEach((x,j)=>x.setAttribute("aria-pressed", j===i)); render(); };
+    tWrap.appendChild(b);
+  });
+
+  function seg(id, cb){ const el=document.getElementById(id); el.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
+    el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===btn)); cb(btn.dataset.k); }); }
+  seg("modeSeg", k=>{mode=k; frame();});
+  seg("deviceSeg", k=>{device=k; frame();});
+  seg("hoodTabs", k=>{hood=k; renderHood();});
+
+  function frame(){
+    const t = D.teachers[cur], f = document.getElementById("frame"), file = t.files[mode];
+    f.className = device==="phone" ? "phone" : "";
+    if(!file){ f.removeAttribute("src"); f.srcdoc = '<p style="font-family:sans-serif;padding:30px">No email today: '+esc(t.decision.reason)+'</p>'; return; }
+    f.removeAttribute("srcdoc"); f.src = file;
+    document.getElementById("openLink").href = file;
+  }
+
+  function plot(t){
+    const svg = document.getElementById("plot"), W=640, H=230, L=34, R=16, T=26, B=36;
+    const lo=4*60+30, hi=10*60+30, x = m => L + (Math.max(lo,Math.min(hi,m))-lo)/(hi-lo)*(W-L-R);
+    const d = t.decision, send = toM(d.send_at_local), usual = toM(d.usual_first_check), first = toM(d.first_class_start);
+    let s = `<defs><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#17CFB0" stop-opacity="0"/><stop offset="1" stop-color="#17CFB0" stop-opacity=".22"/></linearGradient></defs>`;
+    for(let h=5; h<=10; h++){ const xx=x(h*60); s+=`<line x1="${xx}" x2="${xx}" y1="${T}" y2="${H-B}" stroke="#1E2332"/><text x="${xx}" y="${H-B+18}" fill="#5E647D" font-size="10" text-anchor="middle">${String(h).padStart(2,"0")}:00</text>`; }
+    if(first){ s+=`<rect x="${x(first-15)}" y="${T}" width="${x(first)-x(first-15)}" height="${H-B-T}" fill="url(#cap)"/>`;
+      s+=`<line x1="${x(first)}" x2="${x(first)}" y1="${T-8}" y2="${H-B}" stroke="#17CFB0" stroke-width="2"/><text x="${x(first)+4}" y="${T-12}" fill="#17CFB0" font-size="10">first class ${d.first_class_start}</text>`; }
+    // dots: one row per weekday Mon..Fri
+    const rows = ["Mon","Tue","Wed","Thu","Fri"], rowY = i => T+14+i*((H-B-T-20)/4);
+    rows.forEach((r,i)=> s+=`<text x="${L-6}" y="${rowY(i)+3}" fill="#5E647D" font-size="9.5" text-anchor="end">${r}</text>`);
+    t.history.forEach((p,k)=>{
+      const ri = rows.indexOf(p.weekday); if(ri<0) return;
+      const cx=x(p.minutes), cy=rowY(ri)+((k%3)-1)*3;
+      if(p.in_pool && p.kept) s+=`<circle cx="${cx}" cy="${cy}" r="4.2" fill="#B98CFF"><title>${p.date} first check ${fmt(p.minutes)}</title></circle>`;
+      else if(p.in_pool) s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#EE5B2B" stroke-width="1.6"><title>${p.date} ${fmt(p.minutes)} — ignored as an outlier</title></circle>`;
+      else s+=`<circle cx="${cx}" cy="${cy}" r="3" fill="#3A4166"><title>${p.date} ${fmt(p.minutes)} (other weekday)</title></circle>`;
+    });
+    if(usual){ s+=`<line x1="${x(usual)}" x2="${x(usual)}" y1="${T-4}" y2="${H-B}" stroke="#31DCF6" stroke-dasharray="4 4" stroke-width="1.6"/><text x="${x(usual)+4}" y="${H-B-4}" fill="#31DCF6" font-size="10">usual ${d.usual_first_check}</text>`; }
+    if(send){ const sx=x(send); s+=`<line x1="${sx}" x2="${sx}" y1="${T-4}" y2="${H-B}" stroke="#FFC61A" stroke-width="2.4"/>
+      <circle cx="${sx}" cy="${T-4}" r="6" fill="#FFC61A"><animate attributeName="r" values="5;8;5" dur="2.4s" repeatCount="indefinite"/></circle>
+      <text x="${sx-8}" y="${T-12}" fill="#FFC61A" font-size="11" font-weight="700" text-anchor="end">sends ${d.send_at_local}</text>`; }
+    svg.innerHTML = s;
+  }
+
+  function renderHood(){
+    const t = D.teachers[cur], el = document.getElementById("hood");
+    if(hood==="wu"){
+      el.innerHTML = t.warmups.map(w=>`<div class="wu"><h3>${esc(w.class)} <span>${esc(w.period)} ${esc(w.start)} · ${esc(w.topic)}</span></h3>${
+        w.questions.map(q=>`<div class="q"><div class="lab ${q.slot}">${esc(q.label)}${q.slot==="retrieval"?" · "+esc(q.topic):""}</div>${q.q.map(p=>`<p>${md(p)}</p>`).join("")}
+        <details><summary>worked answer</summary>${q.a.map(p=>`<p>${md(p)}</p>`).join("")}</details></div>`).join("")
+      }</div>`).join("") + `<p style="color:var(--mu);font-size:13px;margin:12px 0 0">This is the house format the app stores (Markdown + $…$ maths, money as "N dollars"), rendered with KaTeX. The email converts the same source to Unicode because inboxes don't run JavaScript.</p>`;
+      if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+    } else if(hood==="prompt"){
+      el.innerHTML = t.prompt ? `<p style="margin:0 0 10px;color:#C9CDE6">What the real system would send for <b>${esc(t.prompt.class)}</b> (model: ${esc(t.prompt.model)}). System instruction: <span class="mono">${esc(t.prompt.system)}</span>. Chunks are placeholders.</p><pre>${esc(t.prompt.user)}</pre>` : "<p>No classes today.</p>";
+    } else {
+      el.innerHTML = t.prompt ? `<p style="margin:0 0 10px;color:#C9CDE6">A plain <span class="mono">ExoskeletonResponse</span>. The three slots ride on the existing optional <span class="mono">QuestionSetItem.id</span>, so the live contract doesn't change.</p><pre>${esc(JSON.stringify(t.prompt.schema,null,2))}</pre>` : "<p>No classes today.</p>";
+    }
+  }
+
+  function render(){
+    const t = D.teachers[cur], d = t.decision;
+    document.getElementById("subject").innerHTML = `${esc(d.subject || "No email today")}<small>to ${esc(t.email)} · ${d.status==="send" ? "would send "+esc(d.send_at_local)+" "+esc(D.weekday) : esc(d.reason)}</small>`;
+    const basisText = {"weekday-history":"learned from their "+D.weekday+"s","all-weekdays":"pooled weekdays (few "+D.weekday+"s on record)","default":"default time","teacher-set":"teacher-set time"}[d.basis] || d.reason;
+    document.getElementById("basisPill").textContent = basisText + " · confidence " + d.confidence;
+    const stats = [["Usual first check", d.usual_first_check||"—"],["Would send", d.send_at_local||"—"],["First class", d.first_class_start||"—"],
+                   ["Mornings used", d.samples],["Outliers ignored", d.dropped_outliers],["Lead time", D.config.lead_minutes+" min"]];
+    document.getElementById("stats").innerHTML = stats.map(([k,v])=>`<div class="stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
+    let why;
+    if(d.status!=="send") why = "No email today: "+d.reason+".";
+    else if(d.capped_by_first_class) why = `${t.first_name} usually opens email around ${d.usual_first_check} on ${D.weekday}s, but the first class is at ${d.first_class_start}. Ten minutes before their habit would be too close to the bell, so it's pulled back to ${d.send_at_local}.`;
+    else if(d.basis==="all-weekdays"){
+      const n = t.history.filter(p=>p.weekday===D.weekday.slice(0,3)).length;
+      const out = t.history.filter(p=>p.in_pool && !p.kept).map(p=>fmt(p.minutes)+" on "+p.date);
+      why = `Only ${n} ${D.weekday}${n===1?"":"s"} on record, so this pools every weekday and lands ${D.config.lead_minutes} minutes before the typical weekday check (${d.usual_first_check}).` +
+        (out.length ? ` Hollow orange rings are mornings ignored as one-offs: ${out.join(", ")}.` : "");
+    }
+    else why = `${t.first_name} reliably opens email around ${d.usual_first_check} on ${D.weekday}s. The brief lands ${D.config.lead_minutes} minutes earlier, rounded down to a tidy ${d.send_at_local}. Evening and lunchtime opens are ignored.`;
+    document.getElementById("why").textContent = why;
+    plot(t); frame(); renderHood();
+  }
+
+  // lookahead grid
+  const lk = document.getElementById("look"), L = D.lookahead;
+  let h = "<tr><th></th>" + L.days.map(d=>`<th>${esc(d.label)}</th>`).join("") + "</tr>";
+  L.rows.forEach(r=>{
+    h += `<tr><th class="rowh">${esc(r.teacher)}</th>` + r.cells.map((c,i)=>{
+      const today = L.days[i].iso===D.date ? " today" : "";
+      if(c.status==="send") return `<td class="send${c.capped?" capped":""}${today}" title="${esc(c.reason)} · ${esc(c.basis)}">${esc(c.send_at)}</td>`;
+      const short = {"weekend":"wknd","school development day":"dev day","school holidays":"hols","no classes on the timetable today":"no classes"}[c.reason] || c.reason;
+      return `<td class="skip${today}" title="${esc(c.reason)}">${esc(short)}</td>`;
+    }).join("") + "</tr>";
+  });
+  lk.innerHTML = h;
+
+  window.addEventListener("load", ()=>render());
+  render();
+})();
+</script>
+</body>
+</html>

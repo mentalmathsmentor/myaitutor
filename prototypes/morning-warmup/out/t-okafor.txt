@@ -1,0 +1,126 @@
+MAIT / MORNING WARM-UP — Wednesday 17/02/2027
+
+Morning, Hana!
+
+You've got 3 classes today. Each one's got a throwback, a today's-topic question and a real-world stretch. Have a squiz, swap anything that doesn't fit, and you're set.
+
+TODAY'S RUN SHEET
+  09:40  10M1    Trigonometry — finding sides and angles
+  10:55  9M3     Pythagoras' theorem
+  14:20  12MS2B  Financial Mathematics — investments and depreciation
+
+================================================================
+10M1 · P2 09:40–10:35
+Year 10 Mathematics · Trigonometry — finding sides and angles
+================================================================
+
+1. [Throwback · Trigonometry and Pythagoras — Pythagoras' theorem · ~2 min]
+   Is a triangle with sides 7, 24 and 25 right-angled? Show how you know.
+
+2. [Today's topic · ~3 min]
+   In a right-angled triangle, the angle θ = 25° and the side adjacent to it is 12 cm. Find the opposite side, correct to 1 decimal place.
+
+3. [Real-world stretch · ~4 min]
+   A roof rises 1.2 m from the gutter to the ridge over a horizontal distance of 4.5 m. Find the roof pitch (the angle with the horizontal) to 1 decimal place. The tiler says these tiles need at least 20°. Are we OK?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   Test the longest side: a² + b² = 49 + 576 = 625 and c² = 25² = 625
+   625 = 625, so yes, it is right-angled (converse of Pythagoras).
+
+2. Today's topic
+   Opposite and adjacent, so use tan: tan θ = O/A
+   O = 12 tan 25° = 12 × 0.4663 ≈ 5.6
+   Answer: 5.6 cm (calculator in degree mode!)
+
+3. Real-world stretch
+   Rise is opposite the angle, run is adjacent, so use tan: tan θ = 1.2/4.5
+   θ = tan⁻¹(1.2/4.5) ≈ 14.9°
+   Answer: 14.9° — too flat for those tiles; go metal or raise the ridge.
+
+I found this for 10M1: How roofers work out roof pitch
+   Every house on the walk home is a right-angled triangle. Shows tan⁻¹ doing an actual job, not just living in the textbook.
+   Try: Show after the stretch question; ask students to estimate the pitch of the school hall roof.
+   Search: https://www.youtube.com/results?search_query=how+to+calculate+roof+pitch+angle+rise+and+run  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+================================================================
+9M3 · P3 10:55–11:50
+Year 9 Mathematics · Pythagoras' theorem
+================================================================
+
+1. [Throwback · Fractions, Decimals and Percentages · ~2 min]
+   Quick one: 1/5 as a percentage?
+
+2. [Today's topic · ~3 min]
+   A right-angled triangle has shorter sides 8 cm and 15 cm. Find the hypotenuse.
+
+3. [Real-world stretch · ~4 min]
+   A 5 m ladder leans against a wall with its foot 1.4 m from the wall. How high up the wall does it reach?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   1 ÷ 5 = 0.2, and 0.2 × 100 = 20%
+   Answer: 20%
+
+2. Today's topic
+   c² = a² + b² = 8² + 15² = 64 + 225 = 289
+   c = √289 = 17
+   Answer: 17 cm
+
+3. Real-world stretch
+   h² = 5² − 1.4² = 25.00 − 1.96 = 23.04
+   h = √23.04 = 4.8
+   Answer: 4.8 m
+
+I found this for 9M3: How builders square a corner with the 3-4-5 rule
+   Kids who swear they'll never use maths get to see a chippie prove a corner is square with nothing but a tape — Pythagoras, out in the wild.
+   Try: Play 2–3 minutes straight after the stretch question, then ask: why 3, 4 and 5?
+   Search: https://www.youtube.com/results?search_query=3+4+5+rule+square+corner+builder+tape+measure  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+================================================================
+12MS2B · P6 14:20–15:15
+Year 12 Mathematics Standard 2 · Financial Mathematics — investments and depreciation
+================================================================
+
+1. [Throwback · Fractions, Decimals and Percentages · ~2 min]
+   Quick one: 1/4 as a percentage?
+
+2. [Today's topic · ~3 min]
+   A ute bought for $32,000 depreciates at 12% p.a. (declining balance). What's it worth after 4 years?
+
+3. [Real-world stretch · ~4 min]
+   Plan A: $39 a month, 50 GB included. Plan B: $25 a month with 20 GB, then $8 for each extra 10 GB block (or part of one). Jess uses about 55 GB a month. Which plan is cheaper for Jess, and by how much over 12 months?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   1 ÷ 4 = 0.25, and 0.25 × 100 = 25%
+   Answer: 25%
+
+2. Today's topic
+   S = V₀(1 − r)ⁿ = 32000(1 − 0.12)⁴ = 32000 × 0.88⁴
+   Answer: $19,190.25 — note it never hits zero under declining balance, unlike straight-line.
+
+3. Real-world stretch
+   Plan A only covers 50 GB, so Jess would blow the cap — Plan A isn't enough on its own.
+   Plan B: 35 GB over means 4 blocks: 25 + 4 × 8 = $57 a month.
+   Answer: Plan B at $57 a month ($684 a year), unless Plan A's excess charges are known — great discussion of hidden costs.
+
+I found this for 12MS2B: Comparing phone plans without getting stung
+   Standard 2 maths at its most real: every student in the room has a plan, and most are probably overpaying.
+   Try: Students pull up their own plan's inclusions (no account details) and re-run the stretch question.
+   Search: https://www.youtube.com/results?search_query=how+to+compare+mobile+phone+plans+australia+data+cost+per+gb  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+----------------------------------------------------------------
+AI draft — teacher to review. Nothing goes to students until you say so.
+
+Why now? Your Wednesdays are a bit unpredictable, so this lands at 07:10, a few minutes before your usual weekday check (around 07:21).
+
+Change my time: #  ·  Pause for a week: #  ·  Turn off morning warm-ups: #
+
+MAIT · MyAITutor.au · for Ms Okafor · prototype preview, not sent

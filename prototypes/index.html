@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAIT prototypes</title>
+<meta name="claude:search" content="A launch page for five MyAITutor prototypes: a tutor session surface, a classroom teacher dashboard, a student practice app, a teacher morning warm-up email and an IB-to-HSC curriculum crosswalk. Dark deep-space design with purple and cyan accents. Each card opens a clickable prototype that runs on fictional sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080d;--s1:#0f121b;--s2:#161a26;--ink:#f3f3ee;--mute:#8a93a6;--pur:#9a4cf0;--cy:#2fd8ee;--sol:#ffc61a;--line:#232838}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vw 50vh at 85% -10%,rgba(154,76,240,.28),transparent 70%),radial-gradient(50vw 40vh at -10% 110%,rgba(47,216,238,.16),transparent 70%)}
+main{position:relative;max-width:1180px;margin:0 auto;padding:40px 18px 64px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+.lede{max-width:66ch;color:#c9cdd8;margin:0 0 28px;font-size:17px}
+.flag{display:inline-block;font:600 13px JetBrains Mono,monospace;color:var(--sol);border:1px solid rgba(255,198,26,.4);border-radius:999px;padding:4px 12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:230px;transition:transform .2s,border-color .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--cy);outline:none}
+a.card.hero{grid-column:1/-1;background:linear-gradient(135deg,rgba(154,76,240,.22),rgba(47,216,238,.08)),var(--s1);min-height:200px}
+.tag{font:600 13px JetBrains Mono,monospace;color:var(--cy)}
+h2{margin:0;font-size:24px;line-height:1.15}
+p{margin:0;color:#c3c8d3}
+ul{margin:4px 0 0;padding-left:18px;color:#c3c8d3}
+.go{margin-top:auto;font-weight:600;color:var(--sol)}
+.note{margin-top:34px;padding:18px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);font-size:15px}
+.note b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <span class="flag">AI draft · sample data only · nothing sends anywhere</span>
+  <h1>MAIT prototypes, round one</h1>
+  <p class="lede">Five working prototypes for MyAITutor: the tutor surface you'd run your own sessions on, the teacher and student sides, the teachers' morning warm-up email, and a plan for covering IB alongside the HSC. Tap one to open it. Every person, school and class in here is made up.</p>
+  <div class="grid">
+    <a class="card hero" href="tutor-interface/index.html">
+      <span class="tag">Tutor V1 · built to the canon contract</span>
+      <h2>Tutor session surface</h2>
+      <p>Roster, zero-typing brief and pre-built deck, full-screen question cards with one-tap outcomes, a messy brain-dump that turns into evidence-checked updates, and a parent report.</p>
+      <ul><li>Try: Priya → Open brief → Start session, hold ✗ for misconception chips</li><li>Mastery rules run for real, with 44 passing tests</li></ul>
+      <span class="go">Open tutor surface →</span>
+    </a>
+    <a class="card" href="morning-warmup/out/index.html">
+      <span class="tag">Teachers' morning email</span>
+      <h2>Warm-up brief, timed to their inbox</h2>
+      <p>Three warm-ups per class, worked answers, a real-world resource (Year 8 gets the tradies' 3-4-5 right-angle check), and a send time learnt from when each teacher opens their mail.</p>
+      <span class="go">Open email gallery →</span>
+    </a>
+    <a class="card" href="teacher-interface/index.html">
+      <span class="tag">Classroom teacher</span>
+      <h2>Teacher dashboard</h2>
+      <p>Today's classes with warm-ups to approve or swap, projector mode, a worksheet wizard that builds the student copy with no answers in it, and saved resources with versions.</p>
+      <span class="go">Open teacher dashboard →</span>
+    </a>
+    <a class="card" href="student-interface/index.html">
+      <span class="tag">Student · phone first</span>
+      <h2>Student practice app</h2>
+      <p>Guess first, then a Socratic hint ladder. Ask Mate with a Glass Box notice, gentle fatigue breaks, a traffic-light syllabus map, and typing insights off by default.</p>
+      <span class="go">Open student app →</span>
+    </a>
+    <a class="card" href="ib-coverage/index.html">
+      <span class="tag">IB alongside HSC</span>
+      <h2>IB crosswalk explorer</h2>
+      <p>HSC courses against IB maths (AA and AI, SL and HL, plus MYP). Advanced covers 17 of 18 AA SL subtopics. Licensing, not maths, is the real gate.</p>
+      <span class="go">Open IB explorer →</span>
+    </a>
+  </div>
+  <p class="note"><b>What's real and what's not:</b> question banks, timing logic and mastery rules are real code on sample data. Anything an AI would generate is simulated from a hand-written bank. Each folder's README covers the details and a brief for Arthur.</p>
+</main>
+</body>
+</html>

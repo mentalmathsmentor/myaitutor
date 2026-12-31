@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAIT · HSC ⇄ IB crosswalk (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    /* MAIT brand tokens (mait-mvp/frontend/src/index.css) */
+    --bg: hsl(225 25% 4%);
+    --fg: hsl(60 10% 95%);
+    --muted: hsl(220 15% 55%);
+    --s1: hsl(225 22% 8%);
+    --s2: hsl(225 20% 12%);
+    --s3: hsl(225 18% 16%);
+    --purple: hsl(268 86% 62%);
+    --violet: hsl(270 100% 65%);
+    --cyan: hsl(188 92% 58%);
+    --aurora: hsl(170 80% 45%);
+    --solar: hsl(45 100% 55%);
+    --mars: hsl(15 85% 55%);
+    --nebula: hsl(280 60% 25%);
+    --line: hsl(225 18% 20%);
+    --r: 14px;
+    --display: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+    --body: "Instrument Sans", ui-sans-serif, sans-serif;
+    --serif: "Instrument Serif", ui-serif, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+  body{min-height:100vh;overflow-x:hidden}
+  /* atmosphere: nebula + starfield + grain */
+  body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 8% -8%, hsl(268 86% 62% / .22), transparent 60%),
+      radial-gradient(700px 480px at 102% 12%, hsl(188 92% 58% / .14), transparent 60%),
+      radial-gradient(900px 700px at 50% 120%, hsl(280 60% 25% / .45), transparent 60%),
+      var(--bg);}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 9%, #cfe 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 33% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 44%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 56% 82%, #dcf 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 6% 76%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 94% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 44% 30%, #bff 50%, transparent 51%);
+    background-size: 640px 640px, 520px 520px, 760px 760px, 430px 430px, 580px 580px, 690px 690px, 470px 470px, 610px 610px;}
+  a{color:var(--cyan)}
+  .wrap{max-width:1320px;margin:0 auto;padding:28px 28px 80px}
+
+  /* header */
+  header.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:22px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:flex;gap:10px;align-items:center}
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.2vw,68px);line-height:.95;margin:10px 0 10px;letter-spacing:-.02em}
+  h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--violet);letter-spacing:0}
+  h1 .swapglyph{display:inline-block;color:var(--cyan);font-weight:400;transform:translateY(-2px)}
+  .lede{color:hsl(220 15% 72%);max-width:62ch;margin:0}
+  .badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  .badge{font-family:var(--mono);font-size:11.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:hsl(225 22% 8% / .7);white-space:nowrap}
+  .badge.draft{border-color:hsl(45 100% 55% / .55);color:var(--solar)}
+  .badge.phase{border-color:hsl(268 86% 62% / .55);color:hsl(268 86% 78%)}
+
+  /* tabs */
+  nav.tabs{display:flex;gap:6px;margin:18px 0 18px;border-bottom:1px solid var(--line)}
+  nav.tabs button{all:unset;cursor:pointer;padding:10px 14px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  nav.tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--cyan)}
+  nav.tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+  .panel{display:none}
+  .panel.on{display:block;animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* controls */
+  .controls{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:14px}
+  .picker{background:linear-gradient(180deg,hsl(225 22% 10% / .9),hsl(225 22% 7% / .9));border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .picker .side{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .picker select{appearance:none;width:100%;background:var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2322d3ee' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px 34px 10px 12px;font:600 15px var(--display)}
+  .picker select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{all:unset;cursor:pointer;font:500 12.5px var(--mono);padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .chip[aria-pressed="true"]{color:var(--bg);background:var(--cyan);border-color:var(--cyan)}
+  .chip:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+  .swap{all:unset;cursor:pointer;align-self:center;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid hsl(188 92% 58% / .5);color:var(--cyan);font-size:22px;background:radial-gradient(circle at 30% 30%,hsl(188 92% 58% / .18),transparent 70%);transition:transform .35s ease}
+  .swap:hover{transform:rotate(180deg)}
+  .swap:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:6px 0 16px;color:var(--muted);font-size:13px}
+  .legend .sw{display:inline-block;width:28px;height:0;border-top:2px solid var(--cyan);vertical-align:middle;margin-right:6px}
+  .legend .sw.partial{border-top:2px dashed var(--violet)}
+  .legend .sw.related{border-top:2px dotted var(--muted)}
+  .legend label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+  .legend input{accent-color:var(--cyan)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  .stat{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:hsl(225 22% 8% / .65)}
+  .stat .n{font-family:var(--serif);font-size:40px;line-height:1;color:var(--fg)}
+  .stat .n small{font-size:18px;color:var(--muted)}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .stat.cyan .n{color:var(--cyan)}
+  .stat.warn .n{color:var(--solar)}
+  .meter{height:6px;border-radius:9px;background:var(--s3);overflow:hidden;margin-top:8px}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .5s ease}
+
+  /* board */
+  .board{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);gap:0}
+  .col{display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+  .colhead{font-family:var(--display);font-weight:800;font-size:20px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .colhead span{font:500 12px var(--mono);color:var(--muted)}
+  .group{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:hsl(268 86% 76%);margin:10px 0 0;display:flex;justify-content:space-between}
+  .group small{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400}
+  .card{position:relative;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:linear-gradient(180deg,hsl(225 22% 9% / .92),hsl(225 22% 7% / .92));transition:border-color .2s, transform .2s, opacity .2s, box-shadow .2s;font:inherit;color:inherit;width:100%}
+  .card:hover{border-color:hsl(188 92% 58% / .55)}
+  .card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .card .t{font-weight:600;font-size:14.5px;line-height:1.3}
+  .card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;font:400 11.5px var(--mono);color:var(--muted)}
+  .card .meta .lv{color:hsl(268 86% 78%)}
+  .card .count{position:absolute;top:8px;right:10px;font:600 11px var(--mono);color:var(--cyan)}
+  .card.gap{border-style:dashed;border-color:hsl(45 100% 55% / .45)}
+  .card.gap .count{color:var(--solar)}
+  .card.dim{opacity:.28}
+  .card.lit{border-color:var(--cyan);box-shadow:0 0 0 1px hsl(188 92% 58% / .35),0 0 24px hsl(188 92% 58% / .18)}
+  .card.sel{border-color:var(--violet);box-shadow:0 0 0 1px hsl(270 100% 65% / .5),0 0 28px hsl(270 100% 65% / .25)}
+  .card .inl{display:none;margin-top:6px;gap:4px;flex-wrap:wrap}
+  .card .inl b{font:500 11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--cyan)}
+  .card .ill{font:400 10.5px var(--mono);color:var(--solar)}
+  svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+  svg.wires path{fill:none;transition:opacity .2s, stroke-width .2s}
+  svg.wires path.strong{stroke:var(--cyan);stroke-width:1.6;filter:drop-shadow(0 0 3px hsl(188 92% 58% / .6))}
+  svg.wires path.partial{stroke:var(--violet);stroke-width:1.4;stroke-dasharray:6 5}
+  svg.wires path.related{stroke:hsl(220 15% 55%);stroke-width:1.2;stroke-dasharray:1.5 5;stroke-linecap:round}
+  svg.wires path.dim{opacity:.08}
+  svg.wires path.hot{stroke-width:2.6;opacity:1}
+  .empty{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:13.5px}
+
+  /* detail drawer */
+  aside.detail{position:fixed;right:20px;bottom:20px;width:min(420px,calc(100vw - 40px));max-height:min(70vh,640px);overflow:auto;z-index:20;background:hsl(225 22% 7% / .96);border:1px solid hsl(270 100% 65% / .45);border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px hsl(0 0% 0% / .55),0 0 40px hsl(270 100% 65% / .12);transform:translateY(20px);opacity:0;pointer-events:none;transition:all .25s ease;backdrop-filter:blur(8px)}
+  aside.detail.on{transform:none;opacity:1;pointer-events:auto}
+  aside.detail h3{font-family:var(--display);font-size:19px;margin:2px 28px 6px 0;line-height:1.2}
+  aside.detail .x{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;color:var(--muted);font-size:20px}
+  aside.detail .x:focus-visible{outline:2px solid var(--cyan);border-radius:4px}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:13px;margin:8px 0 10px}
+  .kv dt{color:var(--muted);font-family:var(--mono);font-size:11.5px;padding-top:2px}
+  .kv dd{margin:0}
+  code,.mono{font-family:var(--mono);font-size:12.5px}
+  .match{border-top:1px solid var(--line);padding:9px 0}
+  .match .h{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+  .pill{font:600 10.5px var(--mono);padding:2px 7px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+  .pill.strong{background:hsl(188 92% 58% / .16);color:var(--cyan)}
+  .pill.partial{background:hsl(270 100% 65% / .16);color:hsl(270 100% 80%)}
+  .pill.related{background:hsl(220 15% 55% / .16);color:var(--muted)}
+  .match p{margin:4px 0 0;color:hsl(220 15% 75%);font-size:13.5px}
+  .draftmark{display:inline-block;margin-top:10px;font:500 11px var(--mono);color:var(--solar);border:1px solid hsl(45 100% 55% / .4);padding:3px 8px;border-radius:6px}
+  .gapnote{margin:8px 0;padding:8px 10px;border-radius:10px;background:hsl(45 100% 55% / .08);border:1px solid hsl(45 100% 55% / .3);font-size:13.5px}
+
+  /* matrix */
+  .matrix{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:hsl(225 22% 7% / .7)}
+  table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}
+  table.mx th,table.mx td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+  table.mx th{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em}
+  table.mx th.row{text-align:left;font:600 14px var(--display);color:var(--fg);letter-spacing:0;white-space:nowrap}
+  table.mx td button{all:unset;cursor:pointer;display:block;width:100%;border-radius:10px;padding:10px 0;font:400 26px var(--serif);transition:transform .15s}
+  table.mx td button:hover{transform:scale(1.06)}
+  table.mx td button:focus-visible{outline:2px solid var(--cyan)}
+  table.mx td button small{display:block;font:400 11px var(--mono);color:hsl(220 15% 80%)}
+  .mxnote{color:var(--muted);font-size:13px;margin:10px 2px 0}
+
+  /* features */
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .fcard{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(160deg,hsl(225 22% 10% / .9),hsl(225 22% 6% / .9));position:relative;overflow:hidden}
+  .fcard::after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-90px;border-radius:50%;background:radial-gradient(circle,hsl(268 86% 62% / .22),transparent 65%)}
+  .fcard.cy::after{background:radial-gradient(circle,hsl(188 92% 58% / .18),transparent 65%)}
+  .fcard.warn{border-color:hsl(15 85% 55% / .5)}
+  .fcard.warn::after{background:radial-gradient(circle,hsl(15 85% 55% / .2),transparent 65%)}
+  .fcard h4{font-family:var(--display);font-size:20px;margin:0 0 6px;position:relative;z-index:1}
+  .fcard p,.fcard li{color:hsl(220 15% 78%);font-size:14px;position:relative;z-index:1}
+  .fcard ul{padding-left:18px;margin:8px 0}
+  .ftable{width:100%;border-collapse:collapse;font-size:13px;position:relative;z-index:1;margin-top:8px}
+  .ftable td,.ftable th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+  .ftable th{font:600 11px var(--mono);color:var(--muted)}
+  .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 4px;position:relative;z-index:1}
+  .bar span{display:block;height:100%}
+  footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width: 900px){
+    .wrap{padding:20px 16px 90px}
+    header.hero{grid-template-columns:1fr}
+    .badges{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+    .controls{grid-template-columns:1fr}
+    .swap{justify-self:center;transform:rotate(90deg)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .board{grid-template-columns:1fr;gap:22px}
+    .board .gutter{display:none}
+    svg.wires{display:none}
+    .card .inl{display:flex}
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="kicker"><span class="dot"></span>MAIT · Phase 2 proposal · prototype</div>
+      <h1>HSC <span class="swapglyph">⇄</span> IB, <em>mapped.</em></h1>
+      <p class="lede">Pick a NESA course and an IB course. Every line is a place where one MAIT item could serve both. Every dashed card is a gap — content MAIT would need to write fresh before it could tutor that course.</p>
+    </div>
+    <div class="badges">
+      <span class="badge draft">AI draft — teacher to review</span>
+      <span class="badge phase">IB not in corpus · not in live UI</span>
+      <span class="badge" id="countsBadge">…</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="cw">Crosswalk</button>
+    <button role="tab" aria-selected="false" data-tab="mx">Coverage matrix</button>
+    <button role="tab" aria-selected="false" data-tab="ft">What IB changes for MAIT</button>
+  </nav>
+
+  <!-- ===================== CROSSWALK ===================== -->
+  <section class="panel on" id="tab-cw" role="tabpanel">
+    <div class="controls">
+      <div class="picker">
+        <div class="side" id="leftSide">From</div>
+        <select id="leftCourse" aria-label="Left course"></select>
+        <div class="chips" id="leftLevels"></div>
+      </div>
+      <button class="swap" id="swap" title="Swap sides" aria-label="Swap sides">⇄</button>
+      <div class="picker">
+        <div class="side" id="rightSide">To</div>
+        <select id="rightCourse" aria-label="Right course"></select>
+        <div class="chips" id="rightLevels"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <label><input type="checkbox" data-s="strong" checked><span class="sw"></span>strong</label>
+      <label><input type="checkbox" data-s="partial" checked><span class="sw partial"></span>partial</label>
+      <label><input type="checkbox" data-s="related" checked><span class="sw related"></span>related</label>
+      <span id="pairHint"></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat cyan"><div class="n" id="stCov">–</div><div class="l" id="stCovL">of right-side units have a strong or partial match</div><div class="meter"><i id="stMeter" style="width:0"></i></div></div>
+      <div class="stat"><div class="n" id="stLinks">–</div><div class="l">lines on screen</div></div>
+      <div class="stat warn"><div class="n" id="stGapR">–</div><div class="l" id="stGapRL">right-side gaps (new content needed)</div></div>
+      <div class="stat warn"><div class="n" id="stGapL">–</div><div class="l" id="stGapLL">left-side units with no match</div></div>
+    </div>
+
+    <div class="board" id="board">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="col" id="leftCol"></div>
+      <div class="gutter"></div>
+      <div class="col" id="rightCol"></div>
+    </div>
+  </section>
+
+  <!-- ===================== MATRIX ===================== -->
+  <section class="panel" id="tab-mx" role="tabpanel">
+    <div class="matrix"><table class="mx" id="mx"></table></div>
+    <p class="mxnote">Each cell: share of the IB course's units at that level with at least a partial match from the NESA course. Tap a cell to open that pairing. Units are IB subtopics (DP) or MAIT's illustrative MYP breakdown.</p>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="panel" id="tab-ft" role="tabpanel">
+    <div class="feat" id="feat"></div>
+  </section>
+
+  <footer>
+    <span>Topic titles are MAIT's own paraphrases. Official codes are identifiers only. Sources and dates in IB_COVERAGE.md.</span>
+    <span>This work/product/service has been developed independently from and is not endorsed by the International Baccalaureate Organization. International Baccalaureate and IB are registered trademarks owned by the International Baccalaureate Organization.</span>
+  </footer>
+</div>
+
+<aside class="detail" id="detail" aria-live="polite">
+  <button class="x" id="closeDetail" aria-label="Close">×</button>
+  <div id="detailBody"></div>
+</aside>
+
+<!-- Inline copies of the sample files (kept in sync by embed_data.py; checked by validate.py --html) -->
+<script type="application/json" id="data-nesa">{"$schema":"./curriculum-framework.schema.json","schema_version":"0.1.0","framework":{"id":"nesa","name":"NSW Curriculum (NESA)","authority":"NSW Education Standards Authority","jurisdiction":"NSW, Australia","licence":{"reproduction":"paraphrase-only","summary":"Crown copyright, all rights reserved. NSW schools get a non-commercial licence; it does not extend to tutoring companies, so MAIT needs NESA's written permission for any reproduction.","source_url":"https://www.nsw.gov.au/education-and-training/nesa/copyright","read_on":"31/12/2026"},"grading_schemes":[{"id":"hsc-bands","label":"HSC bands","kind":"bands","scale":["Band 1","Band 2","Band 3","Band 4","Band 5","Band 6"],"note":"Extension courses report E1–E4."},{"id":"common-grade-scale","label":"Common Grade Scale (Stage 4–5)","kind":"grades","scale":["E","D","C","B","A"]}],"source_editions":[{"id":"nesa-k10-2022","title":"Mathematics K–10 Syllabus (2022)","publisher":"NESA","first_teaching":"2024 (Years 7 & 9)","first_assessment":null,"status":"current","url":"https://curriculum.nsw.edu.au/","read_on":"31/12/2026","note":"Stage 4/5 codes taken from the repo's local syllabus .docx (Syllabi/), not re-fetched."},{"id":"nesa-s6-2024","title":"Mathematics 11–12 Syllabuses (2024): Standard, Advanced, Extension 1","publisher":"NESA","first_teaching":"Term 1 2026 (Year 11), Term 4 2026 (Year 12)","first_assessment":"2027 HSC","status":"current","url":"https://curriculum.nsw.edu.au/","read_on":"31/12/2026","note":"Dates from the implementation box in the repo copy of the Advanced 11–12 (2024) syllabus."}]},"courses":[{"id":"s4","name":"Stage 4 Mathematics (Years 7–8)","corpus_subject":"Stage 4 Mathematics","in_corpus":true,"ui_visible":true,"program":"Stage 4","year_levels":[7,8],"levels_offered":["Core"],"grading_scheme":"common-grade-scale","source_edition":"nesa-k10-2022","assessment_components":[],"topics":[{"id":"s4.int","kind":"topic","title":"Working with integers","title_source":"paraphrased","corpus_topic":"Computation with integers","codes":[{"scheme":"nesa-outcome","code":"MA4-INT-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.fdp","kind":"topic","title":"Fractions, decimals and percentages","title_source":"paraphrased","corpus_topic":"Fractions, decimals and percentages","codes":[{"scheme":"nesa-outcome","code":"MA4-FRC-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.rat","kind":"topic","title":"Ratios, rates and distance–time graphs","title_source":"paraphrased","corpus_topic":"Ratios and rates","codes":[{"scheme":"nesa-outcome","code":"MA4-RAT-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.alg","kind":"topic","title":"Algebra basics: pronumerals, expanding, factorising","title_source":"paraphrased","corpus_topic":"Algebraic techniques","codes":[{"scheme":"nesa-outcome","code":"MA4-ALG-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.ind","kind":"topic","title":"Primes, roots and index laws","title_source":"paraphrased","corpus_topic":"Indices","codes":[{"scheme":"nesa-outcome","code":"MA4-IND-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.equ","kind":"topic","title":"Solving one- and two-step equations","title_source":"paraphrased","corpus_topic":"Equations","codes":[{"scheme":"nesa-outcome","code":"MA4-EQU-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.lin","kind":"topic","title":"Plotting straight-line relationships","title_source":"paraphrased","corpus_topic":"Linear relationships","codes":[{"scheme":"nesa-outcome","code":"MA4-LIN-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.len","kind":"topic","title":"Perimeter and circles","title_source":"paraphrased","corpus_topic":"Length","codes":[{"scheme":"nesa-outcome","code":"MA4-LEN-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.pyt","kind":"topic","title":"Pythagoras' theorem","title_source":"paraphrased","corpus_topic":"Right-angled triangles (Pythagoras’ theorem)","codes":[{"scheme":"nesa-outcome","code":"MA4-PYT-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.are","kind":"topic","title":"Area of 2D shapes and circles","title_source":"paraphrased","corpus_topic":"Area","codes":[{"scheme":"nesa-outcome","code":"MA4-ARE-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.vol","kind":"topic","title":"Volume of prisms and cylinders","title_source":"paraphrased","corpus_topic":"Volume","codes":[{"scheme":"nesa-outcome","code":"MA4-VOL-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.ang","kind":"topic","title":"Angle rules and parallel lines","title_source":"paraphrased","corpus_topic":"Angle relationships","codes":[{"scheme":"nesa-outcome","code":"MA4-ANG-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.geo","kind":"topic","title":"Properties of triangles and quadrilaterals","title_source":"paraphrased","corpus_topic":"Properties of geometrical figures","codes":[{"scheme":"nesa-outcome","code":"MA4-GEO-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.datc","kind":"topic","title":"Types of data and graphs","title_source":"paraphrased","corpus_topic":"Data classification and visualisation","codes":[{"scheme":"nesa-outcome","code":"MA4-DAT-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.data","kind":"topic","title":"Mean, median, mode and range","title_source":"paraphrased","corpus_topic":"Data analysis","codes":[{"scheme":"nesa-outcome","code":"MA4-DAT-C-02","verified":true}],"levels":["Core"],"year_levels":[7,8]},{"id":"s4.pro","kind":"topic","title":"Simple probability","title_source":"paraphrased","corpus_topic":"Probability","codes":[{"scheme":"nesa-outcome","code":"MA4-PRO-C-01","verified":true}],"levels":["Core"],"year_levels":[7,8]}]},{"id":"s5","name":"Stage 5 Mathematics (Years 9–10)","corpus_subject":"Stage 5 Mathematics","in_corpus":true,"ui_visible":true,"program":"Stage 5","year_levels":[9,10],"levels_offered":["Core","Path"],"grading_scheme":"common-grade-scale","source_edition":"nesa-k10-2022","assessment_components":[],"topics":[{"id":"s5.fina","kind":"topic","title":"Wages, simple interest and spending","title_source":"paraphrased","corpus_topic":"Financial mathematics A","codes":[{"scheme":"nesa-outcome","code":"MA5-FIN-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.finb","kind":"topic","title":"Compound interest and depreciation","title_source":"paraphrased","corpus_topic":"Financial mathematics B","codes":[{"scheme":"nesa-outcome","code":"MA5-FIN-C-02","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.alga","kind":"topic","title":"Algebraic fractions and expanding","title_source":"paraphrased","corpus_topic":"Algebraic techniques A","codes":[{"scheme":"nesa-outcome","code":"MA5-ALG-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.algb","kind":"topic","title":"Factorising and binomial products","title_source":"paraphrased","corpus_topic":"Algebraic techniques B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-ALG-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.algc","kind":"topic","title":"Special products and harder algebraic fractions","title_source":"paraphrased","corpus_topic":"Algebraic techniques C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-ALG-P-02","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.inda","kind":"topic","title":"Index laws with variables","title_source":"paraphrased","corpus_topic":"Indices A","codes":[{"scheme":"nesa-outcome","code":"MA5-IND-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.indb","kind":"topic","title":"Negative indices in algebra","title_source":"paraphrased","corpus_topic":"Indices B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-IND-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.indc","kind":"topic","title":"Surds and fractional indices","title_source":"paraphrased","corpus_topic":"Indices C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-IND-P-02","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.equa","kind":"topic","title":"Linear equations up to three steps","title_source":"paraphrased","corpus_topic":"Equations A","codes":[{"scheme":"nesa-outcome","code":"MA5-EQU-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.equb","kind":"topic","title":"Quadratics, cubics and inequalities","title_source":"paraphrased","corpus_topic":"Equations B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-EQU-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.equc","kind":"topic","title":"Quadratic formula and simultaneous equations","title_source":"paraphrased","corpus_topic":"Equations C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-EQU-P-02","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.lina","kind":"topic","title":"Midpoint, gradient and distance","title_source":"paraphrased","corpus_topic":"Linear relationships A","codes":[{"scheme":"nesa-outcome","code":"MA5-LIN-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.linb","kind":"topic","title":"Gradient–intercept form, parallel and perpendicular lines","title_source":"paraphrased","corpus_topic":"Linear relationships B","codes":[{"scheme":"nesa-outcome","code":"MA5-LIN-C-02","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.linc","kind":"topic","title":"Coordinate geometry and transformations","title_source":"paraphrased","corpus_topic":"Linear relationships C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-LIN-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.nlia","kind":"topic","title":"Linking quadratic and exponential graphs to equations","title_source":"paraphrased","corpus_topic":"Non-linear relationships A","codes":[{"scheme":"nesa-outcome","code":"MA5-NLI-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.nlib","kind":"topic","title":"Graphing parabolas and exponentials","title_source":"paraphrased","corpus_topic":"Non-linear relationships B","codes":[{"scheme":"nesa-outcome","code":"MA5-NLI-C-02","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.nlic","kind":"topic","title":"Parabolas, hyperbolas, circles and their transformations","title_source":"paraphrased","corpus_topic":"Non-linear relationships C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-NLI-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.mag","kind":"topic","title":"Scientific notation, rounding and error","title_source":"paraphrased","corpus_topic":"Numbers of any magnitude","codes":[{"scheme":"nesa-outcome","code":"MA5-MAG-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.trga","kind":"topic","title":"Right-angled trig ratios","title_source":"paraphrased","corpus_topic":"Trigonometry A","codes":[{"scheme":"nesa-outcome","code":"MA5-TRG-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.trgb","kind":"topic","title":"Elevation, depression and bearings","title_source":"paraphrased","corpus_topic":"Trigonometry B","codes":[{"scheme":"nesa-outcome","code":"MA5-TRG-C-02","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.trgc","kind":"topic","title":"3D trig, sine and cosine rules","title_source":"paraphrased","corpus_topic":"Trigonometry C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-TRG-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.trgd","kind":"topic","title":"Unit circle and trig equations","title_source":"paraphrased","corpus_topic":"Trigonometry D (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-TRG-P-02","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.area","kind":"topic","title":"Surface area of prisms and cylinders","title_source":"paraphrased","corpus_topic":"Area and surface area A","codes":[{"scheme":"nesa-outcome","code":"MA5-ARE-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.areb","kind":"topic","title":"Surface area of pyramids, cones and spheres","title_source":"paraphrased","corpus_topic":"Area and surface area B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-ARE-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.vola","kind":"topic","title":"Volume of composite prisms and cylinders","title_source":"paraphrased","corpus_topic":"Volume A","codes":[{"scheme":"nesa-outcome","code":"MA5-VOL-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.volb","kind":"topic","title":"Volume of pyramids, cones and spheres","title_source":"paraphrased","corpus_topic":"Volume B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-VOL-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.geoa","kind":"topic","title":"Similar figures and scale","title_source":"paraphrased","corpus_topic":"Properties of geometrical figures A","codes":[{"scheme":"nesa-outcome","code":"MA5-GEO-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.geob","kind":"topic","title":"Congruence and similarity conditions","title_source":"paraphrased","corpus_topic":"Properties of geometrical figures B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-GEO-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.geoc","kind":"topic","title":"Geometric proof","title_source":"paraphrased","corpus_topic":"Properties of geometrical figures C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-GEO-P-02","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.data","kind":"topic","title":"Standard deviation, quartiles and box plots","title_source":"paraphrased","corpus_topic":"Data analysis A","codes":[{"scheme":"nesa-outcome","code":"MA5-DAT-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.datb","kind":"topic","title":"Bivariate data and scatter plots","title_source":"paraphrased","corpus_topic":"Data analysis B","codes":[{"scheme":"nesa-outcome","code":"MA5-DAT-C-02","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.datc","kind":"topic","title":"Running a statistical inquiry","title_source":"paraphrased","corpus_topic":"Data analysis C (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-DAT-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.proa","kind":"topic","title":"Multistage experiments and simulation","title_source":"paraphrased","corpus_topic":"Probability A","codes":[{"scheme":"nesa-outcome","code":"MA5-PRO-C-01","verified":true}],"levels":["Core"],"year_levels":[9,10]},{"id":"s5.prob","kind":"topic","title":"Venn diagrams, two-way tables, conditional probability","title_source":"paraphrased","corpus_topic":"Probability B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-PRO-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.vara","kind":"topic","title":"Direct and inverse variation","title_source":"paraphrased","corpus_topic":"Variation and rates of change A (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-RAT-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.varb","kind":"topic","title":"Graphs of rates of change","title_source":"paraphrased","corpus_topic":"Variation and rates of change B (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-RAT-P-02","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.pol","kind":"topic","title":"Polynomials, factor and remainder theorems","title_source":"paraphrased","corpus_topic":"Polynomials (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-POL-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.log","kind":"topic","title":"Logarithm laws","title_source":"paraphrased","corpus_topic":"Logarithms (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-LOG-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.fnc","kind":"topic","title":"Function notation, domain, range, inequality regions","title_source":"paraphrased","corpus_topic":"Functions and other graphs (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-FNC-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.cir","kind":"topic","title":"Circle theorems and proof","title_source":"paraphrased","corpus_topic":"Circle geometry (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-CIR-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]},{"id":"s5.net","kind":"topic","title":"Networks, planar graphs and Euler trails","title_source":"paraphrased","corpus_topic":"Introduction to networks (Path)","codes":[{"scheme":"nesa-outcome","code":"MA5-NET-P-01","verified":true}],"levels":["Path"],"year_levels":[9,10]}],"notes":"'Path' content is optional depth that feeds Advanced/Extension pathways."},{"id":"ms1","name":"Mathematics Standard 1 (Year 12)","corpus_subject":"Mathematics Standard 1","in_corpus":true,"ui_visible":true,"program":"Stage 6","year_levels":[12],"levels_offered":["2 unit"],"grading_scheme":"hsc-bands","source_edition":"nesa-s6-2024","assessment_components":[{"id":"hsc-sba","name":"School-based assessment","kind":"internal","levels":null,"technology":"school-set","note":"Weights not modelled in this sample."},{"id":"hsc-exam","name":"HSC examination","kind":"exam","levels":null,"technology":"calculator-allowed","note":"Weights not modelled in this sample."}],"topics":[{"id":"ms1.ar","kind":"topic","title":"Simultaneous equations and practical graphs","title_source":"paraphrased","corpus_topic":"Algebraic relationships","codes":[{"scheme":"nesa-outcome","code":"MST-12-S1-01","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms1.inv","kind":"topic","title":"Simple and compound interest","title_source":"paraphrased","corpus_topic":"Investment","codes":[{"scheme":"nesa-outcome","code":"MST-12-S1-02","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms1.dal","kind":"topic","title":"Depreciation, loans and credit cards","title_source":"paraphrased","corpus_topic":"Depreciation and loans","codes":[{"scheme":"nesa-outcome","code":"MST-12-S1-03","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms1.rt","kind":"topic","title":"Pythagoras and right-angled trig","title_source":"paraphrased","corpus_topic":"Right-angled triangles","codes":[{"scheme":"nesa-outcome","code":"MST-12-S1-04","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms1.rar","kind":"topic","title":"Ratios and rates","title_source":"paraphrased","corpus_topic":"Ratios and rates","codes":[{"scheme":"nesa-outcome","code":"MST-12-S1-05","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms1.bda","kind":"topic","title":"Scatter plots and lines of best fit","title_source":"paraphrased","corpus_topic":"Bivariate data analysis","codes":[{"scheme":"nesa-outcome","code":"MST-12-S1-06","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms1.rfp","kind":"topic","title":"Relative frequency and probability","title_source":"paraphrased","corpus_topic":"Relative frequency and probability","codes":[{"scheme":"nesa-outcome","code":"MST-12-S1-07","verified":true}],"levels":["2 unit"],"year_levels":[12]}]},{"id":"ms2","name":"Mathematics Standard 2 (Years 11–12)","corpus_subject":"Mathematics Standard 2","in_corpus":true,"ui_visible":true,"program":"Stage 6","year_levels":[11,12],"levels_offered":["2 unit"],"grading_scheme":"hsc-bands","source_edition":"nesa-s6-2024","assessment_components":[{"id":"hsc-sba","name":"School-based assessment","kind":"internal","levels":null,"technology":"school-set","note":"Weights not modelled in this sample."},{"id":"hsc-exam","name":"HSC examination","kind":"exam","levels":null,"technology":"calculator-allowed","note":"Weights not modelled in this sample."}],"topics":[{"id":"ms2.fae","kind":"topic","title":"Using formulas and solving equations","title_source":"paraphrased","corpus_topic":"Formulas and equations","codes":[{"scheme":"nesa-outcome","code":"MST-11-01","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.lr","kind":"topic","title":"Linear models and direct variation","title_source":"paraphrased","corpus_topic":"Linear relationships","codes":[{"scheme":"nesa-outcome","code":"MST-11-02","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.em","kind":"topic","title":"Wages, salaries and tax","title_source":"paraphrased","corpus_topic":"Earning money","codes":[{"scheme":"nesa-outcome","code":"MST-11-03","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.mm","kind":"topic","title":"Budgeting and buying","title_source":"paraphrased","corpus_topic":"Managing money","codes":[{"scheme":"nesa-outcome","code":"MST-11-04","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.aom","kind":"topic","title":"Measurement error, perimeter, area, volume","title_source":"paraphrased","corpus_topic":"Applications of measurement","codes":[{"scheme":"nesa-outcome","code":"MST-11-05","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.tal","kind":"topic","title":"Latitude, longitude and time zones","title_source":"paraphrased","corpus_topic":"Time and location","codes":[{"scheme":"nesa-outcome","code":"MST-11-06","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.npt","kind":"topic","title":"Networks, shortest paths, spanning trees","title_source":"paraphrased","corpus_topic":"Networks, paths and trees","codes":[{"scheme":"nesa-outcome","code":"MST-11-07","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.da","kind":"topic","title":"Statistical investigations and summary stats","title_source":"paraphrased","corpus_topic":"Data analysis","codes":[{"scheme":"nesa-outcome","code":"MST-11-08","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"ms2.ar","kind":"topic","title":"Linear, exponential, quadratic and reciprocal models","title_source":"paraphrased","corpus_topic":"Algebraic relationships","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-01","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.ial","kind":"topic","title":"Interest, depreciation, loans, credit cards","title_source":"paraphrased","corpus_topic":"Investment and loans","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-02","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.ann","kind":"topic","title":"Annuities","title_source":"paraphrased","corpus_topic":"Annuities","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-03","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.trg","kind":"topic","title":"Right and non-right triangle trig","title_source":"paraphrased","corpus_topic":"Trigonometry","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-04","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.rar","kind":"topic","title":"Ratios, rates and scale","title_source":"paraphrased","corpus_topic":"Ratios and rates","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-05","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.nf","kind":"topic","title":"Network flow","title_source":"paraphrased","corpus_topic":"Network flow","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-06","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.cpa","kind":"topic","title":"Critical path analysis","title_source":"paraphrased","corpus_topic":"Critical path analysis","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-07","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.bda","kind":"topic","title":"Bivariate data, correlation, regression","title_source":"paraphrased","corpus_topic":"Bivariate data analysis","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-08","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.rfp","kind":"topic","title":"Relative frequency and multistage probability","title_source":"paraphrased","corpus_topic":"Relative frequency and probability","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-09","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"ms2.nd","kind":"topic","title":"The normal distribution and z-scores","title_source":"paraphrased","corpus_topic":"The normal distribution","codes":[{"scheme":"nesa-outcome","code":"MST-12-S2-10","verified":true}],"levels":["2 unit"],"year_levels":[12]}]},{"id":"mav","name":"Mathematics Advanced (Years 11–12)","corpus_subject":"Mathematics Advanced","in_corpus":true,"ui_visible":true,"program":"Stage 6","year_levels":[11,12],"levels_offered":["2 unit"],"grading_scheme":"hsc-bands","source_edition":"nesa-s6-2024","assessment_components":[{"id":"hsc-sba","name":"School-based assessment","kind":"internal","levels":null,"technology":"school-set","note":"Weights not modelled in this sample."},{"id":"hsc-exam","name":"HSC examination","kind":"exam","levels":null,"technology":"calculator-allowed","note":"Weights not modelled in this sample."}],"topics":[{"id":"mav.wwf","kind":"topic","title":"Functions toolkit: algebra, graphs and variation","title_source":"paraphrased","corpus_topic":"Working with functions","codes":[{"scheme":"nesa-outcome","code":"MAV-11-01","verified":true},{"scheme":"nesa-outcome","code":"MAV-11-02","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"mav.gt","kind":"topic","title":"Shifting and stretching graphs","title_source":"paraphrased","corpus_topic":"Graph transformations","codes":[{"scheme":"nesa-outcome","code":"MAV-11-03","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"mav.tam","kind":"topic","title":"Trig with any angle, plus radians","title_source":"paraphrased","corpus_topic":"Trigonometry and measure of angles","codes":[{"scheme":"nesa-outcome","code":"MAV-11-04","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"mav.tia","kind":"topic","title":"Trig identities and equations","title_source":"paraphrased","corpus_topic":"Trigonometric identities and equations","codes":[{"scheme":"nesa-outcome","code":"MAV-11-05","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"mav.itd","kind":"topic","title":"First steps in differentiation","title_source":"paraphrased","corpus_topic":"Introduction to differentiation","codes":[{"scheme":"nesa-outcome","code":"MAV-11-06","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"mav.eal","kind":"topic","title":"Exponentials and logarithms","title_source":"paraphrased","corpus_topic":"Exponential and logarithmic functions","codes":[{"scheme":"nesa-outcome","code":"MAV-11-07","verified":true},{"scheme":"nesa-outcome","code":"MAV-11-08","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"mav.pad","kind":"topic","title":"Sets, probability and data","title_source":"paraphrased","corpus_topic":"Probability and data","codes":[{"scheme":"nesa-outcome","code":"MAV-11-09","verified":true},{"scheme":"nesa-outcome","code":"MAV-11-10","verified":true}],"levels":["2 unit"],"year_levels":[11]},{"id":"mav.fgt","kind":"topic","title":"Trig graph transformations and modelling","title_source":"paraphrased","corpus_topic":"Further graph transformations and modelling","codes":[{"scheme":"nesa-outcome","code":"MAV-12-01","verified":true},{"scheme":"nesa-outcome","code":"MAV-12-02","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"mav.sas","kind":"topic","title":"Arithmetic and geometric sequences and series","title_source":"paraphrased","corpus_topic":"Sequences and series","codes":[{"scheme":"nesa-outcome","code":"MAV-12-03","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"mav.dc","kind":"topic","title":"Differentiating exp, log and trig functions","title_source":"paraphrased","corpus_topic":"Differential calculus","codes":[{"scheme":"nesa-outcome","code":"MAV-12-04","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"mav.ic","kind":"topic","title":"Integration and the area under a curve","title_source":"paraphrased","corpus_topic":"Integral calculus","codes":[{"scheme":"nesa-outcome","code":"MAV-12-05","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"mav.aoc","kind":"topic","title":"Curve sketching, optimisation and rates","title_source":"paraphrased","corpus_topic":"Applications of calculus","codes":[{"scheme":"nesa-outcome","code":"MAV-12-06","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"mav.rv","kind":"topic","title":"Random variables and the normal distribution","title_source":"paraphrased","corpus_topic":"Random variables","codes":[{"scheme":"nesa-outcome","code":"MAV-12-07","verified":true}],"levels":["2 unit"],"year_levels":[12]},{"id":"mav.fm","kind":"topic","title":"Loans and annuities","title_source":"paraphrased","corpus_topic":"Financial mathematics","codes":[{"scheme":"nesa-outcome","code":"MAV-12-08","verified":true}],"levels":["2 unit"],"year_levels":[12]}]},{"id":"me1","name":"Mathematics Extension 1 (Years 11–12)","corpus_subject":null,"in_corpus":false,"ui_visible":false,"program":"Stage 6","year_levels":[11,12],"levels_offered":["1 unit"],"grading_scheme":"hsc-bands","source_edition":"nesa-s6-2024","assessment_components":[{"id":"hsc-sba","name":"School-based assessment","kind":"internal","levels":null,"technology":"school-set","note":"Weights not modelled in this sample."},{"id":"hsc-exam","name":"HSC examination","kind":"exam","levels":null,"technology":"calculator-allowed","note":"Weights not modelled in this sample."}],"topics":[{"id":"me1.fwf","kind":"topic","title":"Inverses, inequalities and parametric equations","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-11-01","verified":true}],"levels":["1 unit"],"year_levels":[11],"notes":"Not in corpus yet. Intended join key once ingested: 'Further work with functions'."},{"id":"me1.pol","kind":"topic","title":"Polynomials: remainder/factor theorems, sums and products of roots","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-11-02","verified":true}],"levels":["1 unit"],"year_levels":[11],"notes":"Not in corpus yet. Intended join key once ingested: 'Polynomials'."},{"id":"me1.ft","kind":"topic","title":"3D trig and compound angles","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-11-03","verified":true}],"levels":["1 unit"],"year_levels":[11],"notes":"Not in corpus yet. Intended join key once ingested: 'Further trigonometry'."},{"id":"me1.pnc","kind":"topic","title":"Permutations and combinations","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-11-04","verified":true}],"levels":["1 unit"],"year_levels":[11],"notes":"Not in corpus yet. Intended join key once ingested: 'Permutations and combinations'."},{"id":"me1.bt","kind":"topic","title":"The binomial theorem","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-11-05","verified":true}],"levels":["1 unit"],"year_levels":[11],"notes":"Not in corpus yet. Intended join key once ingested: 'The binomial theorem'."},{"id":"me1.pmi","kind":"topic","title":"Proof by induction","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-12-01","verified":true}],"levels":["1 unit"],"year_levels":[12],"notes":"Not in corpus yet. Intended join key once ingested: 'Proof by mathematical induction'."},{"id":"me1.vec","kind":"topic","title":"Vectors and projectile motion","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-12-02","verified":true}],"levels":["1 unit"],"year_levels":[12],"notes":"Not in corpus yet. Intended join key once ingested: 'Introduction to vectors'."},{"id":"me1.itf","kind":"topic","title":"Inverse trig functions","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-12-03","verified":true}],"levels":["1 unit"],"year_levels":[12],"notes":"Not in corpus yet. Intended join key once ingested: 'Inverse trigonometric functions'."},{"id":"me1.fcs","kind":"topic","title":"Further calculus: substitution, trig squared integrals","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-12-04","verified":true}],"levels":["1 unit"],"year_levels":[12],"notes":"Not in corpus yet. Intended join key once ingested: 'Further calculus skills'."},{"id":"me1.fac","kind":"topic","title":"Related rates, volumes and differential equations","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-12-05","verified":true}],"levels":["1 unit"],"year_levels":[12],"notes":"Not in corpus yet. Intended join key once ingested: 'Further applications of calculus'."},{"id":"me1.bin","kind":"topic","title":"Binomial distribution and sampling distribution of the mean","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"nesa-outcome","code":"ME1-12-06","verified":true}],"levels":["1 unit"],"year_levels":[12],"notes":"Not in corpus yet. Intended join key once ingested: 'The binomial distribution and sampling distribution of the mean'."}],"notes":"Canon §3: Extension 1 is not in the corpus, so ui_visible stays false."}]}</script>
+<script type="application/json" id="data-ib">{"$schema":"./curriculum-framework.schema.json","schema_version":"0.1.0","framework":{"id":"ib","name":"International Baccalaureate (DP + MYP)","authority":"International Baccalaureate Organization","jurisdiction":"Global","licence":{"reproduction":"paraphrase-only","summary":"All rights reserved. Commercial use and reproduction need a written IB licence. IB's rules also ban using IB copyrighted material to train AI or as a query to a generative AI tool without written permission. MAIT must not ingest IB guides or past papers into the corpus without a licence.","source_url":"https://ibo.org/terms-and-conditions/intellectual-property/","read_on":"31/12/2026"},"grading_schemes":[{"id":"ib-dp-1-7","label":"DP subject grades 1–7","kind":"grades","scale":["1","2","3","4","5","6","7"],"note":"Six subjects × 7 + up to 3 core points = 45."},{"id":"ib-myp-criteria","label":"MYP criteria A–D (0–8 each) → 1–7","kind":"criterion-levels","scale":["1","2","3","4","5","6","7"],"note":"Criterion levels summed /32, converted with IB's grade boundaries (exact boundaries not verified from an IB page in this research)."}],"source_editions":[{"id":"ib-dp-maths-2021","title":"DP Mathematics guides (AA and AI), first assessment 2021","publisher":"International Baccalaureate Organization","first_teaching":"August 2019","first_assessment":"May 2021","status":"current","url":"https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf","read_on":"31/12/2026","note":"Last first-assessment year before the update is not stated on the pages read; current cohorts run on this guide until the 2029 guide takes over."},{"id":"ib-dp-maths-2029","title":"DP Mathematics AA and AI subject briefs, first assessment 2029","publisher":"International Baccalaureate Organization","first_teaching":"August 2027","first_assessment":"May 2029","status":"upcoming","url":"https://ibo.org/university-admission/latest-curriculum-updates/dp-mathematics-analysis-and-approaches-updates/","read_on":"31/12/2026","note":"Guide launch February 2027. Topic/subtopic structure in this file comes from the 2029 subject briefs."},{"id":"ib-myp-maths-2020","title":"MYP Mathematics subject brief (2020), first assessment 2022","publisher":"International Baccalaureate Organization","first_teaching":"2020","first_assessment":"2022","status":"current","url":"https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief-mathematics-en.pdf","read_on":"31/12/2026"}]},"courses":[{"id":"aa","name":"Mathematics: analysis and approaches","corpus_subject":null,"in_corpus":false,"ui_visible":false,"program":"DP","year_levels":[11,12],"levels_offered":["SL","HL"],"grading_scheme":"ib-dp-1-7","source_edition":"ib-dp-maths-2029","assessment_components":[{"id":"aa-p1","name":"Paper 1","kind":"exam","levels":["SL","HL"],"technology":"none","duration_min":{"SL":90,"HL":120},"weight_pct":{"SL":40,"HL":30},"marks":{"SL":75,"HL":100},"note":"Marks per IB's AA updates page (reads as per paper); verify against the 2029 guide."},{"id":"aa-p2","name":"Paper 2","kind":"exam","levels":["SL","HL"],"technology":"required","duration_min":{"SL":90,"HL":120},"weight_pct":{"SL":40,"HL":30},"marks":{"SL":75,"HL":100}},{"id":"aa-p3","name":"Paper 3","kind":"exam","levels":["HL"],"technology":"required","duration_min":{"HL":60},"weight_pct":{"HL":20},"marks":{"HL":50}},{"id":"aa-ia","name":"Mathematical exploration (internal assessment)","kind":"internal","levels":["SL","HL"],"technology":"allowed","duration_min":null,"weight_pct":{"SL":20,"HL":20},"marks":{"SL":20,"HL":20},"criteria":[{"code":"A","name":"Problem specification","max":4},{"code":"B","name":"Abstraction","max":6},{"code":"C","name":"Computation","max":4},{"code":"D","name":"Interpretation","max":6}],"note":"2029 criteria (shared by SL and HL). The 2021 guide used five criteria A–E (presentation, communication, personal engagement, reflection, use of maths)."}],"topics":[{"id":"aa.a","kind":"topic","title":"Number and algebra","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"A","verified":true}],"levels":["SL","HL"],"hours":{"SL":19,"HL":42},"children":[{"id":"aa.a1","kind":"subtopic","title":"Arithmetic and geometric sequences and series","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A1","verified":true}],"levels":["SL","HL"]},{"id":"aa.a2","kind":"subtopic","title":"Exponent and logarithm laws","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A2","verified":true}],"levels":["SL","HL"]},{"id":"aa.a3","kind":"subtopic","title":"Counting methods and the binomial expansion","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A3","verified":true}],"levels":["SL","HL"]},{"id":"aa.a4","kind":"subtopic","title":"Complex numbers","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A4","verified":true}],"levels":["HL"]},{"id":"aa.a5","kind":"subtopic","title":"Proof and algebraic manipulation","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A5","verified":true}],"levels":["SL","HL"],"notes":"HL depth includes induction and contradiction (2021 guide); 2029 detail TBC."}]},{"id":"aa.b","kind":"topic","title":"Functions","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"B","verified":true}],"levels":["SL","HL"],"hours":{"SL":33,"HL":46},"children":[{"id":"aa.b1","kind":"subtopic","title":"How functions are represented: notation, domain, inverses, composites","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B1","verified":true}],"levels":["SL","HL"]},{"id":"aa.b2","kind":"subtopic","title":"Polynomial functions (quadratics at SL; deeper at HL)","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B2","verified":true}],"levels":["SL","HL"]},{"id":"aa.b3","kind":"subtopic","title":"Graphs with asymptotes: rational, exponential, log","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B3","verified":true}],"levels":["SL","HL"]},{"id":"aa.b4","kind":"subtopic","title":"Trig functions and their graphs","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B4","verified":true}],"levels":["SL","HL"]},{"id":"aa.b5","kind":"subtopic","title":"Transforming graphs and functions","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B5","verified":true}],"levels":["SL","HL"]}]},{"id":"aa.c","kind":"topic","title":"Geometry","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"C","verified":true}],"levels":["SL","HL"],"hours":{"SL":16,"HL":35},"children":[{"id":"aa.c1","kind":"subtopic","title":"Surface area, volume, arcs and sectors","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C1","verified":true}],"levels":["SL","HL"]},{"id":"aa.c2","kind":"subtopic","title":"Trigonometry and its applications","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C2","verified":true}],"levels":["SL","HL"]},{"id":"aa.c3","kind":"subtopic","title":"Vectors, lines and planes","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C3","verified":true}],"levels":["HL"]}]},{"id":"aa.d","kind":"topic","title":"Probability and statistics","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"D","verified":true}],"levels":["SL","HL"],"hours":{"SL":22,"HL":28},"children":[{"id":"aa.d1","kind":"subtopic","title":"Single-variable data and summary statistics","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D1","verified":true}],"levels":["SL","HL"]},{"id":"aa.d2","kind":"subtopic","title":"Probability rules, Venn and tree diagrams","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D2","verified":true}],"levels":["SL","HL"]},{"id":"aa.d3","kind":"subtopic","title":"Probability distributions (binomial, normal)","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D3","verified":true}],"levels":["SL","HL"]}]},{"id":"aa.e","kind":"topic","title":"Calculus","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"E","verified":true}],"levels":["SL","HL"],"hours":{"SL":30,"HL":59},"children":[{"id":"aa.e1","kind":"subtopic","title":"What a derivative is: limits and gradients","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E1","verified":true}],"levels":["SL","HL"]},{"id":"aa.e2","kind":"subtopic","title":"Differentiation techniques","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E2","verified":true}],"levels":["SL","HL"]},{"id":"aa.e3","kind":"subtopic","title":"Integration techniques","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E3","verified":true}],"levels":["SL","HL"]},{"id":"aa.e4","kind":"subtopic","title":"Problem solving with calculus: optimisation, kinematics, area","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E4","verified":true}],"levels":["SL","HL"]},{"id":"aa.e5","kind":"subtopic","title":"Differential equations","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E5","verified":true}],"levels":["HL"]},{"id":"aa.e6","kind":"subtopic","title":"Maclaurin series","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E6","verified":true}],"levels":["HL"]}]}],"notes":"Canon §3: IB Diploma is Phase 2+, so ui_visible stays false until licensed, MAIT-authored content exists.","hours":{"SL":150,"HL":240}},{"id":"ai","name":"Mathematics: applications and interpretation","corpus_subject":null,"in_corpus":false,"ui_visible":false,"program":"DP","year_levels":[11,12],"levels_offered":["SL","HL"],"grading_scheme":"ib-dp-1-7","source_edition":"ib-dp-maths-2029","assessment_components":[{"id":"ai-p1","name":"Paper 1 (short response)","kind":"exam","levels":["SL","HL"],"technology":"required","duration_min":{"SL":90,"HL":120},"weight_pct":{"SL":40,"HL":30},"marks":null},{"id":"ai-p2","name":"Paper 2 (extended response)","kind":"exam","levels":["SL","HL"],"technology":"required","duration_min":{"SL":90,"HL":120},"weight_pct":{"SL":40,"HL":30},"marks":null},{"id":"ai-p3","name":"Paper 3","kind":"exam","levels":["HL"],"technology":"required","duration_min":{"HL":60},"weight_pct":{"HL":20},"marks":null},{"id":"ai-ia","name":"Mathematical exploration (internal assessment)","kind":"internal","levels":["SL","HL"],"technology":"allowed","duration_min":null,"weight_pct":{"SL":20,"HL":20},"marks":{"SL":20,"HL":20},"criteria":[{"code":"A","name":"Problem specification","max":4},{"code":"B","name":"Abstraction","max":6},{"code":"C","name":"Computation","max":4},{"code":"D","name":"Interpretation","max":6}],"note":"2029 criteria (shared by SL and HL). The 2021 guide used five criteria A–E (presentation, communication, personal engagement, reflection, use of maths)."}],"topics":[{"id":"ai.a","kind":"topic","title":"Functions","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"A","verified":true}],"levels":["SL","HL"],"hours":{"SL":31,"HL":45},"children":[{"id":"ai.a1","kind":"subtopic","title":"Representing functions and modelling with them","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A1","verified":true}],"levels":["SL","HL"]},{"id":"ai.a2","kind":"subtopic","title":"Polynomial models","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A2","verified":true}],"levels":["SL","HL"]},{"id":"ai.a3","kind":"subtopic","title":"Models with asymptotes (exponential, reciprocal)","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A3","verified":true}],"levels":["SL","HL"]},{"id":"ai.a4","kind":"subtopic","title":"Trig (periodic) models","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A4","verified":true}],"levels":["SL","HL"]},{"id":"ai.a5","kind":"subtopic","title":"Piecewise models","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A5","verified":true}],"levels":["SL","HL"]},{"id":"ai.a6","kind":"subtopic","title":"Transforming graphs and functions","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"A6","verified":true}],"levels":["HL"]}]},{"id":"ai.b","kind":"topic","title":"Number and algebra","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"B","verified":true}],"levels":["SL","HL"],"hours":{"SL":16,"HL":27},"children":[{"id":"ai.b1","kind":"subtopic","title":"Approximation, bounds and error","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B1","verified":true}],"levels":["SL","HL"]},{"id":"ai.b2","kind":"subtopic","title":"Sequences (incl. growth and interest contexts)","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B2","verified":true}],"levels":["SL","HL"],"notes":"Whether financial contexts sit here in 2029 is TBC until the guide is published (Feb 2027)."},{"id":"ai.b3","kind":"subtopic","title":"Using technology applications","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B3","verified":true}],"levels":["SL","HL"],"notes":"Brief gives the title only; content detail TBC."},{"id":"ai.b4","kind":"subtopic","title":"Exponentials","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B4","verified":true}],"levels":["SL","HL"]},{"id":"ai.b5","kind":"subtopic","title":"Matrices","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"B5","verified":true}],"levels":["HL"]}]},{"id":"ai.c","kind":"topic","title":"Geometry","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"C","verified":true}],"levels":["SL","HL"],"hours":{"SL":18,"HL":45},"children":[{"id":"ai.c1","kind":"subtopic","title":"Straight-line (coordinate) geometry","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C1","verified":true}],"levels":["SL","HL"]},{"id":"ai.c2","kind":"subtopic","title":"Surface area, volume, arcs and sectors","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C2","verified":true}],"levels":["SL","HL"]},{"id":"ai.c3","kind":"subtopic","title":"Trigonometry and its applications","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C3","verified":true}],"levels":["SL","HL"]},{"id":"ai.c4","kind":"subtopic","title":"Vectors","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C4","verified":true}],"levels":["HL"]},{"id":"ai.c5","kind":"subtopic","title":"Graph theory","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"C5","verified":true}],"levels":["HL"]}]},{"id":"ai.d","kind":"topic","title":"Probability and statistics","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"D","verified":true}],"levels":["SL","HL"],"hours":{"SL":36,"HL":52},"children":[{"id":"ai.d1","kind":"subtopic","title":"Single-variable data","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D1","verified":true}],"levels":["SL","HL"]},{"id":"ai.d2","kind":"subtopic","title":"Two-variable data, correlation and regression","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D2","verified":true}],"levels":["SL","HL"]},{"id":"ai.d3","kind":"subtopic","title":"Probability","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D3","verified":true}],"levels":["SL","HL"]},{"id":"ai.d4","kind":"subtopic","title":"Probability distributions","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D4","verified":true}],"levels":["SL","HL"]},{"id":"ai.d5","kind":"subtopic","title":"Inferential statistics (hypothesis tests)","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"D5","verified":true}],"levels":["SL","HL"],"notes":"Exact tests at SL vs HL TBC for 2029."}]},{"id":"ai.e","kind":"topic","title":"Calculus","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-topic","code":"E","verified":true}],"levels":["SL","HL"],"hours":{"SL":19,"HL":41},"children":[{"id":"ai.e1","kind":"subtopic","title":"What a derivative is","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E1","verified":true}],"levels":["SL","HL"]},{"id":"ai.e2","kind":"subtopic","title":"Differentiation techniques","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E2","verified":true}],"levels":["SL","HL"]},{"id":"ai.e3","kind":"subtopic","title":"Integration techniques","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E3","verified":true}],"levels":["SL","HL"]},{"id":"ai.e4","kind":"subtopic","title":"Problem solving with calculus","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E4","verified":true}],"levels":["SL","HL"]},{"id":"ai.e5","kind":"subtopic","title":"Differential equations","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-dp-2029-subtopic","code":"E5","verified":true}],"levels":["HL"]}]}],"notes":"All papers technology-required in the 2029 brief.","hours":{"SL":150,"HL":240}},{"id":"myp","name":"MYP Mathematics","corpus_subject":null,"in_corpus":false,"ui_visible":false,"program":"MYP","year_levels":[7,8,9,10],"levels_offered":["Standard","Extended"],"grading_scheme":"ib-myp-criteria","source_edition":"ib-myp-maths-2020","assessment_components":[{"id":"myp-crit","name":"Classroom assessment against criteria A–D","kind":"internal","levels":["Standard","Extended"],"technology":"school-set","duration_min":null,"weight_pct":null,"marks":null,"criteria":[{"code":"A","name":"Knowing and understanding","max":8},{"code":"B","name":"Investigating patterns","max":8},{"code":"C","name":"Communicating","max":8},{"code":"D","name":"Applying mathematics in real-life contexts","max":8}],"note":"Four equally weighted criteria, eight achievement levels each (MYP brief). Summed /32 then converted to 1–7."},{"id":"myp-eassess","name":"MYP 5 on-screen examination (optional, for MYP results/certificate)","kind":"eassessment","levels":["Standard","Extended"],"technology":"on-screen","duration_min":null,"weight_pct":null,"marks":null,"note":"Three tasks: A+C, B+C, C+D."}],"topics":[{"id":"myp.num","kind":"topic","title":"Number","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-branch","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true,"children":[{"id":"myp.num.int","kind":"subtopic","title":"Integers, primes and number sets","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.num.fdp","kind":"subtopic","title":"Fractions, decimals and percentages","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.num.rat","kind":"subtopic","title":"Ratio, rate and proportion","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.num.ind","kind":"subtopic","title":"Powers, roots and scientific notation","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"notes":"Surds and fractional indices sit in Extended in many schools' plans — verify.","illustrative":true},{"id":"myp.num.fin","kind":"subtopic","title":"Money maths in real contexts","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"notes":"Context, not a named MYP branch — schools choose.","illustrative":true}]},{"id":"myp.alg","kind":"topic","title":"Algebra","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-branch","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true,"children":[{"id":"myp.alg.expr","kind":"subtopic","title":"Expressions, expanding and factorising","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.alg.lin","kind":"subtopic","title":"Linear equations and inequalities","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.alg.graph","kind":"subtopic","title":"Straight-line graphs and coordinate geometry","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.alg.quad","kind":"subtopic","title":"Quadratics and simultaneous equations","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.alg.func","kind":"subtopic","title":"Functions, logarithms and non-linear graphs","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Extended"],"illustrative":true}]},{"id":"myp.geo","kind":"topic","title":"Geometry and trigonometry","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-branch","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true,"children":[{"id":"myp.geo.ang","kind":"subtopic","title":"Angles, polygons and geometric reasoning","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.geo.mens","kind":"subtopic","title":"Perimeter, area, surface area and volume","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.geo.pyt","kind":"subtopic","title":"Pythagoras and right-triangle trig","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.geo.trans","kind":"subtopic","title":"Transformations, similarity and congruence","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.geo.adv","kind":"subtopic","title":"Sine and cosine rules, circle geometry, proof","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Extended"],"illustrative":true}]},{"id":"myp.sta","kind":"topic","title":"Statistics and probability","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-branch","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true,"children":[{"id":"myp.sta.data","kind":"subtopic","title":"Collecting and displaying data","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.sta.cen","kind":"subtopic","title":"Centre and spread, box plots","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.sta.biv","kind":"subtopic","title":"Scatter plots and correlation","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.sta.prob","kind":"subtopic","title":"Probability, tree and Venn diagrams","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Standard","Extended"],"illustrative":true},{"id":"myp.sta.cond","kind":"subtopic","title":"Conditional probability","title_source":"paraphrased","corpus_topic":null,"codes":[{"scheme":"ib-myp-framework","code":"TBC","verified":false}],"levels":["Extended"],"illustrative":true}]}],"notes":"Year mapping is illustrative: MYP years 1–5 map to different Australian year levels by school. MYP content is a framework, not a numbered syllabus, so subtopics here are illustrative."}]}</script>
+<script type="application/json" id="data-crosswalk">{"schema_version":"0.1.0","frameworks":["nesa","ib"],"generated_by":"AI draft — teacher to review","reviewed_by":null,"reviewed_on":null,"strength_legend":{"strong":"Same core idea, similar depth. A MAIT item for one could be reused for the other with light edits.","partial":"Overlapping idea, different depth or framing. Needs adapting.","related":"Shares a context or skill only. Treat as a pointer, not a match."},"known_gaps":[{"node":"ib:aa.a4","note":"Complex numbers: NESA puts these in Extension 2 (not in corpus or this sample)."},{"node":"ib:aa.e6","note":"Maclaurin series: no HSC equivalent."},{"node":"ib:ai.b5","note":"Matrices: no current HSC maths equivalent."},{"node":"nesa:ms2.em","note":"Australian wages and tax are NESA-specific."},{"node":"nesa:me1.fwf","note":"Parametric equations have no IB DP maths home."}],"links":[{"from":"nesa:mav.wwf","to":"ib:aa.b1","strength":"strong","id":"cw-001"},{"from":"nesa:mav.wwf","to":"ib:aa.a5","strength":"partial","note":"Algebraic manipulation (indices, surds, quadratics) sits under number & algebra in IB.","id":"cw-002"},{"from":"nesa:mav.wwf","to":"ib:aa.b2","strength":"partial","note":"Quadratic and cubic graphs; IB SL treats quadratics, HL goes further with polynomials.","id":"cw-003"},{"from":"nesa:mav.gt","to":"ib:aa.b5","strength":"strong","id":"cw-004"},{"from":"nesa:mav.fgt","to":"ib:aa.b4","strength":"strong","note":"Transformations of trig graphs.","id":"cw-005"},{"from":"nesa:mav.fgt","to":"ib:aa.b5","strength":"partial","id":"cw-006"},{"from":"nesa:mav.tam","to":"ib:aa.c2","strength":"strong","id":"cw-007"},{"from":"nesa:mav.tam","to":"ib:aa.c1","strength":"partial","note":"Radians, arc length and sector area live in IB measurement.","id":"cw-008"},{"from":"nesa:mav.tia","to":"ib:aa.b4","strength":"partial","note":"Where identities and equations land in the 2029 structure is TBC; in the 2021 guide they're under geometry & trig.","id":"cw-009"},{"from":"nesa:mav.itd","to":"ib:aa.e1","strength":"strong","id":"cw-010"},{"from":"nesa:mav.eal","to":"ib:aa.a2","strength":"strong","id":"cw-011"},{"from":"nesa:mav.eal","to":"ib:aa.b3","strength":"partial","note":"Graphs of exponentials and logs.","id":"cw-012"},{"from":"nesa:mav.pad","to":"ib:aa.d2","strength":"strong","id":"cw-013"},{"from":"nesa:mav.pad","to":"ib:aa.d1","strength":"strong","id":"cw-014"},{"from":"nesa:mav.sas","to":"ib:aa.a1","strength":"strong","id":"cw-015"},{"from":"nesa:mav.dc","to":"ib:aa.e2","strength":"strong","id":"cw-016"},{"from":"nesa:mav.ic","to":"ib:aa.e3","strength":"strong","id":"cw-017"},{"from":"nesa:mav.aoc","to":"ib:aa.e4","strength":"strong","id":"cw-018"},{"from":"nesa:mav.rv","to":"ib:aa.d3","strength":"strong","note":"Both cover discrete RVs and the normal distribution; continuous RVs are deeper at HL.","id":"cw-019"},{"from":"nesa:mav.fm","to":"ib:ai.b2","strength":"related","note":"AA drops financial applications in 2029. Closest home is AI (TBC).","id":"cw-020"},{"from":"nesa:mav.wwf","to":"ib:ai.a5","strength":"partial","note":"Piecewise functions.","id":"cw-021"},{"from":"nesa:mav.wwf","to":"ib:ai.a1","strength":"partial","id":"cw-022"},{"from":"nesa:mav.fgt","to":"ib:ai.a4","strength":"partial","note":"Modelling with trig functions.","id":"cw-023"},{"from":"nesa:mav.itd","to":"ib:ai.e1","strength":"strong","id":"cw-024"},{"from":"nesa:mav.dc","to":"ib:ai.e2","strength":"partial","note":"AI's differentiation is lighter on exp/log/trig rules.","id":"cw-025"},{"from":"nesa:mav.ic","to":"ib:ai.e3","strength":"partial","id":"cw-026"},{"from":"nesa:mav.aoc","to":"ib:ai.e4","strength":"strong","id":"cw-027"},{"from":"nesa:mav.rv","to":"ib:ai.d4","strength":"strong","id":"cw-028"},{"from":"nesa:mav.pad","to":"ib:ai.d3","strength":"strong","id":"cw-029"},{"from":"nesa:mav.sas","to":"ib:ai.b2","strength":"strong","id":"cw-030"},{"from":"nesa:mav.eal","to":"ib:ai.b4","strength":"partial","id":"cw-031"},{"from":"nesa:mav.tam","to":"ib:ai.c3","strength":"strong","id":"cw-032"},{"from":"nesa:mav.gt","to":"ib:ai.a6","strength":"strong","note":"Graph transformations are AI HL only.","to_levels":["HL"],"id":"cw-033"},{"from":"nesa:mav.fgt","to":"ib:ai.a6","strength":"partial","to_levels":["HL"],"id":"cw-034"},{"from":"nesa:me1.fwf","to":"ib:aa.b1","strength":"partial","note":"Inverse functions match; parametric equations have no AA home.","to_levels":["HL"],"id":"cw-035"},{"from":"nesa:me1.fwf","to":"ib:aa.b3","strength":"related","note":"Rational-function inequalities overlap with HL work on asymptotes.","to_levels":["HL"],"id":"cw-036"},{"from":"nesa:me1.pol","to":"ib:aa.b2","strength":"strong","note":"Factor/remainder theorems and sums/products of roots are AA HL.","to_levels":["HL"],"id":"cw-037"},{"from":"nesa:me1.ft","to":"ib:aa.c2","strength":"partial","note":"3D trig problems.","id":"cw-038"},{"from":"nesa:me1.ft","to":"ib:aa.b4","strength":"partial","note":"Compound and double-angle work is HL in the 2021 guide.","to_levels":["HL"],"id":"cw-039"},{"from":"nesa:me1.pnc","to":"ib:aa.a3","strength":"strong","to_levels":["HL"],"id":"cw-040"},{"from":"nesa:me1.bt","to":"ib:aa.a3","strength":"strong","note":"Binomial expansion is in SL; general proofs/identities go further at HL.","id":"cw-041"},{"from":"nesa:me1.pmi","to":"ib:aa.a5","strength":"strong","note":"Induction is AA HL.","to_levels":["HL"],"id":"cw-042"},{"from":"nesa:me1.vec","to":"ib:aa.c3","strength":"partial","note":"IB HL vectors focus on lines and planes in 3D; Ext 1 leans into 2D motion and projectiles.","to_levels":["HL"],"id":"cw-043"},{"from":"nesa:me1.itf","to":"ib:aa.b4","strength":"partial","note":"Inverse trig functions are AA HL.","to_levels":["HL"],"id":"cw-044"},{"from":"nesa:me1.fcs","to":"ib:aa.e3","strength":"strong","note":"Integration by substitution (HL depth).","to_levels":["HL"],"id":"cw-045"},{"from":"nesa:me1.fcs","to":"ib:aa.e2","strength":"partial","id":"cw-046"},{"from":"nesa:me1.fac","to":"ib:aa.e5","strength":"partial","note":"Separable differential equations; AA HL also does more DE methods.","to_levels":["HL"],"id":"cw-047"},{"from":"nesa:me1.fac","to":"ib:aa.e4","strength":"strong","note":"Related rates and volumes of revolution are HL.","to_levels":["HL"],"id":"cw-048"},{"from":"nesa:me1.bin","to":"ib:aa.d3","strength":"strong","note":"Binomial distribution. Sampling distribution / CLT has no AA home.","id":"cw-049"},{"from":"nesa:me1.bin","to":"ib:ai.d5","strength":"related","note":"Sampling and inference are closer to AI's inferential statistics.","id":"cw-050"},{"from":"nesa:me1.vec","to":"ib:ai.c4","strength":"partial","to_levels":["HL"],"id":"cw-051"},{"from":"nesa:me1.fac","to":"ib:ai.e5","strength":"partial","to_levels":["HL"],"id":"cw-052"},{"from":"nesa:ms2.fae","to":"ib:ai.a1","strength":"partial","note":"Substituting into and rearranging formulas.","id":"cw-053"},{"from":"nesa:ms2.lr","to":"ib:ai.c1","strength":"strong","id":"cw-054"},{"from":"nesa:ms2.lr","to":"ib:ai.a1","strength":"partial","note":"Linear models.","id":"cw-055"},{"from":"nesa:ms2.aom","to":"ib:ai.b1","strength":"strong","note":"Measurement error and rounding.","id":"cw-056"},{"from":"nesa:ms2.aom","to":"ib:ai.c2","strength":"strong","id":"cw-057"},{"from":"nesa:ms2.tal","to":"ib:ai.c2","strength":"related","note":"Arc length on Earth's surface; time zones have no IB home.","id":"cw-058"},{"from":"nesa:ms2.npt","to":"ib:ai.c5","strength":"strong","note":"Graph theory is AI HL only.","to_levels":["HL"],"id":"cw-059"},{"from":"nesa:ms2.da","to":"ib:ai.d1","strength":"strong","id":"cw-060"},{"from":"nesa:ms2.ar","to":"ib:ai.a2","strength":"strong","note":"Quadratic models.","id":"cw-061"},{"from":"nesa:ms2.ar","to":"ib:ai.a3","strength":"strong","note":"Exponential and reciprocal models.","id":"cw-062"},{"from":"nesa:ms2.ar","to":"ib:ai.b4","strength":"partial","id":"cw-063"},{"from":"nesa:ms2.ial","to":"ib:ai.b2","strength":"partial","note":"Compound interest via sequences in the 2021 guide; 2029 placement TBC.","id":"cw-064"},{"from":"nesa:ms2.ann","to":"ib:ai.b3","strength":"partial","note":"Financial solver work — 2029 placement TBC.","id":"cw-065"},{"from":"nesa:ms2.trg","to":"ib:ai.c3","strength":"strong","id":"cw-066"},{"from":"nesa:ms2.rar","to":"ib:ai.a1","strength":"related","id":"cw-067"},{"from":"nesa:ms2.nf","to":"ib:ai.c5","strength":"partial","to_levels":["HL"],"id":"cw-068"},{"from":"nesa:ms2.cpa","to":"ib:ai.c5","strength":"related","to_levels":["HL"],"id":"cw-069"},{"from":"nesa:ms2.bda","to":"ib:ai.d2","strength":"strong","id":"cw-070"},{"from":"nesa:ms2.rfp","to":"ib:ai.d3","strength":"strong","id":"cw-071"},{"from":"nesa:ms2.nd","to":"ib:ai.d4","strength":"strong","id":"cw-072"},{"from":"nesa:ms1.ar","to":"ib:ai.a1","strength":"partial","id":"cw-073"},{"from":"nesa:ms1.inv","to":"ib:ai.b2","strength":"partial","id":"cw-074"},{"from":"nesa:ms1.dal","to":"ib:ai.b3","strength":"related","id":"cw-075"},{"from":"nesa:ms1.rt","to":"ib:ai.c3","strength":"partial","note":"Right-angled only.","id":"cw-076"},{"from":"nesa:ms1.bda","to":"ib:ai.d2","strength":"strong","id":"cw-077"},{"from":"nesa:ms1.rar","to":"ib:ai.a1","strength":"related","id":"cw-078"},{"from":"nesa:ms1.rfp","to":"ib:ai.d3","strength":"strong","id":"cw-079"},{"from":"nesa:s4.int","to":"ib:myp.num.int","strength":"strong","id":"cw-080"},{"from":"nesa:s4.fdp","to":"ib:myp.num.fdp","strength":"strong","id":"cw-081"},{"from":"nesa:s4.rat","to":"ib:myp.num.rat","strength":"strong","id":"cw-082"},{"from":"nesa:s4.alg","to":"ib:myp.alg.expr","strength":"strong","id":"cw-083"},{"from":"nesa:s4.ind","to":"ib:myp.num.ind","strength":"partial","id":"cw-084"},{"from":"nesa:s4.equ","to":"ib:myp.alg.lin","strength":"strong","id":"cw-085"},{"from":"nesa:s4.lin","to":"ib:myp.alg.graph","strength":"strong","id":"cw-086"},{"from":"nesa:s4.len","to":"ib:myp.geo.mens","strength":"strong","id":"cw-087"},{"from":"nesa:s4.pyt","to":"ib:myp.geo.pyt","strength":"strong","note":"Pythagoras: $a^2+b^2=c^2$. The tradie check — measure 3 m and 4 m along two walls; if the diagonal is 5 m the corner is square, because $3^2+4^2=5^2$.","id":"cw-088"},{"from":"nesa:s4.are","to":"ib:myp.geo.mens","strength":"strong","id":"cw-089"},{"from":"nesa:s4.vol","to":"ib:myp.geo.mens","strength":"strong","id":"cw-090"},{"from":"nesa:s4.ang","to":"ib:myp.geo.ang","strength":"strong","id":"cw-091"},{"from":"nesa:s4.geo","to":"ib:myp.geo.ang","strength":"strong","id":"cw-092"},{"from":"nesa:s4.datc","to":"ib:myp.sta.data","strength":"strong","id":"cw-093"},{"from":"nesa:s4.data","to":"ib:myp.sta.cen","strength":"strong","id":"cw-094"},{"from":"nesa:s4.pro","to":"ib:myp.sta.prob","strength":"strong","id":"cw-095"},{"from":"nesa:s5.fina","to":"ib:myp.num.fin","strength":"partial","note":"MYP uses money as a context; NESA names it as content.","id":"cw-096"},{"from":"nesa:s5.finb","to":"ib:myp.num.fin","strength":"partial","id":"cw-097"},{"from":"nesa:s5.alga","to":"ib:myp.alg.expr","strength":"strong","id":"cw-098"},{"from":"nesa:s5.algb","to":"ib:myp.alg.expr","strength":"strong","id":"cw-099"},{"from":"nesa:s5.algc","to":"ib:myp.alg.quad","strength":"partial","id":"cw-100"},{"from":"nesa:s5.inda","to":"ib:myp.num.ind","strength":"strong","id":"cw-101"},{"from":"nesa:s5.indb","to":"ib:myp.num.ind","strength":"strong","id":"cw-102"},{"from":"nesa:s5.indc","to":"ib:myp.num.ind","strength":"partial","note":"Surds and fractional indices.","to_levels":["Extended"],"id":"cw-103"},{"from":"nesa:s5.equa","to":"ib:myp.alg.lin","strength":"strong","id":"cw-104"},{"from":"nesa:s5.equb","to":"ib:myp.alg.quad","strength":"strong","id":"cw-105"},{"from":"nesa:s5.equc","to":"ib:myp.alg.quad","strength":"strong","id":"cw-106"},{"from":"nesa:s5.lina","to":"ib:myp.alg.graph","strength":"strong","id":"cw-107"},{"from":"nesa:s5.linb","to":"ib:myp.alg.graph","strength":"strong","id":"cw-108"},{"from":"nesa:s5.linc","to":"ib:myp.alg.graph","strength":"partial","id":"cw-109"},{"from":"nesa:s5.linc","to":"ib:myp.geo.trans","strength":"partial","note":"Transformations on the plane.","id":"cw-110"},{"from":"nesa:s5.nlia","to":"ib:myp.alg.quad","strength":"partial","id":"cw-111"},{"from":"nesa:s5.nlib","to":"ib:myp.alg.quad","strength":"partial","id":"cw-112"},{"from":"nesa:s5.nlic","to":"ib:myp.alg.func","strength":"strong","to_levels":["Extended"],"id":"cw-113"},{"from":"nesa:s5.mag","to":"ib:myp.num.ind","strength":"partial","note":"Scientific notation and significant figures.","id":"cw-114"},{"from":"nesa:s5.trga","to":"ib:myp.geo.pyt","strength":"strong","id":"cw-115"},{"from":"nesa:s5.trgb","to":"ib:myp.geo.pyt","strength":"strong","id":"cw-116"},{"from":"nesa:s5.trgc","to":"ib:myp.geo.adv","strength":"strong","to_levels":["Extended"],"id":"cw-117"},{"from":"nesa:s5.trgd","to":"ib:myp.geo.adv","strength":"partial","to_levels":["Extended"],"id":"cw-118"},{"from":"nesa:s5.area","to":"ib:myp.geo.mens","strength":"strong","id":"cw-119"},{"from":"nesa:s5.areb","to":"ib:myp.geo.mens","strength":"strong","id":"cw-120"},{"from":"nesa:s5.vola","to":"ib:myp.geo.mens","strength":"strong","id":"cw-121"},{"from":"nesa:s5.volb","to":"ib:myp.geo.mens","strength":"strong","id":"cw-122"},{"from":"nesa:s5.geoa","to":"ib:myp.geo.trans","strength":"strong","id":"cw-123"},{"from":"nesa:s5.geob","to":"ib:myp.geo.trans","strength":"strong","id":"cw-124"},{"from":"nesa:s5.geoc","to":"ib:myp.geo.adv","strength":"partial","note":"Formal proof.","to_levels":["Extended"],"id":"cw-125"},{"from":"nesa:s5.data","to":"ib:myp.sta.cen","strength":"strong","id":"cw-126"},{"from":"nesa:s5.datb","to":"ib:myp.sta.biv","strength":"strong","id":"cw-127"},{"from":"nesa:s5.datc","to":"ib:myp.sta.data","strength":"partial","note":"A full inquiry cycle — also good IA groundwork.","id":"cw-128"},{"from":"nesa:s5.proa","to":"ib:myp.sta.prob","strength":"strong","id":"cw-129"},{"from":"nesa:s5.prob","to":"ib:myp.sta.cond","strength":"strong","to_levels":["Extended"],"id":"cw-130"},{"from":"nesa:s5.vara","to":"ib:myp.num.rat","strength":"partial","id":"cw-131"},{"from":"nesa:s5.varb","to":"ib:myp.alg.func","strength":"related","to_levels":["Extended"],"id":"cw-132"},{"from":"nesa:s5.pol","to":"ib:myp.alg.func","strength":"partial","to_levels":["Extended"],"id":"cw-133"},{"from":"nesa:s5.log","to":"ib:myp.alg.func","strength":"strong","to_levels":["Extended"],"id":"cw-134"},{"from":"nesa:s5.fnc","to":"ib:myp.alg.func","strength":"strong","to_levels":["Extended"],"id":"cw-135"},{"from":"nesa:s5.cir","to":"ib:myp.geo.adv","strength":"strong","to_levels":["Extended"],"id":"cw-136"},{"from":"nesa:s5.net","to":"ib:ai.c5","strength":"related","note":"No MYP home; networks next appear in DP AI HL graph theory.","to_levels":["HL"],"id":"cw-137"}]}</script>
+
+<script>
+(function(){
+"use strict";
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const readJSON = id => JSON.parse(document.getElementById(id).textContent);
+
+const FW = { nesa: readJSON("data-nesa"), ib: readJSON("data-ib") };
+const CW = readJSON("data-crosswalk");
+
+// ---------- index everything
+const courses = {};      // "nesa:mav" -> {fw, course}
+const nodes = {};        // "nesa:mav.wwf" -> {fw, course, node, parent}
+Object.entries(FW).forEach(([fid, doc]) => {
+  doc.courses.forEach(c => {
+    courses[fid + ":" + c.id] = { fw: fid, course: c };
+    const walk = (list, parent) => list.forEach(n => {
+      nodes[fid + ":" + n.id] = { fw: fid, course: c, node: n, parent };
+      walk(n.children || [], n);
+    });
+    walk(c.topics, null);
+  });
+});
+// Synthetic NESA "course": Advanced + Extension 1 together (the real HSC pathway into AA HL territory)
+(function(){
+  const mav = FW.nesa.courses.find(c => c.id === "mav"), me1 = FW.nesa.courses.find(c => c.id === "me1");
+  if (!mav || !me1) return;
+  const wrap = c => ({ id: c.id + ".all", title: c.name.replace(/ \(.*\)$/, ""), codes: [], levels: c.levels_offered, children: c.topics });
+  courses["nesa:mav+me1"] = { fw: "nesa", synthetic: true, course: {
+    id: "mav+me1", name: "Advanced + Extension 1 (combined view)", in_corpus: false, corpus_subject: null,
+    levels_offered: ["2 unit", "1 unit"], topics: [wrap(mav), wrap(me1)] } };
+})();
+const leafRefs = (fid, course) => {
+  const out = [];
+  course.topics.forEach(t => ((t.children && t.children.length) ? t.children : [t]).forEach(n => out.push(fid + ":" + n.id)));
+  return out;
+};
+const linksByNode = {};
+CW.links.forEach(l => {
+  (linksByNode[l.from] = linksByNode[l.from] || []).push(l);
+  (linksByNode[l.to] = linksByNode[l.to] || []).push(l);
+});
+const knownGap = Object.fromEntries((CW.known_gaps || []).map(g => [g.node, g.note]));
+
+$("#countsBadge").textContent = `${Object.keys(nodes).length} nodes · ${CW.links.length} links`;
+
+// Suggested pairings (MAIT's view of the nearest neighbour)
+const PAIR = {
+  "nesa:mav": ["ib:aa", "SL"], "nesa:me1": ["ib:aa", "HL"], "nesa:ms2": ["ib:ai", "SL"],
+  "nesa:ms1": ["ib:ai", "SL"], "nesa:mav+me1": ["ib:aa", "HL"], "nesa:s4": ["ib:myp", "Standard"], "nesa:s5": ["ib:myp", "Extended"],
+  "ib:aa": ["nesa:mav", "ALL"], "ib:ai": ["nesa:ms2", "ALL"], "ib:myp": ["nesa:s4", "ALL"]
+};
+
+// ---------- state
+const S = { left: { key: "nesa:mav", level: "ALL" }, right: { key: "ib:aa", level: "SL" },
+            show: { strong: true, partial: true, related: true }, sel: null };
+
+function levelOptions(key){
+  const c = courses[key].course;
+  return c.levels_offered.length > 1 ? ["ALL", ...c.levels_offered] : ["ALL"];
+}
+function levelLabel(key, lv){
+  if (lv !== "ALL") return lv;
+  const c = courses[key].course;
+  return c.levels_offered.length > 1 ? "All" : c.levels_offered[0];
+}
+
+// units = leaf-ish nodes shown as cards, grouped by topic when the topic has children
+function units(side){
+  const { key, level } = S[side];
+  const { fw, course } = courses[key];
+  const out = [];
+  course.topics.forEach(t => {
+    const kids = (t.children && t.children.length) ? t.children : null;
+    (kids || [t]).forEach(n => {
+      if (level !== "ALL" && !n.levels.includes(level)) return;
+      out.push({ ref: fw + ":" + n.id, node: n, group: kids ? t : null });
+    });
+  });
+  return out;
+}
+
+function visibleLinks(L, R){
+  const lset = new Set(L.map(u => u.ref)), rset = new Set(R.map(u => u.ref));
+  return CW.links.filter(l => {
+    if (!S.show[l.strength]) return false;
+    let a, b;
+    if (lset.has(l.from) && rset.has(l.to)) { a = l.from; b = l.to; }
+    else if (lset.has(l.to) && rset.has(l.from)) { a = l.to; b = l.from; }
+    else return false;
+    // level-scoped links (e.g. HL-only) only show when that level (or All) is chosen
+    if (l.to_levels) {
+      const tside = rset.has(l.to) ? S.right : S.left;
+      if (tside.level !== "ALL" && !l.to_levels.includes(tside.level)) return false;
+    }
+    l._a = a; l._b = b;
+    return true;
+  });
+}
+
+// ---------- render pickers
+function fillSelect(sel, side){
+  sel.innerHTML = "";
+  const groups = { nesa: "NSW · NESA", ib: "International Baccalaureate" };
+  Object.entries(groups).forEach(([fid, label]) => {
+    const og = document.createElement("optgroup"); og.label = label;
+    FW[fid].courses.forEach(c => {
+      const o = document.createElement("option");
+      o.value = fid + ":" + c.id;
+      o.textContent = c.name + (c.in_corpus ? "" : "  · not in corpus");
+      og.appendChild(o);
+      if (fid === "nesa" && c.id === "me1" && courses["nesa:mav+me1"]) {
+        const o2 = document.createElement("option");
+        o2.value = "nesa:mav+me1"; o2.textContent = "Advanced + Extension 1 (combined view)";
+        og.appendChild(o2);
+      }
+    });
+    sel.appendChild(og);
+  });
+  sel.value = S[side].key;
+}
+function fillLevels(box, side){
+  box.innerHTML = "";
+  const key = S[side].key;
+  levelOptions(key).forEach(lv => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = levelLabel(key, lv);
+    b.setAttribute("aria-pressed", String(S[side].level === lv));
+    b.onclick = () => { S[side].level = lv; S.sel = null; renderAll(); };
+    box.appendChild(b);
+  });
+}
+
+// ---------- render board
+function card(u, side, linkCount){
+  const n = u.node;
+  const codes = n.codes.map(c => c.code).filter(c => c !== "TBC");
+  const isGap = linkCount === 0;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "card" + (isGap ? " gap" : "");
+  b.dataset.ref = u.ref;
+  b.innerHTML =
+    `<span class="count">${isGap ? "gap" : linkCount + "↔"}</span>` +
+    `<div class="t">${esc(n.title)}</div>` +
+    `<div class="meta">${codes.length ? `<span>${esc(codes.join(" · "))}</span>` : ""}` +
+    `<span class="lv">${esc(n.levels.join("/"))}</span>` +
+    (n.year_levels ? `<span>Yr ${esc(n.year_levels.join("–"))}</span>` : "") +
+    (n.illustrative ? `<span class="ill">illustrative</span>` : "") + `</div>` +
+    `<div class="inl"></div>`;
+  b.onclick = () => select(u.ref);
+  b.onmouseenter = () => hover(u.ref);
+  b.onmouseleave = () => hover(null);
+  return b;
+}
+
+let LAST = { L: [], R: [], links: [] };
+function renderBoard(){
+  const L = units("left"), R = units("right");
+  const links = visibleLinks(L, R);
+  LAST = { L, R, links };
+  const count = {};
+  links.forEach(l => { count[l._a] = (count[l._a] || 0) + 1; count[l._b] = (count[l._b] || 0) + 1; });
+
+  ["left", "right"].forEach(side => {
+    const col = side === "left" ? $("#leftCol") : $("#rightCol");
+    const list = side === "left" ? L : R;
+    const c = courses[S[side].key].course;
+    col.innerHTML = `<div class="colhead">${esc(c.name)}<span>${list.length} units</span></div>`;
+    if (!list.length) { col.insertAdjacentHTML("beforeend", `<div class="empty">Nothing at this level.</div>`); return; }
+    let lastGroup = null;
+    list.forEach(u => {
+      if (u.group && u.group !== lastGroup) {
+        const h = u.group.hours ? Object.entries(u.group.hours).map(([k, v]) => `${k} ${v}h`).join(" · ") : "";
+        col.insertAdjacentHTML("beforeend", `<div class="group">${esc(u.group.codes[0] && u.group.codes[0].code !== "TBC" ? u.group.codes[0].code + " · " : "")}${esc(u.group.title)}<small>${esc(h)}</small></div>`);
+        lastGroup = u.group;
+      }
+      const el = card(u, side, count[u.ref] || 0);
+      col.appendChild(el);
+    });
+  });
+  // inline chips for narrow screens
+  links.forEach(l => {
+    [[l._a, l._b], [l._b, l._a]].forEach(([me, other]) => {
+      const el = document.querySelector(`.card[data-ref="${CSS.escape(me)}"] .inl`);
+      if (el) el.insertAdjacentHTML("beforeend", `<b title="${esc(l.strength)}">${esc(nodes[other].node.codes[0] && nodes[other].node.codes[0].code !== "TBC" ? nodes[other].node.codes[0].code : nodes[other].node.title)}</b>`);
+    });
+  });
+
+  // stats
+  const rightMatched = R.filter(u => links.some(l => l._b === u.ref && l.strength !== "related")).length;
+  const pct = R.length ? Math.round(100 * rightMatched / R.length) : 0;
+  $("#stCov").innerHTML = `${pct}<small>%</small>`;
+  $("#stMeter").style.width = pct + "%";
+  $("#stLinks").textContent = links.length;
+  $("#stGapR").textContent = R.filter(u => !count[u.ref]).length;
+  $("#stGapL").textContent = L.filter(u => !count[u.ref]).length;
+  const rName = courses[S.right.key].course.name, lName = courses[S.left.key].course.name;
+  $("#stCovL").textContent = `of ${rName} (${levelLabel(S.right.key, S.right.level)}) units have a strong or partial match`;
+  $("#stGapRL").textContent = `${courses[S.right.key].fw === "ib" ? "IB" : "NESA"}-side gaps — new MAIT content needed`;
+  $("#stGapLL").textContent = `${lName} units with no match here`;
+  const pr = PAIR[S.left.key];
+  $("#pairHint").innerHTML = pr && pr[0] !== S.right.key ? `· suggested pairing: <a href="#" id="usePair">${esc(courses[pr[0]].course.name)} ${pr[1] === "ALL" ? "" : esc(pr[1])}</a>` : "";
+  const up = $("#usePair"); if (up) up.onclick = e => { e.preventDefault(); applyPair(); renderAll(); };
+
+  requestAnimationFrame(drawWires);
+  applyHighlight();
+}
+
+function drawWires(){
+  const svg = $("#wires"), board = $("#board");
+  const br = board.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${br.width} ${br.height}`);
+  const parts = [];
+  LAST.links.forEach(l => {
+    const a = document.querySelector(`#leftCol .card[data-ref="${CSS.escape(l._a)}"]`);
+    const b = document.querySelector(`#rightCol .card[data-ref="${CSS.escape(l._b)}"]`);
+    if (!a || !b) return;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const x1 = ra.right - br.left, y1 = ra.top + ra.height / 2 - br.top;
+    const x2 = rb.left - br.left, y2 = rb.top + rb.height / 2 - br.top;
+    const dx = (x2 - x1) * 0.55;
+    parts.push(`<path class="${l.strength}" data-a="${esc(l._a)}" data-b="${esc(l._b)}" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}"/>`);
+    parts.push(`<circle cx="${x1}" cy="${y1}" r="2.4" fill="${l.strength === "strong" ? "hsl(188 92% 58%)" : "hsl(270 100% 70%)"}" data-a="${esc(l._a)}" data-b="${esc(l._b)}"/>`);
+  });
+  svg.innerHTML = parts.join("");
+  applyHighlight();
+}
+
+// ---------- highlight / select
+let HOVER = null;
+function hover(ref){ HOVER = ref; applyHighlight(); }
+function applyHighlight(){
+  const focus = HOVER || S.sel;
+  const related = new Set();
+  if (focus) {
+    related.add(focus);
+    LAST.links.forEach(l => { if (l._a === focus) related.add(l._b); if (l._b === focus) related.add(l._a); });
+  }
+  $$(".card").forEach(c => {
+    const r = c.dataset.ref;
+    c.classList.toggle("dim", !!focus && !related.has(r));
+    c.classList.toggle("lit", !!focus && related.has(r) && r !== focus);
+    c.classList.toggle("sel", r === S.sel);
+  });
+  $$("#wires path, #wires circle").forEach(p => {
+    const on = focus && (p.dataset.a === focus || p.dataset.b === focus);
+    p.classList.toggle("dim", !!focus && !on);
+    p.classList.toggle("hot", !!on);
+  });
+}
+
+function select(ref){
+  S.sel = S.sel === ref ? null : ref;
+  applyHighlight();
+  if (!S.sel) { $("#detail").classList.remove("on"); return; }
+  const { fw, course, node, parent } = nodes[ref];
+  const all = (linksByNode[ref] || []);
+  const codes = node.codes.map(c => `<code>${esc(c.code)}</code>${c.verified ? "" : " <span class='mono' style='color:var(--solar)'>(unverified)</span>"}`).join(" ");
+  const corpus = course.in_corpus
+    ? `<code>subject = '${esc(course.corpus_subject)}'</code><br><code>topic = '${esc(node.corpus_topic || (parent && parent.corpus_topic) || "—")}'</code>`
+    : `<span style="color:var(--solar)">Not in corpus — hidden from live UI (canon §8)</span>`;
+  const matches = all.length ? all.map(l => {
+    const other = l.from === ref ? l.to : l.from;
+    const o = nodes[other];
+    const oc = o.node.codes[0] && o.node.codes[0].code !== "TBC" ? o.node.codes[0].code + " · " : "";
+    return `<div class="match"><div class="h"><span class="pill ${l.strength}">${l.strength}</span>${esc(oc + o.node.title)}</div>` +
+      `<p class="mono" style="font-size:11.5px;color:var(--muted)">${esc(o.course.name)}${l.to_levels ? " · " + esc(l.to_levels.join("/")) + " only" : ""}</p>` +
+      (l.note ? `<p>${esc(l.note)}</p>` : "") + `</div>`;
+  }).join("") : "";
+  const gap = knownGap[ref] ? `<div class="gapnote">${esc(knownGap[ref])}</div>` :
+    (!all.length ? `<div class="gapnote">No match anywhere in the other framework yet. ${fw === "ib" ? "MAIT would need to write this content from scratch." : "IB has no direct equivalent."}</div>` : "");
+  $("#detailBody").innerHTML =
+    `<div class="kicker" style="font-size:10.5px">${esc(fw === "ib" ? "IB" : "NESA")} · ${esc(course.name)}${parent ? " · " + esc(parent.title) : ""}</div>` +
+    `<h3>${esc(node.title)}</h3>` +
+    `<dl class="kv"><dt>codes</dt><dd>${codes || "—"}</dd>` +
+    `<dt>levels</dt><dd>${esc(node.levels.join(" / "))}${node.year_levels ? " · Years " + esc(node.year_levels.join("–")) : ""}</dd>` +
+    `<dt>corpus join</dt><dd>${corpus}</dd>` +
+    (node.notes ? `<dt>note</dt><dd>${esc(node.notes)}</dd>` : "") + `</dl>` +
+    gap + matches +
+    `<span class="draftmark">AI draft — teacher to review</span>`;
+  $("#detail").classList.add("on");
+  if (window.renderMathInElement) renderMathInElement($("#detailBody"), { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+}
+$("#closeDetail").onclick = () => { S.sel = null; $("#detail").classList.remove("on"); applyHighlight(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#closeDetail").click(); });
+
+// ---------- wiring
+function applyPair(){
+  const pr = PAIR[S.left.key];
+  if (pr) { S.right.key = pr[0]; S.right.level = pr[1]; }
+}
+function renderAll(){
+  fillSelect($("#leftCourse"), "left");
+  fillSelect($("#rightCourse"), "right");
+  fillLevels($("#leftLevels"), "left");
+  fillLevels($("#rightLevels"), "right");
+  $("#leftSide").textContent = courses[S.left.key].fw === "ib" ? "From · IB" : "From · NESA";
+  $("#rightSide").textContent = courses[S.right.key].fw === "ib" ? "To · IB" : "To · NESA";
+  if (S.sel && !document.querySelector(`.card[data-ref="${CSS.escape(S.sel)}"]`)) S.sel = null;
+  renderBoard();
+}
+$("#leftCourse").onchange = e => {
+  S.left.key = e.target.value; S.left.level = "ALL"; S.sel = null;
+  // keep sides on different frameworks; jump to the suggested partner
+  if (courses[S.right.key].fw === courses[S.left.key].fw || PAIR[S.left.key]) applyPair();
+  renderAll();
+};
+$("#rightCourse").onchange = e => {
+  S.right.key = e.target.value; S.sel = null;
+  if (courses[S.right.key].fw === courses[S.left.key].fw) {
+    const pr = PAIR[S.right.key] || [courses[S.right.key].fw === "ib" ? "nesa:mav" : "ib:aa", "ALL"];
+    S.left = { key: pr[0], level: pr[1] };
+  }
+  const lv = levelOptions(S.right.key);
+  S.right.level = lv.includes(S.right.level) ? S.right.level : "ALL";
+  renderAll();
+};
+$("#swap").onclick = () => { const t = S.left; S.left = S.right; S.right = t; S.sel = null; renderAll(); };
+$$(".legend input").forEach(i => i.onchange = () => { S.show[i.dataset.s] = i.checked; renderBoard(); });
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawWires, 80); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires);
+
+// ---------- tabs
+$$("nav.tabs button").forEach(b => b.onclick = () => {
+  $$("nav.tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  $$(".panel").forEach(p => p.classList.toggle("on", p.id === "tab-" + b.dataset.tab));
+  if (b.dataset.tab === "cw") requestAnimationFrame(drawWires);
+});
+
+// ---------- matrix
+function coverage(nesaKey, ibKey, level){
+  const c = courses[ibKey].course;
+  const us = [];
+  c.topics.forEach(t => ((t.children && t.children.length) ? t.children : [t]).forEach(n => { if (n.levels.includes(level)) us.push("ib:" + n.id); }));
+  const nesaRefs = new Set(leafRefs("nesa", courses[nesaKey].course));
+  const hit = us.filter(r => (linksByNode[r] || []).some(l => l.strength !== "related" && nesaRefs.has(l.from) && (!l.to_levels || l.to_levels.includes(level))));
+  return { n: hit.length, of: us.length };
+}
+(function renderMatrix(){
+  const cols = [];
+  FW.ib.courses.forEach(c => c.levels_offered.forEach(lv => cols.push({ key: "ib:" + c.id, lv, label: (c.id === "myp" ? "MYP " : c.id.toUpperCase() + " ") + lv })));
+  let h = `<thead><tr><th></th>${cols.map(c => `<th>${esc(c.label)}</th>`).join("")}</tr></thead><tbody>`;
+  const rows = FW.nesa.courses.map(c => ["nesa:" + c.id, c]);
+  if (courses["nesa:mav+me1"]) rows.splice(rows.findIndex(r => r[0] === "nesa:me1") + 1, 0, ["nesa:mav+me1", { name: "Advanced + Ext 1" }]);
+  rows.forEach(([nk, nc]) => {
+    h += `<tr><th class="row">${esc(nc.name.replace(/ \(.*\)$/, ""))}</th>`;
+    cols.forEach(col => {
+      const { n, of } = coverage(nk, col.key, col.lv);
+      const p = of ? n / of : 0;
+      const bg = p === 0 ? "transparent" : `hsl(${268 - 80 * p} ${70 + 20 * p}% ${18 + 22 * p}% / ${0.35 + 0.55 * p})`;
+      h += `<td><button style="background:${bg}" data-n="${nk}" data-i="${col.key}" data-l="${col.lv}" title="${n} of ${of} units">${Math.round(p * 100)}<small>${n}/${of}</small></button></td>`;
+    });
+    h += `</tr>`;
+  });
+  $("#mx").innerHTML = h + "</tbody>";
+  $$("#mx button").forEach(b => b.onclick = () => {
+    S.left = { key: b.dataset.n, level: "ALL" }; S.right = { key: b.dataset.i, level: b.dataset.l }; S.sel = null;
+    $("nav.tabs button[data-tab=cw]").click(); renderAll();
+  });
+})();
+
+// ---------- features (driven by the IB sample's assessment data)
+(function renderFeatures(){
+  const aa = courses["ib:aa"].course, myp = courses["ib:myp"].course;
+  const ia = aa.assessment_components.find(c => c.kind === "internal");
+  const papers = aa.assessment_components.filter(c => c.kind === "exam");
+  const crit = ia.criteria.map(c => `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.name)}</td><td>${c.max}</td></tr>`).join("");
+  const paperRows = papers.map(p => `<tr><td>${esc(p.name)}</td><td>${p.technology === "none" ? "No calculator" : "GDC required"}</td>` +
+    `<td>${p.duration_min.SL ? p.duration_min.SL + " min" : "—"}</td><td>${p.duration_min.HL ? p.duration_min.HL + " min" : "—"}</td>` +
+    `<td>${p.weight_pct.SL != null ? p.weight_pct.SL + "%" : "—"} / ${p.weight_pct.HL}%</td></tr>`).join("");
+  const mc = myp.assessment_components[0].criteria.map(c => `<li><b>${esc(c.code)}</b> ${esc(c.name)} <span class="mono">0–${c.max}</span></li>`).join("");
+  const seg = (w, col) => `<span style="width:${w}%;background:${col}"></span>`;
+  $("#feat").innerHTML = `
+    <div class="fcard"><h4>Exploration coach</h4>
+      <p>The IA is 20% of the grade at SL and HL, about 30 hours of work. MAIT's best-fit feature for IB: a coach that nudges, questions and checks drafts against the criteria — never writes the exploration for the student (academic integrity).</p>
+      <table class="ftable"><tr><th></th><th>2029 criterion</th><th>max</th></tr>${crit}</table>
+      <p style="font-size:12.5px;color:var(--muted)">2021 guide (current cohorts): A–E, presentation · communication · personal engagement · reflection · use of maths.</p></div>
+    <div class="fcard cy"><h4>Tech-free vs GDC papers</h4>
+      <p>AA Paper 1 bans calculators; Paper 2 (and HL Paper 3) needs a graphing calculator. Every AI paper needs one. MAIT question generation needs a <code>technology</code> flag so it never serves a calculator question in a Paper 1 drill.</p>
+      <table class="ftable"><tr><th>AA</th><th>tech</th><th>SL</th><th>HL</th><th>weight SL/HL</th></tr>${paperRows}</table>
+      <div class="bar">${seg(40, "var(--purple)")}${seg(40, "var(--cyan)")}${seg(20, "var(--solar)")}</div>
+      <p style="font-size:12.5px;color:var(--muted)">AA SL: P1 40% · P2 40% · IA 20%</p></div>
+    <div class="fcard"><h4>1–7, not bands</h4>
+      <p>DP subjects report 1–7 (six subjects + core = 45). MAIT's traffic-light mastery stays topic-level and framework-neutral; only the report layer swaps HSC bands for IB grades. Mastery rows key on <code>(framework, course, node)</code>.</p>
+      <p>MYP is criterion-referenced — every task is judged on up to four criteria, 0–8 each, then turned into a 1–7:</p><ul>${mc}</ul></div>
+    <div class="fcard cy"><h4>Year 8 hook</h4>
+      <p>Same warm-up, two labels. The Pythagoras item maps HSC <code>MA4-PYT-C-01</code> to MYP geometry &amp; trig, and it's a natural Criterion D task (real-life context):</p>
+      <p id="pyth">$a^2+b^2=c^2$ — the 3-4-5 builder's check: if $3^2+4^2=5^2$, the corner is square.</p>
+      <p style="font-size:12.5px;color:var(--muted)">Video: needs-link — teacher to pick · <a href="https://www.youtube.com/results?search_query=3+4+5+rule+builders+square+corner" target="_blank" rel="noopener">YouTube search</a></p></div>
+    <div class="fcard warn"><h4>Licensing is the real blocker</h4>
+      <p>IB's IP rules say all rights are reserved, commercial use needs a written licence, and IB copyrighted material must not be used to train AI or as a query to a generative AI tool. So MAIT can't ingest IB guides or past papers the way it ingested NESA syllabus text.</p>
+      <ul><li>Corpus for IB = MAIT-written content keyed to IB codes</li><li>Talk to IB about a licence before Phase B</li><li>Re-check NESA too: its schools' licence excludes tutoring companies</li></ul></div>
+    <div class="fcard"><h4>Timing</h4>
+      <p>New DP maths guides launch Feb 2027, first teaching Aug 2027, first exams May 2029. Australian schools mostly sit the November session. Build against the 2029 structure; keep a 2021 edition mapping for students already in DP.</p></div>`;
+  if (window.renderMathInElement) renderMathInElement($("#feat"), { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+  else window.addEventListener("load", () => window.renderMathInElement && renderMathInElement($("#feat"), { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false }));
+})();
+
+renderAll();
+})();
+</script>
+</body>
+</html>

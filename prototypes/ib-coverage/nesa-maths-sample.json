@@ -1,0 +1,2488 @@
+{
+  "$schema": "./curriculum-framework.schema.json",
+  "schema_version": "0.1.0",
+  "framework": {
+    "id": "nesa",
+    "name": "NSW Curriculum (NESA)",
+    "authority": "NSW Education Standards Authority",
+    "jurisdiction": "NSW, Australia",
+    "licence": {
+      "reproduction": "paraphrase-only",
+      "summary": "Crown copyright, all rights reserved. NSW schools get a non-commercial licence; it does not extend to tutoring companies, so MAIT needs NESA's written permission for any reproduction.",
+      "source_url": "https://www.nsw.gov.au/education-and-training/nesa/copyright",
+      "read_on": "31/12/2026"
+    },
+    "grading_schemes": [
+      {
+        "id": "hsc-bands",
+        "label": "HSC bands",
+        "kind": "bands",
+        "scale": [
+          "Band 1",
+          "Band 2",
+          "Band 3",
+          "Band 4",
+          "Band 5",
+          "Band 6"
+        ],
+        "note": "Extension courses report E1–E4."
+      },
+      {
+        "id": "common-grade-scale",
+        "label": "Common Grade Scale (Stage 4–5)",
+        "kind": "grades",
+        "scale": [
+          "E",
+          "D",
+          "C",
+          "B",
+          "A"
+        ]
+      }
+    ],
+    "source_editions": [
+      {
+        "id": "nesa-k10-2022",
+        "title": "Mathematics K–10 Syllabus (2022)",
+        "publisher": "NESA",
+        "first_teaching": "2024 (Years 7 & 9)",
+        "first_assessment": null,
+        "status": "current",
+        "url": "https://curriculum.nsw.edu.au/",
+        "read_on": "31/12/2026",
+        "note": "Stage 4/5 codes taken from the repo's local syllabus .docx (Syllabi/), not re-fetched."
+      },
+      {
+        "id": "nesa-s6-2024",
+        "title": "Mathematics 11–12 Syllabuses (2024): Standard, Advanced, Extension 1",
+        "publisher": "NESA",
+        "first_teaching": "Term 1 2026 (Year 11), Term 4 2026 (Year 12)",
+        "first_assessment": "2027 HSC",
+        "status": "current",
+        "url": "https://curriculum.nsw.edu.au/",
+        "read_on": "31/12/2026",
+        "note": "Dates from the implementation box in the repo copy of the Advanced 11–12 (2024) syllabus."
+      }
+    ]
+  },
+  "courses": [
+    {
+      "id": "s4",
+      "name": "Stage 4 Mathematics (Years 7–8)",
+      "corpus_subject": "Stage 4 Mathematics",
+      "in_corpus": true,
+      "ui_visible": true,
+      "program": "Stage 4",
+      "year_levels": [
+        7,
+        8
+      ],
+      "levels_offered": [
+        "Core"
+      ],
+      "grading_scheme": "common-grade-scale",
+      "source_edition": "nesa-k10-2022",
+      "assessment_components": [],
+      "topics": [
+        {
+          "id": "s4.int",
+          "kind": "topic",
+          "title": "Working with integers",
+          "title_source": "paraphrased",
+          "corpus_topic": "Computation with integers",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-INT-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.fdp",
+          "kind": "topic",
+          "title": "Fractions, decimals and percentages",
+          "title_source": "paraphrased",
+          "corpus_topic": "Fractions, decimals and percentages",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-FRC-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.rat",
+          "kind": "topic",
+          "title": "Ratios, rates and distance–time graphs",
+          "title_source": "paraphrased",
+          "corpus_topic": "Ratios and rates",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-RAT-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.alg",
+          "kind": "topic",
+          "title": "Algebra basics: pronumerals, expanding, factorising",
+          "title_source": "paraphrased",
+          "corpus_topic": "Algebraic techniques",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-ALG-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.ind",
+          "kind": "topic",
+          "title": "Primes, roots and index laws",
+          "title_source": "paraphrased",
+          "corpus_topic": "Indices",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-IND-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.equ",
+          "kind": "topic",
+          "title": "Solving one- and two-step equations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Equations",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-EQU-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.lin",
+          "kind": "topic",
+          "title": "Plotting straight-line relationships",
+          "title_source": "paraphrased",
+          "corpus_topic": "Linear relationships",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-LIN-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.len",
+          "kind": "topic",
+          "title": "Perimeter and circles",
+          "title_source": "paraphrased",
+          "corpus_topic": "Length",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-LEN-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.pyt",
+          "kind": "topic",
+          "title": "Pythagoras' theorem",
+          "title_source": "paraphrased",
+          "corpus_topic": "Right-angled triangles (Pythagoras’ theorem)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-PYT-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.are",
+          "kind": "topic",
+          "title": "Area of 2D shapes and circles",
+          "title_source": "paraphrased",
+          "corpus_topic": "Area",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-ARE-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.vol",
+          "kind": "topic",
+          "title": "Volume of prisms and cylinders",
+          "title_source": "paraphrased",
+          "corpus_topic": "Volume",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-VOL-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.ang",
+          "kind": "topic",
+          "title": "Angle rules and parallel lines",
+          "title_source": "paraphrased",
+          "corpus_topic": "Angle relationships",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-ANG-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.geo",
+          "kind": "topic",
+          "title": "Properties of triangles and quadrilaterals",
+          "title_source": "paraphrased",
+          "corpus_topic": "Properties of geometrical figures",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-GEO-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.datc",
+          "kind": "topic",
+          "title": "Types of data and graphs",
+          "title_source": "paraphrased",
+          "corpus_topic": "Data classification and visualisation",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-DAT-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.data",
+          "kind": "topic",
+          "title": "Mean, median, mode and range",
+          "title_source": "paraphrased",
+          "corpus_topic": "Data analysis",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-DAT-C-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "s4.pro",
+          "kind": "topic",
+          "title": "Simple probability",
+          "title_source": "paraphrased",
+          "corpus_topic": "Probability",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA4-PRO-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "name": "Stage 5 Mathematics (Years 9–10)",
+      "corpus_subject": "Stage 5 Mathematics",
+      "in_corpus": true,
+      "ui_visible": true,
+      "program": "Stage 5",
+      "year_levels": [
+        9,
+        10
+      ],
+      "levels_offered": [
+        "Core",
+        "Path"
+      ],
+      "grading_scheme": "common-grade-scale",
+      "source_edition": "nesa-k10-2022",
+      "assessment_components": [],
+      "topics": [
+        {
+          "id": "s5.fina",
+          "kind": "topic",
+          "title": "Wages, simple interest and spending",
+          "title_source": "paraphrased",
+          "corpus_topic": "Financial mathematics A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-FIN-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.finb",
+          "kind": "topic",
+          "title": "Compound interest and depreciation",
+          "title_source": "paraphrased",
+          "corpus_topic": "Financial mathematics B",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-FIN-C-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.alga",
+          "kind": "topic",
+          "title": "Algebraic fractions and expanding",
+          "title_source": "paraphrased",
+          "corpus_topic": "Algebraic techniques A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-ALG-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.algb",
+          "kind": "topic",
+          "title": "Factorising and binomial products",
+          "title_source": "paraphrased",
+          "corpus_topic": "Algebraic techniques B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-ALG-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.algc",
+          "kind": "topic",
+          "title": "Special products and harder algebraic fractions",
+          "title_source": "paraphrased",
+          "corpus_topic": "Algebraic techniques C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-ALG-P-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.inda",
+          "kind": "topic",
+          "title": "Index laws with variables",
+          "title_source": "paraphrased",
+          "corpus_topic": "Indices A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-IND-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.indb",
+          "kind": "topic",
+          "title": "Negative indices in algebra",
+          "title_source": "paraphrased",
+          "corpus_topic": "Indices B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-IND-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.indc",
+          "kind": "topic",
+          "title": "Surds and fractional indices",
+          "title_source": "paraphrased",
+          "corpus_topic": "Indices C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-IND-P-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.equa",
+          "kind": "topic",
+          "title": "Linear equations up to three steps",
+          "title_source": "paraphrased",
+          "corpus_topic": "Equations A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-EQU-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.equb",
+          "kind": "topic",
+          "title": "Quadratics, cubics and inequalities",
+          "title_source": "paraphrased",
+          "corpus_topic": "Equations B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-EQU-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.equc",
+          "kind": "topic",
+          "title": "Quadratic formula and simultaneous equations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Equations C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-EQU-P-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.lina",
+          "kind": "topic",
+          "title": "Midpoint, gradient and distance",
+          "title_source": "paraphrased",
+          "corpus_topic": "Linear relationships A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-LIN-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.linb",
+          "kind": "topic",
+          "title": "Gradient–intercept form, parallel and perpendicular lines",
+          "title_source": "paraphrased",
+          "corpus_topic": "Linear relationships B",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-LIN-C-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.linc",
+          "kind": "topic",
+          "title": "Coordinate geometry and transformations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Linear relationships C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-LIN-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.nlia",
+          "kind": "topic",
+          "title": "Linking quadratic and exponential graphs to equations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Non-linear relationships A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-NLI-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.nlib",
+          "kind": "topic",
+          "title": "Graphing parabolas and exponentials",
+          "title_source": "paraphrased",
+          "corpus_topic": "Non-linear relationships B",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-NLI-C-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.nlic",
+          "kind": "topic",
+          "title": "Parabolas, hyperbolas, circles and their transformations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Non-linear relationships C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-NLI-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.mag",
+          "kind": "topic",
+          "title": "Scientific notation, rounding and error",
+          "title_source": "paraphrased",
+          "corpus_topic": "Numbers of any magnitude",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-MAG-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.trga",
+          "kind": "topic",
+          "title": "Right-angled trig ratios",
+          "title_source": "paraphrased",
+          "corpus_topic": "Trigonometry A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-TRG-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.trgb",
+          "kind": "topic",
+          "title": "Elevation, depression and bearings",
+          "title_source": "paraphrased",
+          "corpus_topic": "Trigonometry B",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-TRG-C-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.trgc",
+          "kind": "topic",
+          "title": "3D trig, sine and cosine rules",
+          "title_source": "paraphrased",
+          "corpus_topic": "Trigonometry C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-TRG-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.trgd",
+          "kind": "topic",
+          "title": "Unit circle and trig equations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Trigonometry D (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-TRG-P-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.area",
+          "kind": "topic",
+          "title": "Surface area of prisms and cylinders",
+          "title_source": "paraphrased",
+          "corpus_topic": "Area and surface area A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-ARE-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.areb",
+          "kind": "topic",
+          "title": "Surface area of pyramids, cones and spheres",
+          "title_source": "paraphrased",
+          "corpus_topic": "Area and surface area B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-ARE-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.vola",
+          "kind": "topic",
+          "title": "Volume of composite prisms and cylinders",
+          "title_source": "paraphrased",
+          "corpus_topic": "Volume A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-VOL-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.volb",
+          "kind": "topic",
+          "title": "Volume of pyramids, cones and spheres",
+          "title_source": "paraphrased",
+          "corpus_topic": "Volume B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-VOL-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.geoa",
+          "kind": "topic",
+          "title": "Similar figures and scale",
+          "title_source": "paraphrased",
+          "corpus_topic": "Properties of geometrical figures A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-GEO-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.geob",
+          "kind": "topic",
+          "title": "Congruence and similarity conditions",
+          "title_source": "paraphrased",
+          "corpus_topic": "Properties of geometrical figures B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-GEO-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.geoc",
+          "kind": "topic",
+          "title": "Geometric proof",
+          "title_source": "paraphrased",
+          "corpus_topic": "Properties of geometrical figures C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-GEO-P-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.data",
+          "kind": "topic",
+          "title": "Standard deviation, quartiles and box plots",
+          "title_source": "paraphrased",
+          "corpus_topic": "Data analysis A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-DAT-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.datb",
+          "kind": "topic",
+          "title": "Bivariate data and scatter plots",
+          "title_source": "paraphrased",
+          "corpus_topic": "Data analysis B",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-DAT-C-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.datc",
+          "kind": "topic",
+          "title": "Running a statistical inquiry",
+          "title_source": "paraphrased",
+          "corpus_topic": "Data analysis C (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-DAT-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.proa",
+          "kind": "topic",
+          "title": "Multistage experiments and simulation",
+          "title_source": "paraphrased",
+          "corpus_topic": "Probability A",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-PRO-C-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Core"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.prob",
+          "kind": "topic",
+          "title": "Venn diagrams, two-way tables, conditional probability",
+          "title_source": "paraphrased",
+          "corpus_topic": "Probability B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-PRO-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.vara",
+          "kind": "topic",
+          "title": "Direct and inverse variation",
+          "title_source": "paraphrased",
+          "corpus_topic": "Variation and rates of change A (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-RAT-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.varb",
+          "kind": "topic",
+          "title": "Graphs of rates of change",
+          "title_source": "paraphrased",
+          "corpus_topic": "Variation and rates of change B (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-RAT-P-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.pol",
+          "kind": "topic",
+          "title": "Polynomials, factor and remainder theorems",
+          "title_source": "paraphrased",
+          "corpus_topic": "Polynomials (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-POL-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.log",
+          "kind": "topic",
+          "title": "Logarithm laws",
+          "title_source": "paraphrased",
+          "corpus_topic": "Logarithms (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-LOG-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.fnc",
+          "kind": "topic",
+          "title": "Function notation, domain, range, inequality regions",
+          "title_source": "paraphrased",
+          "corpus_topic": "Functions and other graphs (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-FNC-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.cir",
+          "kind": "topic",
+          "title": "Circle theorems and proof",
+          "title_source": "paraphrased",
+          "corpus_topic": "Circle geometry (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-CIR-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "s5.net",
+          "kind": "topic",
+          "title": "Networks, planar graphs and Euler trails",
+          "title_source": "paraphrased",
+          "corpus_topic": "Introduction to networks (Path)",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MA5-NET-P-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "Path"
+          ],
+          "year_levels": [
+            9,
+            10
+          ]
+        }
+      ],
+      "notes": "'Path' content is optional depth that feeds Advanced/Extension pathways."
+    },
+    {
+      "id": "ms1",
+      "name": "Mathematics Standard 1 (Year 12)",
+      "corpus_subject": "Mathematics Standard 1",
+      "in_corpus": true,
+      "ui_visible": true,
+      "program": "Stage 6",
+      "year_levels": [
+        12
+      ],
+      "levels_offered": [
+        "2 unit"
+      ],
+      "grading_scheme": "hsc-bands",
+      "source_edition": "nesa-s6-2024",
+      "assessment_components": [
+        {
+          "id": "hsc-sba",
+          "name": "School-based assessment",
+          "kind": "internal",
+          "levels": null,
+          "technology": "school-set",
+          "note": "Weights not modelled in this sample."
+        },
+        {
+          "id": "hsc-exam",
+          "name": "HSC examination",
+          "kind": "exam",
+          "levels": null,
+          "technology": "calculator-allowed",
+          "note": "Weights not modelled in this sample."
+        }
+      ],
+      "topics": [
+        {
+          "id": "ms1.ar",
+          "kind": "topic",
+          "title": "Simultaneous equations and practical graphs",
+          "title_source": "paraphrased",
+          "corpus_topic": "Algebraic relationships",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S1-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms1.inv",
+          "kind": "topic",
+          "title": "Simple and compound interest",
+          "title_source": "paraphrased",
+          "corpus_topic": "Investment",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S1-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms1.dal",
+          "kind": "topic",
+          "title": "Depreciation, loans and credit cards",
+          "title_source": "paraphrased",
+          "corpus_topic": "Depreciation and loans",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S1-03",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms1.rt",
+          "kind": "topic",
+          "title": "Pythagoras and right-angled trig",
+          "title_source": "paraphrased",
+          "corpus_topic": "Right-angled triangles",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S1-04",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms1.rar",
+          "kind": "topic",
+          "title": "Ratios and rates",
+          "title_source": "paraphrased",
+          "corpus_topic": "Ratios and rates",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S1-05",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms1.bda",
+          "kind": "topic",
+          "title": "Scatter plots and lines of best fit",
+          "title_source": "paraphrased",
+          "corpus_topic": "Bivariate data analysis",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S1-06",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms1.rfp",
+          "kind": "topic",
+          "title": "Relative frequency and probability",
+          "title_source": "paraphrased",
+          "corpus_topic": "Relative frequency and probability",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S1-07",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ms2",
+      "name": "Mathematics Standard 2 (Years 11–12)",
+      "corpus_subject": "Mathematics Standard 2",
+      "in_corpus": true,
+      "ui_visible": true,
+      "program": "Stage 6",
+      "year_levels": [
+        11,
+        12
+      ],
+      "levels_offered": [
+        "2 unit"
+      ],
+      "grading_scheme": "hsc-bands",
+      "source_edition": "nesa-s6-2024",
+      "assessment_components": [
+        {
+          "id": "hsc-sba",
+          "name": "School-based assessment",
+          "kind": "internal",
+          "levels": null,
+          "technology": "school-set",
+          "note": "Weights not modelled in this sample."
+        },
+        {
+          "id": "hsc-exam",
+          "name": "HSC examination",
+          "kind": "exam",
+          "levels": null,
+          "technology": "calculator-allowed",
+          "note": "Weights not modelled in this sample."
+        }
+      ],
+      "topics": [
+        {
+          "id": "ms2.fae",
+          "kind": "topic",
+          "title": "Using formulas and solving equations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Formulas and equations",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.lr",
+          "kind": "topic",
+          "title": "Linear models and direct variation",
+          "title_source": "paraphrased",
+          "corpus_topic": "Linear relationships",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.em",
+          "kind": "topic",
+          "title": "Wages, salaries and tax",
+          "title_source": "paraphrased",
+          "corpus_topic": "Earning money",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-03",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.mm",
+          "kind": "topic",
+          "title": "Budgeting and buying",
+          "title_source": "paraphrased",
+          "corpus_topic": "Managing money",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-04",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.aom",
+          "kind": "topic",
+          "title": "Measurement error, perimeter, area, volume",
+          "title_source": "paraphrased",
+          "corpus_topic": "Applications of measurement",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-05",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.tal",
+          "kind": "topic",
+          "title": "Latitude, longitude and time zones",
+          "title_source": "paraphrased",
+          "corpus_topic": "Time and location",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-06",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.npt",
+          "kind": "topic",
+          "title": "Networks, shortest paths, spanning trees",
+          "title_source": "paraphrased",
+          "corpus_topic": "Networks, paths and trees",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-07",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.da",
+          "kind": "topic",
+          "title": "Statistical investigations and summary stats",
+          "title_source": "paraphrased",
+          "corpus_topic": "Data analysis",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-11-08",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "ms2.ar",
+          "kind": "topic",
+          "title": "Linear, exponential, quadratic and reciprocal models",
+          "title_source": "paraphrased",
+          "corpus_topic": "Algebraic relationships",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.ial",
+          "kind": "topic",
+          "title": "Interest, depreciation, loans, credit cards",
+          "title_source": "paraphrased",
+          "corpus_topic": "Investment and loans",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.ann",
+          "kind": "topic",
+          "title": "Annuities",
+          "title_source": "paraphrased",
+          "corpus_topic": "Annuities",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-03",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.trg",
+          "kind": "topic",
+          "title": "Right and non-right triangle trig",
+          "title_source": "paraphrased",
+          "corpus_topic": "Trigonometry",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-04",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.rar",
+          "kind": "topic",
+          "title": "Ratios, rates and scale",
+          "title_source": "paraphrased",
+          "corpus_topic": "Ratios and rates",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-05",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.nf",
+          "kind": "topic",
+          "title": "Network flow",
+          "title_source": "paraphrased",
+          "corpus_topic": "Network flow",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-06",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.cpa",
+          "kind": "topic",
+          "title": "Critical path analysis",
+          "title_source": "paraphrased",
+          "corpus_topic": "Critical path analysis",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-07",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.bda",
+          "kind": "topic",
+          "title": "Bivariate data, correlation, regression",
+          "title_source": "paraphrased",
+          "corpus_topic": "Bivariate data analysis",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-08",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.rfp",
+          "kind": "topic",
+          "title": "Relative frequency and multistage probability",
+          "title_source": "paraphrased",
+          "corpus_topic": "Relative frequency and probability",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-09",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "ms2.nd",
+          "kind": "topic",
+          "title": "The normal distribution and z-scores",
+          "title_source": "paraphrased",
+          "corpus_topic": "The normal distribution",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MST-12-S2-10",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mav",
+      "name": "Mathematics Advanced (Years 11–12)",
+      "corpus_subject": "Mathematics Advanced",
+      "in_corpus": true,
+      "ui_visible": true,
+      "program": "Stage 6",
+      "year_levels": [
+        11,
+        12
+      ],
+      "levels_offered": [
+        "2 unit"
+      ],
+      "grading_scheme": "hsc-bands",
+      "source_edition": "nesa-s6-2024",
+      "assessment_components": [
+        {
+          "id": "hsc-sba",
+          "name": "School-based assessment",
+          "kind": "internal",
+          "levels": null,
+          "technology": "school-set",
+          "note": "Weights not modelled in this sample."
+        },
+        {
+          "id": "hsc-exam",
+          "name": "HSC examination",
+          "kind": "exam",
+          "levels": null,
+          "technology": "calculator-allowed",
+          "note": "Weights not modelled in this sample."
+        }
+      ],
+      "topics": [
+        {
+          "id": "mav.wwf",
+          "kind": "topic",
+          "title": "Functions toolkit: algebra, graphs and variation",
+          "title_source": "paraphrased",
+          "corpus_topic": "Working with functions",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-01",
+              "verified": true
+            },
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "mav.gt",
+          "kind": "topic",
+          "title": "Shifting and stretching graphs",
+          "title_source": "paraphrased",
+          "corpus_topic": "Graph transformations",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-03",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "mav.tam",
+          "kind": "topic",
+          "title": "Trig with any angle, plus radians",
+          "title_source": "paraphrased",
+          "corpus_topic": "Trigonometry and measure of angles",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-04",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "mav.tia",
+          "kind": "topic",
+          "title": "Trig identities and equations",
+          "title_source": "paraphrased",
+          "corpus_topic": "Trigonometric identities and equations",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-05",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "mav.itd",
+          "kind": "topic",
+          "title": "First steps in differentiation",
+          "title_source": "paraphrased",
+          "corpus_topic": "Introduction to differentiation",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-06",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "mav.eal",
+          "kind": "topic",
+          "title": "Exponentials and logarithms",
+          "title_source": "paraphrased",
+          "corpus_topic": "Exponential and logarithmic functions",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-07",
+              "verified": true
+            },
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-08",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "mav.pad",
+          "kind": "topic",
+          "title": "Sets, probability and data",
+          "title_source": "paraphrased",
+          "corpus_topic": "Probability and data",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-09",
+              "verified": true
+            },
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-11-10",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            11
+          ]
+        },
+        {
+          "id": "mav.fgt",
+          "kind": "topic",
+          "title": "Trig graph transformations and modelling",
+          "title_source": "paraphrased",
+          "corpus_topic": "Further graph transformations and modelling",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-01",
+              "verified": true
+            },
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "mav.sas",
+          "kind": "topic",
+          "title": "Arithmetic and geometric sequences and series",
+          "title_source": "paraphrased",
+          "corpus_topic": "Sequences and series",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-03",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "mav.dc",
+          "kind": "topic",
+          "title": "Differentiating exp, log and trig functions",
+          "title_source": "paraphrased",
+          "corpus_topic": "Differential calculus",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-04",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "mav.ic",
+          "kind": "topic",
+          "title": "Integration and the area under a curve",
+          "title_source": "paraphrased",
+          "corpus_topic": "Integral calculus",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-05",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "mav.aoc",
+          "kind": "topic",
+          "title": "Curve sketching, optimisation and rates",
+          "title_source": "paraphrased",
+          "corpus_topic": "Applications of calculus",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-06",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "mav.rv",
+          "kind": "topic",
+          "title": "Random variables and the normal distribution",
+          "title_source": "paraphrased",
+          "corpus_topic": "Random variables",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-07",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        },
+        {
+          "id": "mav.fm",
+          "kind": "topic",
+          "title": "Loans and annuities",
+          "title_source": "paraphrased",
+          "corpus_topic": "Financial mathematics",
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "MAV-12-08",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "2 unit"
+          ],
+          "year_levels": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me1",
+      "name": "Mathematics Extension 1 (Years 11–12)",
+      "corpus_subject": null,
+      "in_corpus": false,
+      "ui_visible": false,
+      "program": "Stage 6",
+      "year_levels": [
+        11,
+        12
+      ],
+      "levels_offered": [
+        "1 unit"
+      ],
+      "grading_scheme": "hsc-bands",
+      "source_edition": "nesa-s6-2024",
+      "assessment_components": [
+        {
+          "id": "hsc-sba",
+          "name": "School-based assessment",
+          "kind": "internal",
+          "levels": null,
+          "technology": "school-set",
+          "note": "Weights not modelled in this sample."
+        },
+        {
+          "id": "hsc-exam",
+          "name": "HSC examination",
+          "kind": "exam",
+          "levels": null,
+          "technology": "calculator-allowed",
+          "note": "Weights not modelled in this sample."
+        }
+      ],
+      "topics": [
+        {
+          "id": "me1.fwf",
+          "kind": "topic",
+          "title": "Inverses, inequalities and parametric equations",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-11-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            11
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Further work with functions'."
+        },
+        {
+          "id": "me1.pol",
+          "kind": "topic",
+          "title": "Polynomials: remainder/factor theorems, sums and products of roots",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-11-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            11
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Polynomials'."
+        },
+        {
+          "id": "me1.ft",
+          "kind": "topic",
+          "title": "3D trig and compound angles",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-11-03",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            11
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Further trigonometry'."
+        },
+        {
+          "id": "me1.pnc",
+          "kind": "topic",
+          "title": "Permutations and combinations",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-11-04",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            11
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Permutations and combinations'."
+        },
+        {
+          "id": "me1.bt",
+          "kind": "topic",
+          "title": "The binomial theorem",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-11-05",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            11
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'The binomial theorem'."
+        },
+        {
+          "id": "me1.pmi",
+          "kind": "topic",
+          "title": "Proof by induction",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-12-01",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            12
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Proof by mathematical induction'."
+        },
+        {
+          "id": "me1.vec",
+          "kind": "topic",
+          "title": "Vectors and projectile motion",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-12-02",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            12
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Introduction to vectors'."
+        },
+        {
+          "id": "me1.itf",
+          "kind": "topic",
+          "title": "Inverse trig functions",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-12-03",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            12
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Inverse trigonometric functions'."
+        },
+        {
+          "id": "me1.fcs",
+          "kind": "topic",
+          "title": "Further calculus: substitution, trig squared integrals",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-12-04",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            12
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Further calculus skills'."
+        },
+        {
+          "id": "me1.fac",
+          "kind": "topic",
+          "title": "Related rates, volumes and differential equations",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-12-05",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            12
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'Further applications of calculus'."
+        },
+        {
+          "id": "me1.bin",
+          "kind": "topic",
+          "title": "Binomial distribution and sampling distribution of the mean",
+          "title_source": "paraphrased",
+          "corpus_topic": null,
+          "codes": [
+            {
+              "scheme": "nesa-outcome",
+              "code": "ME1-12-06",
+              "verified": true
+            }
+          ],
+          "levels": [
+            "1 unit"
+          ],
+          "year_levels": [
+            12
+          ],
+          "notes": "Not in corpus yet. Intended join key once ingested: 'The binomial distribution and sampling distribution of the mean'."
+        }
+      ],
+      "notes": "Canon §3: Extension 1 is not in the corpus, so ui_visible stays false."
+    }
+  ]
+}

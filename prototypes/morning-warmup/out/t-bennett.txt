@@ -1,0 +1,127 @@
+MAIT / MORNING WARM-UP — Wednesday 17/02/2027
+
+Morning, Aroha!
+
+You've got 3 classes today. Each one's got a throwback, a today's-topic question and a real-world stretch. Have a squiz, swap anything that doesn't fit, and you're set.
+
+TODAY'S RUN SHEET
+  08:45  8M2     Pythagoras' theorem
+  11:50  9M1     Right-angled trigonometry
+  13:25  12MS2   Financial Mathematics — investments and depreciation
+
+================================================================
+8M2 · P1 08:45–09:40
+Year 8 Mathematics · Pythagoras' theorem
+================================================================
+
+1. [Throwback · Linear Relationships · ~2 min]
+   If 9x = 90, what is x?
+
+2. [Today's topic · ~3 min]
+   The hypotenuse of a right-angled triangle is 17 m and one of the shorter sides is 8 m. Find the other side.
+
+3. [Real-world stretch · ~4 min]
+   A tradie squaring up a deck frame marks 2.7 m along one edge and 3.6 m along the other, then measures the diagonal between the marks: 4.48 m. What should it read if the corner is a perfect right angle, and which way is it out?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   Divide both sides by 9: x = 90 ÷ 9 = 10
+   Answer: x = 10
+
+2. Today's topic
+   b² = c² − a² = 17² − 8² = 289 − 64 = 225
+   b = √225 = 15
+   Answer: 15 m. Common slip: adding instead of subtracting when finding a shorter side.
+
+3. Real-world stretch
+   These are the 3-4-5 numbers scaled by 0.9: 2.7² + 3.6² = 7.29 + 12.96 = 20.25
+   √20.25 = 4.5 m, so a square corner reads exactly 4.5 m.
+   Answer: It reads 4.48 m, less than 4.5 m, so the corner is a touch closed (acute) — push the edges apart.
+   This is the 3-4-5 trick builders, concreters and tilers use with just a tape measure.
+
+I found this for 8M2: How builders square a corner with the 3-4-5 rule
+   Kids who swear they'll never use maths get to see a chippie prove a corner is square with nothing but a tape — Pythagoras, out in the wild.
+   Try: Play 2–3 minutes straight after the stretch question, then ask: why 3, 4 and 5?
+   Search: https://www.youtube.com/results?search_query=3+4+5+rule+square+corner+builder+tape+measure  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+================================================================
+9M1 · P4 11:50–12:45
+Year 9 Mathematics · Right-angled trigonometry
+================================================================
+
+1. [Throwback · Linear Relationships · ~2 min]
+   If 9x = 18, what is x?
+
+2. [Today's topic · ~3 min]
+   In a right-angled triangle, the angle θ = 32° and the side adjacent to it is 12 cm. Find the opposite side, correct to 1 decimal place.
+
+3. [Real-world stretch · ~4 min]
+   A roof rises 1.5 m from the gutter to the ridge over a horizontal distance of 4 m. Find the roof pitch (the angle with the horizontal) to 1 decimal place. The tiler says these tiles need at least 20°. Are we OK?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   Divide both sides by 9: x = 18 ÷ 9 = 2
+   Answer: x = 2
+
+2. Today's topic
+   Opposite and adjacent, so use tan: tan θ = O/A
+   O = 12 tan 32° = 12 × 0.6249 ≈ 7.5
+   Answer: 7.5 cm (calculator in degree mode!)
+
+3. Real-world stretch
+   Rise is opposite the angle, run is adjacent, so use tan: tan θ = 1.5/4
+   θ = tan⁻¹(1.5/4) ≈ 20.6°
+   Answer: 20.6° — steep enough, tiles are fine.
+
+I found this for 9M1: How roofers work out roof pitch
+   Every house on the walk home is a right-angled triangle. Shows tan⁻¹ doing an actual job, not just living in the textbook.
+   Try: Show after the stretch question; ask students to estimate the pitch of the school hall roof.
+   Search: https://www.youtube.com/results?search_query=how+to+calculate+roof+pitch+angle+rise+and+run  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+================================================================
+12MS2 · P5 13:25–14:20
+Year 12 Mathematics Standard 2 · Financial Mathematics — investments and depreciation
+================================================================
+
+1. [Throwback · Linear Relationships · ~2 min]
+   If 9x = 63, what is x?
+
+2. [Today's topic · ~3 min]
+   A ute bought for $24,000 depreciates at 15% p.a. (declining balance). What's it worth after 3 years?
+
+3. [Real-world stretch · ~4 min]
+   Plan A: $39 a month, 50 GB included. Plan B: $25 a month with 20 GB, then $8 for each extra 10 GB block (or part of one). Jess uses about 35 GB a month. Which plan is cheaper for Jess, and by how much over 12 months?
+
+--- Answers for you (teacher eyes only) ------------------------
+1. Throwback
+   Divide both sides by 9: x = 63 ÷ 9 = 7
+   Answer: x = 7
+
+2. Today's topic
+   S = V₀(1 − r)ⁿ = 24000(1 − 0.15)³ = 24000 × 0.85³
+   Answer: $14,739.00 — note it never hits zero under declining balance, unlike straight-line.
+
+3. Real-world stretch
+   Plan B: 15 GB over the 20 GB means 2 blocks (round up!): 25 + 2 × 8 = $41 a month.
+   Plan A: $39 a month.
+   Answer: Plan A, saving $24 over 12 months.
+
+I found this for 12MS2: Comparing phone plans without getting stung
+   Standard 2 maths at its most real: every student in the room has a plan, and most are probably overpaying.
+   Try: Students pull up their own plan's inclusions (no account details) and re-run the stretch question.
+   Search: https://www.youtube.com/results?search_query=how+to+compare+mobile+phone+plans+australia+data+cost+per+gb  (not checked yet)
+
+   [Use these: #]  [Swap one: #]  [Skip today: #]
+
+----------------------------------------------------------------
+AI draft — teacher to review. Nothing goes to students until you say so.
+
+Why now? You usually open your email around 06:03 on Wednesdays, so this lands at 05:50, just before.
+
+Change my time: #  ·  Pause for a week: #  ·  Turn off morning warm-ups: #
+
+MAIT · MyAITutor.au · for Ms Bennett · prototype preview, not sent

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<title>MAIT Tutor V1 · state-machine tests</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  body{margin:0;background:#0A0E17;color:#ECEEF6;font:13px/1.5 'JetBrains Mono',monospace;padding:32px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;letter-spacing:-.03em;margin:0 0 4px}
+  .sum{margin:10px 0 22px;font-size:14px}
+  .sum b.ok{color:#17C3A0} .sum b.bad{color:#F0643C}
+  .t{padding:5px 0;border-bottom:1px dashed rgba(150,170,255,.1)}
+  .t .m{color:#F0643C;margin-left:22px;display:block}
+  .ok::before{content:"✓ ";color:#17C3A0} .bad::before{content:"✗ ";color:#F0643C}
+  a{color:#22D3EE}
+</style>
+</head>
+<body>
+<h1>Mastery state machine · test harness</h1>
+<div>Same suite as <code>node run-tests.mjs</code>. Constants from MAIT_ARCHITECTURE_CANON.md §7. <a href="index.html">← back to the prototype</a></div>
+<div class="sum" id="sum"></div>
+<div id="out"></div>
+<script src="mastery.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="tests.js"></script>
+<script>
+  // minimal assert shim with the node:assert/strict surface the suite uses
+  const fail = (msg) => { throw new Error(msg); };
+  const assert = {
+    equal: (a, b, m) => { if (a !== b) fail((m ? m + ' — ' : '') + `expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); },
+    deepEqual: (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) fail((m ? m + ' — ' : '') + `expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); },
+    ok: (v, m) => { if (!v) fail(m || 'expected truthy'); },
+  };
+  const rows = [];
+  const test = (name, fn) => { try { fn(); rows.push([true, name]); } catch (e) { rows.push([false, name, e.message]); } };
+  MAITDefineTests(test, assert, MAITMastery, MAITEngine, MAITData);
+  const bad = rows.filter((r) => !r[0]).length;
+  document.getElementById('sum').innerHTML = `<b class="${bad ? 'bad' : 'ok'}">${rows.length - bad}/${rows.length} passed</b>`;
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  document.getElementById('out').innerHTML = rows.map(([ok, n, m]) => `<div class="t ${ok ? 'ok' : 'bad'}">${esc(n)}${ok ? '' : `<span class="m">${esc(m)}</span>`}</div>`).join('');
+  document.title = (bad ? '✗ ' : '✓ ') + document.title;
+</script>
+</body>
+</html>
